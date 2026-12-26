@@ -547,8 +547,8 @@ var WORDS = {
     "Turn the wheel and find the highest spot first. Look for the middle of the part that touches the gauge.": ["휠을 돌려 가장 많이 튀어나온 곳부터 찾습니다. 게이지에 닿는 부분의 한가운데를 봅니다.", "ホイールを回し、いちばん出ている所から探します。ゲージに当たる部分の真ん中を見ます。"],
     "Low spot: loosen the same way.": ["들어간 곳은 같은 방법으로 풉니다.", "へこんだ所は、同じ方法で緩めます。"],
     "After every 3 or 4 corrections, check side to side again. Within 1 mm is fine.": ["3~4번 조정할 때마다 좌우를 다시 확인합니다. 1mm 이내면 됩니다.", "3～4回調整するたびに、横振れをもう一度確認します。1mm以内なら大丈夫です。"],
-    "Basic rule: tighten one left and one right nipple as a pair, 1/2 turn each.": ["기본은 좌우 한 쌍입니다. 왼쪽 1개, 오른쪽 1개를 반 바퀴씩 똑같이 조입니다.", "基本は左右1組です。左1個、右1個を半回転ずつ同じ量だけ締めます。"],
-    "Only when the middle is exactly over one spoke: turn that nipple 1 turn and the ones on both sides 1/2 turn (3 nipples).": ["한가운데가 정확히 스포크 1개의 자리일 때만 그 니플을 1바퀴, 양옆 니플을 반 바퀴씩 조입니다(3개).", "真ん中がちょうどスポーク1本の位置のときだけ、そのニップルを1回転、両隣を半回転ずつ締めます（3個）。"],
+    "Basic rule: tighten one left and one right nipple as a pair, 1/2 turn (180°) each.": ["기본은 좌우 한 쌍입니다. 왼쪽 1개, 오른쪽 1개를 반 바퀴(180도)씩 똑같이 조입니다.", "基本は左右1組です。左1個、右1個を半回転（180度）ずつ同じ量だけ締めます。"],
+    "Only when the middle is exactly over one spoke: turn that nipple 1 turn (360°) and the ones on both sides 1/2 turn (180°).": ["한가운데가 정확히 스포크 1개의 자리일 때만 그 니플을 1바퀴(360도), 양옆 니플을 반 바퀴(180도)씩 조입니다.", "真ん中がちょうどスポーク1本の位置のときだけ、そのニップルを1回転（360度）、両隣を半回転（180度）ずつ締めます。"],
     "Tighten every nipple until 1 mm of thread shows": ["모든 니플을 나사산이 1mm만 보이게 조입니다", "すべてのニップルを、ねじ山が1mmだけ見えるまで締めます"],
     "Put a flathead screwdriver through the rim hole and turn the nipple clockwise (CW).": ["림의 스포크 구멍으로 일자 드라이버를 넣어 니플을 시계 방향(CW)으로 조입니다.", "リムのスポーク穴からマイナスドライバーを入れ、ニップルを時計回り（CW）に締めます。"],
     "Leave the same 1 mm of thread on every spoke. An even start keeps the tension even.": ["모든 스포크의 나사산을 똑같이 1mm만 남깁니다. 시작이 같아야 장력도 고르게 올라갑니다.", "どのスポークもねじ山を同じ1mmだけ残します。始まりがそろうと、テンションも均等に上がります。"],
@@ -1064,16 +1064,16 @@ function tr(k) {
     }
     if (hold && hold.now >= 0) { // spoke wrench on the nipple: an eighth of a turn, no more
       var wz = hold.at[hold.now] % 2 ? 1 : -1, on = Math.min(ease(hold.c, 0, .18), 1 - ease(hold.c, .86, 1)), an = (hold.turn[hold.now] - .5) * PI / 4, z0 = off + level(W[1], (hold.at[hold.now] + .5) * st) * sway((hold.at[hold.now] + .5) * st);
-      var v0 = V.length, t0 = tags.length; wrench(K, -(R - 9), z0, wz, -wz * an, (1 - on) * 60); if (on === 1) tags.push([-(R - 9) * K, 62 * K, (z0 + wz * 50) * K, '↻45°', '', 3]); swing(v0, t0, -LIFT / R, tags);
+      var v0 = V.length, t0 = tags.length; wrench(K, -(R - 9), z0, wz, -wz * an, (1 - on) * 60); if (on === 1) tags.push([-(R - 9) * K, 62 * K, (z0 + wz * 50) * K, '↻+45°', '', 3]); swing(v0, t0, -LIFT / R, tags);
     }
     // what to do at the nipple in front of the arms: tighten, loosen or skip
-    if (s === 16) S[e3].set.forEach(function (o, j) { if (t * 3 - e3 < .36 + j * .07 || t === 1) return; a = PI / 2 + spin + (S[e3].p + o[0] + .5) * st; tags.push([(R - 12) * K * Math.cos(a), (R - 12) * K * Math.sin(a), off * K, (o[1] > 0 ? '↻' : '↺') + (Math.abs(o[1]) === 1 ? '1' : '½'), '', 2]); });
+    if (s === 16) S[e3].set.forEach(function (o, j) { if (t * 3 - e3 < .36 + j * .07 || t === 1) return; a = PI / 2 + spin + (S[e3].p + o[0] + .5) * st; tags.push([(R - 12) * K * Math.cos(a), (R - 12) * K * Math.sin(a), off * K, (o[1] > 0 ? '↻+' : '↺−') + (Math.abs(o[1]) === 1 ? '360°' : '180°'), '', 2]); });
     else if (s < 21 && t < 1 && !(hold && hold.now >= 0)) for (i = Math.floor(q); i > q - 2.2 && i >= 0; i--) {
       a = (i + .5) * st; var c = i % (g.x ? 4 : 2), w = c % 2 ? 1 : -1, h = '↻';
       if (s === 15 && sway(a) * w > .5) h = '';
       if (s === 17) h = sway(a) * w > .3 ? '↺' : sway(a) * w < -.3 ? '↻' : '';
       if (s === 19) h = lap ? w > 0 ? '↺' : '' : w < 0 ? '↻' : '';
-      a += PI / 2 + spin; if (h) tags.push([(R + 6) * K * Math.cos(a), (R + 6) * K * Math.sin(a), (off + w * 20) * K, h, '', 2]);
+      a += PI / 2 + spin; if (h) tags.push([(R + 6) * K * Math.cos(a), (R + 6) * K * Math.sin(a), (off + w * 20) * K, h + (h === '↻' ? '+' : '−') + (s === 15 ? '45°' : '90°'), '', 2]);
     }
     swing(0, 0, DIP, tags);
   }
@@ -1141,7 +1141,7 @@ function tr(k) {
       , // the truing steps
       14: ['Tighten every nipple the same amount, a little at a time', ['Tighten the nipples until no spoke threads show.', 'Start at the tag. Turn each nipple once per turn of the wheel.', 'Even tension on every spoke makes truing easy.']],
       15: ['True the rim side to side', ['Where the rim does not touch the arm, tighten the nipple once, about 45 degrees, and go to the next spoke.', 'Where the rim touches the arm, skip the nipple.', 'Never keep tightening the same nipple. Even if the rim is not centered yet, tighten once and move on.', 'Aim for within ±1 mm.']],
-      16: ['True the rim up and down', ['Turn the wheel and find the highest spot first. Look for the middle of the part that touches the gauge.', 'Basic rule: tighten one left and one right nipple as a pair, 1/2 turn each.', 'Only when the middle is exactly over one spoke: turn that nipple 1 turn and the ones on both sides 1/2 turn (3 nipples).', 'Low spot: loosen the same way.', 'After every 3 or 4 corrections, check side to side again. Within 1 mm is fine.']],
+      16: ['True the rim up and down', ['Turn the wheel and find the highest spot first. Look for the middle of the part that touches the gauge.', 'Basic rule: tighten one left and one right nipple as a pair, 1/2 turn (180°) each.', 'Only when the middle is exactly over one spoke: turn that nipple 1 turn (360°) and the ones on both sides 1/2 turn (180°).', 'Low spot: loosen the same way.', 'After every 3 or 4 corrections, check side to side again. Within 1 mm is fine.']],
       17: ['True side to side again', ['Truing up and down moves the rim sideways a little. Correct it now.', 'In this step, loosen some nipples as well as tightening others. Get within 0.5 mm.', 'The rim joint is hard to true. Do not force it.']],
       18: ['Check the center with a dishing tool', ['Set the tool on the left side. Lower the bar to the locknut and lock it.', 'Flip the tool over to the right side and measure the gap.', 'A 2 mm gap means the rim is 1 mm (half) too far to that side.']],
       19: ['Center the rim', ['Leave a 1 mm gap at the left arm.', 'First turn of the wheel: tighten every left nipple once.', 'Second turn: loosen every right nipple once.', 'Check again with the dishing tool. Within ±0.5 mm is fine.']],
