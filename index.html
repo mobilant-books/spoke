@@ -45,20 +45,20 @@ dialog{max-width:560px;border:1px solid #999;padding:22px;font-size:15px;line-he
 dialog h2{margin:0 0 8px;font-size:18px}
 dialog button{padding:5px 14px;font:14px var(--ui)}
 #dia label span,#keys{display:none}
-#pv{margin:34px 0 0;border-top:1px solid #e6e6e6;padding-top:16px}
-#pv h2{margin:0 0 12px;font-weight:400;font-size:19px;color:#d0202a;text-transform:uppercase}
-#pv h3{margin:0 0 6px;font-size:14px;color:#333}
-#pvg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px}
-#stage{position:relative;height:500px;background:#f4f5f6;border:1px solid #ddd}
-#gl{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-#gl:active{cursor:grabbing}
+#pv,#mk{margin:34px 0 0;border-top:1px solid #e6e6e6;padding-top:16px}
+#pv h2,#mk h2{margin:0 0 12px;font-weight:400;font-size:19px;color:#d0202a;text-transform:uppercase}
+#pv h3,#mk h3{margin:0 0 6px;font-size:14px;color:#333}
+.pvg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px}
+.stage{position:relative;height:500px;background:#f4f5f6;border:1px solid #ddd}
+.gl{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.gl:active{cursor:grabbing}
 #empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;font-size:15px;color:#555;pointer-events:none}
 #empty[hidden]{display:none}
-#key{position:absolute;left:12px;top:10px;font:13px var(--ui);color:#444;pointer-events:none}
-#key span{margin-right:14px}#key i{display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:3px}
-#views{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
-#views button{padding:5px 10px;min-height:32px;font:13px var(--ui);color:#444;background:#fff;border:1px solid #999;border-radius:2px;cursor:pointer}
-#views button:hover{background:#eee}
+.key{position:absolute;left:12px;top:10px;font:13px var(--ui);color:#444;pointer-events:none}
+.key span{margin-right:14px}.key i{display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:3px}
+.views{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
+.views button{padding:5px 10px;min-height:32px;font:13px var(--ui);color:#444;background:#fff;border:1px solid #999;border-radius:2px;cursor:pointer}
+.views button:hover{background:#eee}
 #side>div{margin:0 0 20px}
 #buy{width:100%;border-collapse:collapse;font:14px var(--ui);color:#444}
 #buy th{font-weight:400;text-align:left;padding:5px 6px 5px 0;color:#666}
@@ -74,6 +74,18 @@ dialog button{padding:5px 14px;font:14px var(--ui)}
 #chk li{padding:7px 0 7px 26px;position:relative;border-top:1px solid #e9e9e9}
 #chk li:before{position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;color:#fff;font:700 12px/18px Arial,sans-serif;text-align:center}
 #chk .ok:before{content:"\2713";background:#2b8a3e}#chk .warn:before{content:"!";background:#b35c00}#chk .bad:before{content:"\00d7";background:#c92a2a}
+.pvg[hidden]{display:none}
+#mkK{padding:5px 8px;left:6px;top:6px;background:rgba(244,245,246,.88)}
+#mkK{display:flex;flex-direction:column;gap:3px}
+#mkNo{margin:0;padding:26px;font-size:15px;color:#555;background:#f4f5f6;border:1px solid #ddd}
+#mkN{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 18px}
+#mk .side button{min-height:36px;padding:5px 8px;font:14px var(--ui);color:#444;background:#fff;border:1px solid #999;border-radius:2px;cursor:pointer}
+#mk .side button:hover{background:#eee}#mk .side button:disabled{color:#767676;background:#f0f0f0;border-color:#ccc;cursor:default}
+#mkN button[aria-current]{color:#fff!important;background:#d0202a!important;border-color:#d0202a!important}
+#mk h3#mkT{font-size:17px;line-height:1.35;margin:0 0 10px}
+#mkD{margin:0 0 18px;padding:0 0 0 18px;font-size:15px;line-height:1.5;color:#333}#mkD li{margin:0 0 6px}
+#mkB{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+#mkV{font-size:14px;color:#d0202a}
 #web{margin:26px 0 0 28px;font:13px var(--ui);color:#666}
 #web a{color:#d0202a}
 @media (max-width:1239px){#page{width:auto;max-width:1240px}}
@@ -88,8 +100,9 @@ dialog button{padding:5px 14px;font:14px var(--ui)}
 .res{margin-left:0;font-size:19px}
 .acc{padding:6px 0}.acc input{width:20px;height:20px;vertical-align:-4px}
 #web{margin-left:0}
-#pvg{grid-template-columns:minmax(0,1fr)}#stage{height:auto}#gl{height:min(500px,92vw)}#views{position:static;padding:10px}
-#views button,#lang{min-height:40px}#lang{font-size:16px}.own input{height:40px;font-size:16px}
+.pvg{grid-template-columns:minmax(0,1fr)}.stage{height:auto}.gl{height:min(500px,92vw)}.views{position:static;padding:10px}
+.views button,#lang{min-height:40px}#lang{font-size:16px}.own input{height:40px;font-size:16px}#mk .side button{min-height:44px}
+#mkK{position:static;display:grid;grid-template-columns:1fr 1fr;padding:8px 10px 0;background:none}
 }
 @media (max-width:719px){
 h1{font-size:20px}
@@ -155,16 +168,27 @@ h1{font-size:20px}
 </div>
 <section id="pv" aria-labelledby="pvT">
 <h2 id="pvT">Wheel Preview</h2>
-<div id="pvg">
-<div id="stage"><canvas id="gl" tabindex="0" role="img" aria-label="3D preview of the wheel. Use the arrow keys to turn it."></canvas>
+<div class="pvg">
+<div class="stage"><canvas id="gl" class="gl" tabindex="0" role="img" aria-label="3D preview of the wheel. Use the arrow keys to turn it."></canvas>
 <div id="empty">Fill in the numbers above to see your wheel in 3D.</div>
-<div id="key"><span><i style="background:#8a4fc0"></i>Left</span><span><i style="background:#2f9e5b"></i>Right</span></div>
-<div id="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0" data-t="Front view">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z="0.8" aria-label="Zoom out">&minus;</button></div></div>
+<div class="key"><span><i style="background:#8a4fc0"></i>Left</span><span><i style="background:#2f9e5b"></i>Right</span></div>
+<div class="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0" data-t="Front view">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z="0.8" aria-label="Zoom out">&minus;</button></div></div>
 <div id="side">
 <div><h3>Recommended spokes</h3><table id="buy" hidden><thead><tr><th></th><th>Calculated</th><th>Buy</th><th>Qty</th></tr></thead><tbody></tbody></table><p id="buyN">Press Calculate to see the size to buy.</p></div>
 <div><h3>Check the spokes you have (mm)</h3><div class="own"><label>Left<input id="ownL" type="text" inputmode="decimal" autocomplete="off"></label><label>Right<input id="ownR" type="text" inputmode="decimal" autocomplete="off"></label></div><div id="ins"></div></div>
 <div><h3>Wheel check</h3><ul id="chk" aria-live="polite"></ul></div>
 </div></div></section>
+<section id="mk" aria-labelledby="mkH">
+<h2 id="mkH">Build Your Wheel</h2>
+<p id="mkNo"></p>
+<div class="pvg" id="mkg" hidden>
+<div class="stage"><canvas id="gl2" class="gl" tabindex="0" role="img" aria-label="3D view of the building step. Use the arrow keys to turn it."></canvas>
+<div class="key" id="mkK"></div>
+<div class="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0" data-t="Front view">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z=".8" aria-label="Zoom out">−</button></div></div>
+<div class="side"><div id="mkN"></div><div aria-live="polite"><h3 id="mkT"></h3><ul id="mkD"></ul></div>
+<div id="mkB"><button type="button" id="mkP">Previous</button><button type="button" id="mkF">Next</button><button type="button" id="mkR">Replay</button><button type="button" id="mkGo"></button></div>
+<a id="mkV" target="_blank" rel="noopener"></a></div>
+</div></section>
 <p id="web" hidden><a href="SpokeCalculator.exe" download>Download for Windows</a> (works without internet)</p>
 </div>
 <dialog id="dlg"><h2>Disclaimer</h2><p>This calculator gives an estimate from the numbers you enter. The result is only as accurate as your measurements. Measure the rim and hub yourself, and confirm the final length before you buy, cut, or install spokes. For J-bend spokes only.</p><p>The calculator works offline. Nothing you enter leaves this device.</p><form method="dialog"><button>Close</button></form></dialog>
@@ -279,6 +303,68 @@ var WORDS = {
     "{0} mm short": ["{0}mm 짧음", "{0}mm短い"],
     "{0} mm long": ["{0}mm 김", "{0}mm長い"],
     "exact": ["정확함", "ぴったり"],
+    "Build Your Wheel": ["휠 만들기", "ホイールの組み方"],
+    "3D view of the building step. Use the arrow keys to turn it.": ["제작 단계의 3D 그림입니다. 화살표 키로 돌립니다.", "組み立て手順の3D表示です。矢印キーで回せます。"],
+    "Step {0}": ["Step {0}", "Step {0}"],
+    "Previous": ["이전", "前へ"],
+    "Next": ["다음", "次へ"],
+    "Replay": ["다시 보기", "もう一度"],
+    "Play all": ["전체 재생", "全部再生"],
+    "Pause": ["멈춤", "一時停止"],
+    "Left, OUT to IN": ["왼쪽 (밖→안)", "左（OUT→IN）"],
+    "Right, OUT to IN": ["오른쪽 (밖→안)", "右（OUT→IN）"],
+    "Left, IN to OUT": ["왼쪽 (안→밖)", "左（IN→OUT）"],
+    "Right, IN to OUT": ["오른쪽 (안→밖)", "右（IN→OUT）"],
+    "Video: spoke installation": ["영상 보기: 스포크 설치 과정", "動画：スポークの取り付け"],
+    "Video: cross patterns": ["영상 보기: 크로스 패턴", "動画：クロスパターン"],
+    "Video: truing the wheel": ["영상 보기: 휠 정렬", "動画：振れ取り"],
+    "Fill in the numbers above. When the wheel check has no red marks, the building steps appear here.": ["위에 숫자를 입력하세요. 휠 점검에 빨간 표시가 없으면 여기에 만드는 과정이 나옵니다.", "上に数値を入力してください。ホイールのチェックに赤い印がなければ、ここに組み方が表示されます。"],
+    "Fix the red marks in the wheel check first. Then the building steps appear here.": ["먼저 휠 점검의 빨간 표시를 고치세요. 그러면 여기에 만드는 과정이 나옵니다.", "先にホイールのチェックの赤い印を直してください。直すと、ここに組み方が表示されます。"],
+    "These steps need a number of spokes that divides by 4 (20, 24, 28, 32, 36 ...).": ["이 과정은 스포크 개수가 4로 나누어질 때만 볼 수 있습니다 (20, 24, 28, 32, 36개 등).", "この手順は、スポークの本数が4で割り切れるときに表示されます（20、24、28、32、36本など）。"],
+    "Install the first spoke on the non-drive-side flange": ["Non-Drive Side(왼쪽) 플랜지에 첫 번째 스포크를 설치합니다", "反ドライブ側フランジに最初のスポークを取り付けます"],
+    "Insert one spoke from OUT to IN.": ["스포크를 밖에서 안(OUT → IN) 방향으로 1개 끼웁니다.", "スポークをOUTからINの向きに1本通します。"],
+    "Install the first spoke on the drive-side flange": ["Drive Side(오른쪽) 플랜지에 두 번째 스포크를 설치합니다", "ドライブ側フランジに2本目のスポークを取り付けます"],
+    "On the other side, find the nearest hole. Insert one spoke from OUT to IN.": ["반대쪽 플랜지에서 가장 가까운 구멍을 찾아, 밖에서 안(OUT → IN) 방향으로 1개 끼웁니다.", "反対側のフランジで一番近い穴を見つけ、OUTからINの向きに1本通します。"],
+    "Put a nipple on the first spoke next to the valve hole (non-drive side)": ["밸브 구멍 옆에 Non-Drive Side(왼쪽) 첫 스포크의 니플을 설치합니다", "バルブ穴の隣で、反ドライブ側の最初のスポークにニップルを取り付けます"],
+    "Put the purple spoke in the rim hole next to the valve hole.": ["보라색 스포크를 밸브 구멍 바로 옆 림 구멍에 끼웁니다.", "紫のスポークを、バルブ穴の隣のリム穴に通します。"],
+    "Turn the nipple a little, just enough to hold the spoke.": ["니플을 조금만 돌려 끼워서 스포크를 고정합니다.", "ニップルを少しだけ回して、スポークを固定します。"],
+    "Install the second spoke next to the first (drive side)": ["첫 스포크 옆에 Drive Side(오른쪽) 스포크를 설치합니다", "最初のスポークの隣に、ドライブ側の2本目のスポークを取り付けます"],
+    "The hub now hangs steadily from the rim.": ["이제 허브가 안정되게 매달립니다.", "これでハブが安定してぶら下がります。"],
+    "Do not tighten all the way. Leave about 1 mm of thread showing.": ["끝까지 조이지 마세요. 나사산이 1mm 정도 보이게 남깁니다.", "最後まで締めないでください。ねじ山を約1mm残します。"],
+    "Non-drive-side flange: install spokes from OUT to IN": ["Non-Drive Side(왼쪽) 플랜지: 밖에서 안(OUT → IN)으로 스포크 설치", "反ドライブ側フランジ：OUTからINの向きにスポークを取り付けます"],
+    "Purple spokes: use every other hole in the flange.": ["보라색 스포크: 플랜지 구멍을 하나씩 건너뛰며 끼웁니다.", "紫のスポーク：フランジの穴を1つおきに使います。"],
+    "Skip three holes in the rim and use the fourth. Repeat for the rest of the purple spokes.": ["림 구멍은 3개를 건너뛰고 4번째에 끼웁니다. 나머지 보라색 스포크도 같은 방법으로 끼웁니다.", "リムの穴を3つ飛ばして、4番目の穴に取り付けます。残りの紫のスポークも同じパターンで取り付けます。"],
+    "Purple spokes: use every hole in the flange.": ["보라색 스포크: 플랜지의 모든 구멍에 끼웁니다.", "紫のスポーク：フランジのすべての穴に通します。"],
+    "Skip one hole in the rim and use the next. Repeat for the rest of the purple spokes.": ["림 구멍은 1개를 건너뛰고 다음 구멍에 끼웁니다. 나머지 보라색 스포크도 같은 방법으로 끼웁니다.", "リムの穴を1つ飛ばして、次の穴に取り付けます。残りの紫のスポークも同じパターンで取り付けます。"],
+    "Drive-side flange: install spokes from OUT to IN": ["Drive Side(오른쪽) 플랜지: 밖에서 안(OUT → IN)으로 스포크 설치", "ドライブ側フランジ：OUTからINの向きにスポークを取り付けます"],
+    "Green spokes: use every other hole in the flange.": ["초록색 스포크: 플랜지 구멍을 하나씩 건너뛰며 끼웁니다.", "緑のスポーク：フランジの穴を1つおきに使います。"],
+    "Go counterclockwise and use every fourth rim hole, next to each purple spoke.": ["반시계 방향으로 가며 림의 4번째 구멍마다, 보라색 스포크 바로 옆에 끼웁니다.", "反時計回りに4番目の穴ごとに、紫のスポークの隣に取り付けます。"],
+    "Green spokes: use every hole in the flange.": ["초록색 스포크: 플랜지의 모든 구멍에 끼웁니다.", "緑のスポーク：フランジのすべての穴に通します。"],
+    "Fill the empty rim holes between the purple spokes.": ["보라색 스포크 사이에 남은 림 구멍에 끼웁니다.", "紫のスポークの間に残ったリム穴に取り付けます。"],
+    "Turn the hub left as far as it goes": ["허브를 왼쪽으로 끝까지 돌립니다", "ハブを左へ止まるまで回します"],
+    "Left as seen from the drive side.": ["Drive Side(오른쪽)에서 봤을 때 왼쪽입니다.", "ドライブ側から見て左です。"],
+    "Check the valve hole: if you turn the hub the wrong way, spokes block the valve and you cannot attach a pump.": ["스포크 방향과 밸브 구멍 위치를 확인하세요. 반대로 돌리면 스포크가 밸브를 가려 바람을 넣을 수 없습니다.", "スポークの向きとバルブ穴を確認します。逆に回すと、スポークがバルブをふさぎ、空気を入れられません。"],
+    "Fill the remaining flange holes from IN to OUT": ["남은 플랜지 구멍에 안에서 밖(IN → OUT)으로 스포크 설치", "残りの穴にスポークを取り付けます：フランジのINからOUTの向き"],
+    "From here on, install every spoke from IN to OUT.": ["이제부터 모든 스포크는 안에서 밖(IN → OUT) 방향으로 설치합니다.", "ここからは、すべてのスポークをINからOUTの向きに取り付けます。"],
+    "New to this? Attach all the drive-side spokes first (orange), then do the non-drive side (blue).": ["초보자는 Drive Side(주황색)를 전부 림에 고정한 다음 Non-Drive Side(파란색)를 설치하세요.", "初心者は、先にドライブ側（オレンジ）をすべてリムに固定し、その後で反ドライブ側（青）を取り付けてください。"],
+    "Install one spoke in the opposite direction": ["반대 방향으로 스포크를 먼저 한 개 설치합니다", "反対向きのスポークを、まず1本取り付けます"],
+    "The orange spoke crosses {0} green spokes on the same flange. That makes a {0}-cross wheel.": ["주황색 스포크가 같은 플랜지의 초록색 스포크와 {0}번 교차합니다. 그래서 {0} 크로스입니다.", "オレンジのスポークが、同じフランジの緑のスポークと{0}回交差します。これが{0}クロスです。"],
+    "Lace with or without interlacing": ["스포크 패턴: 오버랩 / 논오버랩", "スポークパターン：Overlap / Non-Overlap"],
+    "Weave at the last cross: pass the orange spoke behind the green one.": ["오버랩: 마지막 크로스에서 주황색 스포크를 초록색 스포크 뒤로 통과시킵니다.", "Overlap：最後のクロスで、オレンジのスポークを緑のスポークの後ろに通します。"],
+    "Bend the spoke like a bow, but never fold it. Tension pulls it straight again.": ["스포크를 활처럼 구부리되 꺾으면 안 됩니다. 장력을 주면 다시 곧게 펴집니다.", "スポークを弓のように曲げますが、折ってはいけません。張力をかけると、またまっすぐになります。"],
+    "Thick or short spokes hardly bend. Let them pass each other without weaving.": ["논오버랩: 두껍거나 짧은 스포크는 거의 휘지 않으므로, 서로 엮지 않고 그대로 지나가게 합니다.", "Non-Overlap：太いスポークや短いスポークはほとんど曲がらないので、編まずにそのまま交差させます。"],
+    "Almost every regular bicycle wheel weaves the spokes at the last cross.": ["일반 자전거 휠은 거의 모두 마지막 크로스에서 스포크를 엮습니다.", "普通の自転車のホイールは、ほとんどが最後のクロスでスポークを編みます。"],
+    "Repeat the pattern for the remaining spokes": ["나머지 스포크를 같은 패턴으로 전부 설치합니다", "残りのスポークも同じパターンで繰り返し取り付けます"],
+    "Orange spokes first, then blue spokes.": ["주황색 스포크를 먼저, 그다음 파란색 스포크를 설치합니다.", "オレンジのスポークを先に、次に青いスポークを取り付けます。"],
+    "Around the rim the order is always purple, green, blue, orange.": ["림 구멍의 순서는 항상 보라, 초록, 파랑, 주황입니다.", "リムの穴の順番は、いつも紫、緑、青、オレンジです。"],
+    "Get ready to true the wheel": ["림 정렬을 준비합니다", "振れ取りの準備をします"],
+    "Tighten every nipple until about 1 mm of thread shows.": ["모든 니플을 나사산이 1mm 정도 보일 때까지 조입니다.", "すべてのニップルを、ねじ山が約1mm見えるまで締めます。"],
+    "Put a tag on the spoke next to the valve hole. It shows you where to start and stop.": ["밸브 구멍 옆 스포크에 이름표를 붙이면 시작과 끝을 알 수 있습니다.", "バルブ穴の隣のスポークにタグを付けると、始点と終点が分かります。"],
+    "Truing order: side to side, up and down, centering (dishing), then side to side again.": ["정렬 순서: 좌우 → 상하 → 센터(디싱) → 다시 좌우", "振れ取りの順番：横振れ → 縦振れ → センター出し → もう一度、横振れ"],
+    "Mark the valve hole with tape so you can find it easily.": ["밸브 구멍에 테이프를 붙여 두면 찾기 쉽습니다.", "バルブ穴にテープを貼っておくと、見つけやすくなります。"],
+    "You can bend a spoke a little to get it in. Tension pulls it straight again.": ["끼울 때 스포크를 조금 구부려도 됩니다. 장력을 주면 다시 곧게 펴집니다.", "通すとき、スポークを少し曲げてもかまいません。張力をかけると、またまっすぐになります。"],
+    "Very large motor or small rim: insert every spoke from OUT to IN instead.": ["모터가 아주 크거나 림이 작으면 모든 스포크를 밖에서 안(OUT → IN)으로만 끼웁니다.", "モーターがとても大きいときやリムが小さいときは、すべてのスポークをOUTからINの向きに通します。"],
+    "Keep the crossed spokes away from the valve hole.": ["교차한 스포크가 밸브 구멍을 가리지 않게 합니다.", "交差したスポークがバルブ穴をふさがないようにします。"],
     "Target": ["기준", "基準"],
     "{0} spoke end: {1}": ["{0} 스포크 끝: {1}", "{0}スポークの先端：{1}"]
   }, LANG = 'en';
@@ -416,29 +502,66 @@ function tr(k) {
     return o;
   }
   /*ENDCHECK*/
-  var gl = $('gl').getContext('webgl', { antialias: true }), prog, buf, count = 0, yaw = 35, pitch = 12, zoom = 1, V;
-  function start() {
-    var sh = function (t, c) { var s = gl.createShader(t); gl.shaderSource(s, c); gl.compileShader(s); gl.attachShader(prog, s); };
-    prog = gl.createProgram();
-    sh(gl.VERTEX_SHADER, 'attribute vec3 p,n,c;uniform mat3 m;uniform vec2 f;varying vec3 N,C;void main(){vec3 v=m*p;N=m*n;C=c;float z=v.z-4.;gl_Position=vec4(f*v.xy,-1.22*z-2.22,-z);}');
-    sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec3 N,C;void main(){vec3 n=normalize(N);if(n.z<0.)n=-n;float d=max(dot(n,normalize(vec3(.4,.7,.8))),0.),e=max(dot(n,normalize(vec3(-.7,-.1,.5))),0.),s=pow(max(dot(n,normalize(vec3(.2,.4,1.))),0.),30.);gl_FragColor=vec4(C*(.42+.6*d+.22*e)+.22*s,1.);}');
-    gl.linkProgram(prog); gl.useProgram(prog); buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    ['p', 'n', 'c'].forEach(function (k, i) { var l = gl.getAttribLocation(prog, k); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 36, i * 12); });
-    gl.enable(gl.DEPTH_TEST);
+  var V;
+  function glide(run, ms, step, line, end) {
+    cancelAnimationFrame(run.id);
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { step(1); if (end) end(); return; }
+    var t0 = performance.now();
+    run.id = requestAnimationFrame(function f(now) {
+      var t = Math.max(0, Math.min(1, (now - t0) / ms)); step(line ? t : t * t * (3 - 2 * t));
+      if (t < 1) run.id = requestAnimationFrame(f); else if (end) end();
+    });
   }
-  function paint() {
-    if (!gl || !prog) return;
-    var c = $('gl'), k = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k);
-    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    gl.viewport(0, 0, w, h); gl.clearColor(.957, .961, .965, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (!count || !w || !h) return;
-    var y = yaw * Math.PI / 180, q = pitch * Math.PI / 180, cy = Math.cos(y), sy = Math.sin(y), cq = Math.cos(q), sq = Math.sin(q), f = 3.25 * zoom, a = w / h;
-    gl.uniformMatrix3fv(gl.getUniformLocation(prog, 'm'), false, [cy, sq * sy, -cq * sy, 0, cq, sq, sy, -sq * cy, cq * cy]);
-    gl.uniform2f(gl.getUniformLocation(prog, 'f'), a > 1 ? f / a : f, a > 1 ? f : f * a);
-    gl.drawArrays(gl.TRIANGLES, 0, count);
+  // a 3D window: drawing, dragging, arrow keys and view buttons
+  function Stage(cv, spin) {
+    var gl = cv.getContext('webgl', { antialias: true }), prog, buf, count = 0, yaw = 35, pitch = 12, zoom = 1, px = 0, py = 0, run = {}, aim = { yaw: yaw, pitch: pitch, zoom: zoom }, drag = null, spinT = 0;
+    function start() {
+      var sh = function (t, c) { var s = gl.createShader(t); gl.shaderSource(s, c); gl.compileShader(s); gl.attachShader(prog, s); };
+      prog = gl.createProgram();
+      sh(gl.VERTEX_SHADER, 'attribute vec3 p,n,c;uniform mat3 m;uniform vec2 f;uniform vec3 o;varying vec3 N,C;void main(){vec3 v=m*(p-o);N=m*n;C=c;float z=v.z-4.;gl_Position=vec4(f*v.xy,-1.22*z-2.22,-z);}');
+      sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec3 N,C;void main(){vec3 n=normalize(N);if(n.z<0.)n=-n;float d=max(dot(n,normalize(vec3(.4,.7,.8))),0.),e=max(dot(n,normalize(vec3(-.7,-.1,.5))),0.),s=pow(max(dot(n,normalize(vec3(.2,.4,1.))),0.),30.);gl_FragColor=vec4(C*(.42+.6*d+.22*e)+.22*s,1.);}');
+      gl.linkProgram(prog); gl.useProgram(prog); buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      ['p', 'n', 'c'].forEach(function (k, i) { var l = gl.getAttribLocation(prog, k); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 36, i * 12); });
+      gl.enable(gl.DEPTH_TEST);
+    }
+    function paint() {
+      if (!gl || !prog) return;
+      var c = cv, k = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k);
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      gl.viewport(0, 0, w, h); gl.clearColor(.957, .961, .965, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      if (!count || !w || !h) return;
+      var y = yaw * Math.PI / 180, q = pitch * Math.PI / 180, cy = Math.cos(y), sy = Math.sin(y), cq = Math.cos(q), sq = Math.sin(q), f = 3.25 * zoom, a = w / h;
+      gl.uniformMatrix3fv(gl.getUniformLocation(prog, 'm'), false, [cy, sq * sy, -cq * sy, 0, cq, sq, sy, -sq * cy, cq * cy]);
+      gl.uniform2f(gl.getUniformLocation(prog, 'f'), a > 1 ? f / a : f, a > 1 ? f : f * a);
+      gl.uniform3f(gl.getUniformLocation(prog, 'o'), px, py, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, count);
+    }
+    function look(y, p, z, X, Y) {
+      yaw = ((yaw - y + 180) % 360 + 360) % 360 - 180 + y;
+      var a = yaw, b = pitch, c = zoom, d = px, e = py; if (X === undefined) { X = px; Y = py; } aim = { yaw: y, pitch: p, zoom: z };
+      glide(run, 600, function (t) { yaw = a + (y - a) * t; pitch = b + (p - b) * t; zoom = c + (z - c) * t; px = d + (X - d) * t; py = e + (Y - e) * t; paint(); });
+    }
+    // slow turn from the moment the wheel appears until the reader touches it
+    function turn(now) {
+      if (!spin) return;
+      var b = cv.getBoundingClientRect();
+      if (count && b.bottom > 0 && b.top < innerHeight) { yaw = (yaw - Math.min(now - spinT, 50) * .012) % 360; paint(); }
+      spinT = now; requestAnimationFrame(turn);
+    }
+    function stop() { if (spin) { spin = false; aim = { yaw: yaw, pitch: pitch, zoom: zoom }; } }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) spin = false;
+    if (gl && spin) requestAnimationFrame(turn);
+    cv.addEventListener('pointerdown', function (e) { stop(); cancelAnimationFrame(run.id); drag = [e.clientX, e.clientY, yaw, pitch]; this.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', function (e) { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .5; pitch = Math.max(-85, Math.min(85, drag[3] + (e.clientY - drag[1]) * .5)); aim = { yaw: yaw, pitch: pitch, zoom: zoom }; paint(); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { drag = null; }); });
+    cv.addEventListener('keydown', function (e) { var k = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (!k) return; e.preventDefault(); stop(); look(aim.yaw + k[0], Math.max(-85, Math.min(85, aim.pitch + k[1])), aim.zoom); });
+    cv.parentNode.querySelector('.views').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; stop(); if (b.dataset.v) { var v = b.dataset.v.split(','); look(+v[0], +v[1], 1, 0, 0); } else look(aim.yaw, aim.pitch, Math.max(.6, Math.min(6, aim.zoom * b.dataset.z))); });
+    window.addEventListener('resize', paint);
+    return { ok: !!gl, look: look, show: function (v) { if (!gl) return; if (!prog) start(); count = v.length / 9; if (count) gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW); paint(); } };
   }
-  function build(g, own, calc) {
-    V = []; var K = 1 / (g.erd / 2 + 16), PI = Math.PI;
+  var one = Stage($('gl'), true), two = Stage($('gl2'), false);
+  function kit(K) {
+    var PI = Math.PI;
     var put = function (p, n, c) { V.push(p[0] * K, p[1] * K, p[2] * K, n[0], n[1], n[2], c[0], c[1], c[2]); };
     // turned part around the axle: list of [z, radius]
     var lathe = function (pr, seg, c) {
@@ -458,8 +581,15 @@ function tr(k) {
         put(P(a, N[0]), N[0], c); put(P(b, N[0]), N[0], c); put(P(b, N[1]), N[1], c); put(P(a, N[0]), N[0], c); put(P(b, N[1]), N[1], c); put(P(a, N[1]), N[1], c);
       }
     };
-    var steel = [.72, .74, .77], dark = [.4, .43, .47], black = [.27, .29, .32], red = [.93, .1, .1], R = g.erd / 2;
-    lathe([[-6, R - 3], [6, R - 3], [11, R + 4], [12.5, R + 14], [10.5, R + 14], [9, R + 5], [-9, R + 5], [-10.5, R + 14], [-12.5, R + 14], [-11, R + 4], [-6, R - 3]], 96, dark);
+    return { lathe: lathe, rod: rod };
+  }
+  var steel = [.72, .74, .77];
+  function rimMesh(g, k) {
+    var R = g.erd / 2, dark = [.4, .43, .47];
+    k.lathe([[-6, R - 3], [6, R - 3], [11, R + 4], [12.5, R + 14], [10.5, R + 14], [9, R + 5], [-9, R + 5], [-10.5, R + 14], [-12.5, R + 14], [-11, R + 4], [-6, R - 3]], 96, dark);
+  }
+  function hubMesh(g, k) {
+    var PI = Math.PI, lathe = k.lathe, rod = k.rod, black = [.27, .29, .32];
     var half = isNaN(g.axle) ? Math.max(g.lc, g.rc) + 25 : g.axle / 2, rl = g.lf / 2, rr = g.rf / 2, core = Math.min(rl, rr), sh = core > 45 ? core - 8 : Math.max(core * .55, 9);
     lathe([[-half - 7, 0], [-half - 7, 5], [half + 7, 5], [half + 7, 0]], 24, steel);
     lathe([[-half, 5], [-half, 9], [half, 9], [half, 5]], 24, steel);
@@ -476,6 +606,10 @@ function tr(k) {
     }
     var cs = mix(g.rc + 6, br + 1);
     if (g.type === 'R' && half - cs > mix(18, 8)) lathe([[cs, 5], [cs, 17], [half - 4, 17], [half - 4, 5]], 18, steel);
+  }
+  function build(g, own) {
+    V = []; var k = kit(1 / (g.erd / 2 + 16)), rod = k.rod, PI = Math.PI, R = g.erd / 2, rl = g.lf / 2, rr = g.rf / 2, red = [.93, .1, .1];
+    rimMesh(g, k); hubMesh(g, k);
     var step = 2 * PI / g.n, m = Math.floor(g.n / 2);
     [[-1, rl, g.lc, 0, [.54, .31, .75]], [1, rr, g.rc, 1, [.18, .62, .36]]].forEach(function (s, k) {
       var rt = own[k], bad = rt && rt.l === 'bad', col = bad ? [.86, .25, .2] : s[4];
@@ -487,8 +621,7 @@ function tr(k) {
         if (!bad || dd > 0 || dd > -10) rod(at(L - 11), at(L), 2.2, steel);
       }
     });
-    if (!prog) start();
-    count = V.length / 9; gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
+    one.show(V);
   }
   function inset(side, r) {
     var y = Math.max(8, Math.min(112, 34 - r.d * 4)), c = { ok: '#2b8a3e', warn: '#b35c00', bad: '#c92a2a' }[r.l];
@@ -511,48 +644,125 @@ function tr(k) {
     $('buyN').textContent = tr(fits && done ? 'Whole mm size, 0 to 1 mm shorter than calculated. Do not round up: a long spoke can poke through the rim tape and puncture the tube.' : 'Press Calculate to see the size to buy.');
     var asked = !isNaN(num('ownL')) || !isNaN(num('ownR')); if (asked && !done) list.unshift(['warn', tr('Press Calculate to check the spokes you have.')]);
     $('chk').innerHTML = ''; (list.length ? list : [['warn', tr('Waiting for your measurements.')]]).forEach(function (c) { var li = document.createElement('li'); li.className = c[0]; li.textContent = c[1]; $('chk').appendChild(li); });
-    $('empty').hidden = fits && !!gl; $('empty').textContent = tr(gl ? 'Fill in the numbers above to see your wheel in 3D.' : 'This device cannot show 3D. The checks still work.');
-    if (gl) { if (fits) morph(g, own, calc); else { cancelAnimationFrame(shapeRun.id); shape = null; count = 0; paint(); } }
+    $('empty').hidden = fits && one.ok; $('empty').textContent = tr(one.ok ? 'Fill in the numbers above to see your wheel in 3D.' : 'This device cannot show 3D. The checks still work.');
+    if (fits) morph(g, own); else { cancelAnimationFrame(shapeRun.id); shape = null; one.show([]); }
+    laceUpdate(g, list, fits);
   }
   // ---- smooth movement ----
   var MOTOR = 105; // mm flange diameter: 250 W hub motors start at about 108 mm
-  var shape = null, shapeRun = {}, viewRun = {}, aim = { yaw: yaw, pitch: pitch, zoom: zoom };
-  function glide(run, ms, step) {
-    cancelAnimationFrame(run.id);
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return step(1);
-    var t0 = performance.now();
-    run.id = requestAnimationFrame(function f(now) {
-      var t = Math.max(0, Math.min(1, (now - t0) / ms)); step(t * t * (3 - 2 * t));
-      if (t < 1) run.id = requestAnimationFrame(f);
-    });
-  }
-  function morph(g, own, calc) {
+  var shape = null, shapeRun = {};
+  function morph(g, own) {
     var K = ['erd', 'axle', 'lc', 'rc', 'lf', 'rf', 'm'], from = shape;
     if (isNaN(g.axle)) g.axle = 2 * (Math.max(g.lc, g.rc) + 25);
     g.m = Math.min(g.lf, g.rf) >= MOTOR ? 1 : 0;
-    var show = function (t) { shape = {}; for (var k in g) shape[k] = g[k]; if (from) K.forEach(function (k) { shape[k] = from[k] + (g[k] - from[k]) * t; }); build(shape, own, calc); paint(); };
+    var show = function (t) { shape = {}; for (var k in g) shape[k] = g[k]; if (from) K.forEach(function (k) { shape[k] = from[k] + (g[k] - from[k]) * t; }); build(shape, own); };
     if (!from || K.every(function (k) { return Math.abs(from[k] - g[k]) < 1e-6; })) { cancelAnimationFrame(shapeRun.id); show(1); } else glide(shapeRun, 700, show);
   }
-  function look(y, p, z) {
-    var a = yaw, b = pitch, c = zoom; aim = { yaw: y, pitch: p, zoom: z };
-    glide(viewRun, 600, function (t) { yaw = a + (y - a) * t; pitch = b + (p - b) * t; zoom = c + (z - c) * t; paint(); });
+  // ---- building the wheel, step by step: order, directions and colours of the Wheel book p43-58 and the video youtu.be/oRPpp65Phbk ----
+  // rim holes counted counterclockwise from the valve, seen from the drive side: purple (left, OUT to IN), green (right, OUT to IN), blue (left, IN to OUT), orange (right, IN to OUT)
+  var HUE = [[.62, .16, .66], [.2, .62, .25], [.25, .28, .8], [.93, .42, .08]], HEX = ['#9e2aa8', '#339e40', '#4047cc', '#ed6b14'];
+  var VIEW = [0, [62, 14, 1.15], [62, 14, 1.15], [18, 8, 1], [18, 8, 1], [28, 10, .95], [28, 10, .95], [0, 0, .95], [58, 12, 1], [0, 0, 1], [40, 10, 3.4], [35, 12, 1], [0, 0, 1]];
+  var TIME = [0, 2400, 2400, 1500, 1500, 5000, 5000, 3000, 2600, 2000, 2200, 8000, 600];
+  var VIDEO = { a: ['https://youtu.be/oRPpp65Phbk', 'Video: spoke installation'], b: ['https://youtu.be/yupEDC9OFkQ', 'Video: cross patterns'], c: ['https://youtu.be/j13zHBstTsQ', 'Video: truing the wheel'] };
+  var made = null, stepAt = 0, stepRun = {}, playing = false, hold = 0;
+  function ease(t, a, b) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
+  function laceSteps(g) { return g.x ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [1, 2, 3, 4, 5, 6, 12]; }
+  // how far one spoke is at time t (0-1) of a step: slid into the flange, swung to the rim, woven behind its last cross, nipple on
+  function spokeState(c, o, m, s, t) {
+    var past = function (k) { return s > k ? 1 : 0; }, at = function (k, a, b) { return s === k ? ease(t, a, b) : past(k); }, go = function (k, a, b, from) { var q = a + (b - a) * .7 * (m > from + 1 ? (o - from) / (m - from - 1) : 0); return [q, q + (b - a) * .3]; }, w;
+    if (c < 2 && !o) return { ins: at(c + 1, 0, .5), sw: at(c + 1, .5, 1), nip: at(c + 3, 0, .9), weave: 0 };
+    if (c < 2) { w = go(c + 5, 0, 1, 1); var d = w[1] - w[0]; return { ins: at(c + 5, w[0], w[0] + d * .4), sw: at(c + 5, w[0] + d * .4, w[0] + d * .75), nip: at(c + 5, w[0] + d * .7, w[1]), weave: 0 }; }
+    if (c === 3) {
+      if (!o) return { ins: at(8, 0, 1), sw: at(9, 0, .75), nip: at(9, .7, 1), weave: at(10, .15, .85) };
+      w = go(11, 0, .45, 1); return { ins: s === 8 ? at(8, 0, 1) : at(11, w[0], w[0] + .05), sw: at(11, w[0] + .04, w[1] - .03), nip: at(11, w[1] - .04, w[1]), weave: at(11, w[0], w[1]) };
+    }
+    w = go(11, .47, 1, 0); return { ins: at(11, w[0], w[0] + .06), sw: at(11, w[0] + .05, w[1] - .02), nip: at(11, w[1] - .04, w[1]), weave: at(11, w[0] + .05, w[1]) };
   }
-  // slow turn from the moment the wheel appears until the reader touches it
-  var spin = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), spinT = 0;
-  function turn(now) {
-    if (!spin) return;
-    if (count) { yaw = (yaw - Math.min(now - spinT, 50) * .012) % 360; paint(); }
-    spinT = now; requestAnimationFrame(turn);
+  function lace(g, s, t) {
+    V = []; var k = kit(1 / (g.erd / 2 + 16)), PI = Math.PI, R = g.erd / 2, st = 2 * PI / g.n, P = g.x ? 4 : 2, turn = g.x ? s > 7 ? 1 : s === 7 ? ease(t, .05, .9) : 0 : 1;
+    if (s > 2) rimMesh(g, k); hubMesh(g, k);
+    var add = function (p, d, l) { return [p[0] + d[0] * l, p[1] + d[1] * l, p[2] + d[2] * l]; }, unit = function (a, b) { var d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(d[0], d[1], d[2]); return d.map(function (v) { return v / l; }); };
+    var rimA = function (i) { return PI / 2 + (i + .5) * st; }, back = (1 - turn) * 2 * g.x * st, rimP = function (i) { return [R * Math.cos(rimA(i)), R * Math.sin(rimA(i)), 0]; };
+    var hubP = function (i, c, dz) { var a = rimA(i) + (c < 2 ? 2 : -2) * g.x * st - back, r = (c % 2 ? g.rf : g.lf) / 2; return [r * Math.cos(a), r * Math.sin(a), (c % 2 ? g.rc : -g.lc) + dz]; };
+    var now = { 5: 0, 6: 1, 3: 0, 4: 1, 9: 3, 10: 3 }[s];
+    for (var i = 0; i < g.n; i++) {
+      var c = i % P, side = c % 2 ? 1 : -1, face = c < 2 ? -side : side, o = Math.floor(i / P), q = spokeState(c, o, g.n / P, s, t), z0 = c % 2 ? g.rc : -g.lc;
+      var hole = hubP(i, c, 0); k.rod([hole[0], hole[1], z0 - 1.9], [hole[0], hole[1], z0 + 1.9], 1.6, [.86, .87, .88]);
+      if (s > 2) { var e = rimP(i), u = [e[0] / R, e[1] / R, 0]; k.rod(add(e, u, -4.2), e, 2.4, c === now || s === 11 ? HUE[c] : [.8, .82, .84]); }
+      if (!q.ins) continue;
+      var h = hubP(i, c, face * 2.6), end = rimP(i), d0 = [0, 0, face], d1 = unit(h, end), F = hubP(i, c, face * 2.6), L; F = null;
+      var a = 4 * PI * g.x / g.n, r = (c % 2 ? g.rf : g.lf) / 2; L = Math.sqrt(R * R + r * r - 2 * R * r * Math.cos(a) + h[2] * h[2]);
+      if (q.ins < 1) { var b0 = add(h, d0, -(L + 25) * (1 - q.ins)); k.rod(b0, add(b0, d0, L), 1.9, HUE[c]); k.rod(add(b0, d0, -1.6), b0, 2.8, HUE[c]); continue; }
+      var w = q.sw * PI / 2, dir = d0.map(function (v, j) { return v * Math.cos(w) + d1[j] * Math.sin(w); }), l0 = Math.hypot(dir[0], dir[1], dir[2]), tip; dir = dir.map(function (v) { return v / l0; }); tip = add(h, dir, L);
+      k.rod([h[0], h[1], z0 - face * 3.6], [h[0], h[1], z0 - face * 1.7], 2.8, HUE[c]); k.rod([h[0], h[1], z0 - face * 1.8], h, 1.9, HUE[c]);
+      if (c > 1 && q.weave && g.weave) {
+        // last cross: the neighbour two rim holes back towards the valve on the same flange
+        var A = h, B = end, C = hubP(i - 2, c - 2, -side * 2.6), D = rimP(i - 2), rx = B[0] - A[0], ry = B[1] - A[1], sx = D[0] - C[0], sy = D[1] - C[1], den = rx * sy - ry * sx, m = ((C[0] - A[0]) * sy - (C[1] - A[1]) * sx) / den, n = ((C[0] - A[0]) * ry - (C[1] - A[1]) * rx) / den;
+        var mid = add(h, dir, L * m); mid[2] += (C[2] * (1 - n) - side * 3.4 - mid[2]) * q.weave * q.sw; k.rod(h, mid, 1.9, HUE[c]); k.rod(mid, tip, 1.9, HUE[c]);
+      } else k.rod(h, tip, 1.9, HUE[c]);
+      if (q.nip) { var f = (1 - q.nip) * 70, n0 = add(tip, dir, f); k.rod(add(n0, dir, -11), n0, 2.3, [.72, .74, .77]); k.rod(add(n0, dir, -1.5), add(n0, dir, 1.5), 3.6, [.72, .74, .77]); }
+      if (s === 12 && !i) k.rod(add(h, dir, L * .8), add(h, dir, L * .88), 6, [1, .82, .1]);
+    }
+    if (s > 2) { k.rod([0, R - 34, 0], [0, R, 0], 3, [.8, .62, .22]); k.rod([0, R - 44, 0], [0, R - 32, 0], 3.8, [.15, .15, .16]); }
+    two.show(V);
   }
-  function stopSpin() { if (spin) { spin = false; aim = { yaw: yaw, pitch: pitch, zoom: zoom }; } }
-  if (gl && spin) requestAnimationFrame(turn);
-  var drag = null;
-  $('gl').addEventListener('pointerdown', function (e) { stopSpin(); cancelAnimationFrame(viewRun.id); drag = [e.clientX, e.clientY, yaw, pitch]; this.setPointerCapture(e.pointerId); });
-  $('gl').addEventListener('pointermove', function (e) { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .5; pitch = Math.max(-85, Math.min(85, drag[3] + (e.clientY - drag[1]) * .5)); aim = { yaw: yaw, pitch: pitch, zoom: zoom }; paint(); });
-  ['pointerup', 'pointercancel'].forEach(function (t) { $('gl').addEventListener(t, function () { drag = null; }); });
-  $('gl').addEventListener('keydown', function (e) { var k = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (!k) return; e.preventDefault(); stopSpin(); look(aim.yaw + k[0], Math.max(-85, Math.min(85, aim.pitch + k[1])), aim.zoom); });
-  $('views').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; stopSpin(); if (b.dataset.v) { var v = b.dataset.v.split(','); yaw = ((yaw - v[0] + 180) % 360 + 360) % 360 - 180 + +v[0]; look(+v[0], +v[1], 1); } else look(aim.yaw, aim.pitch, Math.max(.6, Math.min(6, aim.zoom * b.dataset.z))); });
-  window.addEventListener('resize', paint);
+  function stepText(g, s) {
+    var x = g.x;
+    return {
+      1: ['Install the first spoke on the non-drive-side flange', ['Insert one spoke from OUT to IN.']],
+      2: ['Install the first spoke on the drive-side flange', ['On the other side, find the nearest hole. Insert one spoke from OUT to IN.']],
+      3: ['Put a nipple on the first spoke next to the valve hole (non-drive side)', ['Mark the valve hole with tape so you can find it easily.', 'Put the purple spoke in the rim hole next to the valve hole.', 'Turn the nipple a little, just enough to hold the spoke.']],
+      4: ['Install the second spoke next to the first (drive side)', ['The hub now hangs steadily from the rim.', 'Do not tighten all the way. Leave about 1 mm of thread showing.']],
+      5: ['Non-drive-side flange: install spokes from OUT to IN', x ? ['Purple spokes: use every other hole in the flange.', 'Skip three holes in the rim and use the fourth. Repeat for the rest of the purple spokes.'] : ['Purple spokes: use every hole in the flange.', 'Skip one hole in the rim and use the next. Repeat for the rest of the purple spokes.']],
+      6: ['Drive-side flange: install spokes from OUT to IN', x ? ['Green spokes: use every other hole in the flange.', 'Go counterclockwise and use every fourth rim hole, next to each purple spoke.', 'You can bend a spoke a little to get it in. Tension pulls it straight again.'] : ['Green spokes: use every hole in the flange.', 'Fill the empty rim holes between the purple spokes.']],
+      7: ['Turn the hub left as far as it goes', ['Left as seen from the drive side.', 'Check the valve hole: if you turn the hub the wrong way, spokes block the valve and you cannot attach a pump.']],
+      8: ['Fill the remaining flange holes from IN to OUT', ['From here on, install every spoke from IN to OUT.', 'New to this? Attach all the drive-side spokes first (orange), then do the non-drive side (blue).'].concat(g.m ? ['Very large motor or small rim: insert every spoke from OUT to IN instead.'] : [])],
+      9: ['Install one spoke in the opposite direction', [tr('The orange spoke crosses {0} green spokes on the same flange. That makes a {0}-cross wheel.', x), 'Keep the crossed spokes away from the valve hole.']],
+      10: ['Lace with or without interlacing', g.weave ? ['Weave at the last cross: pass the orange spoke behind the green one.', 'Bend the spoke like a bow, but never fold it. Tension pulls it straight again.'] : ['Thick or short spokes hardly bend. Let them pass each other without weaving.', 'Almost every regular bicycle wheel weaves the spokes at the last cross.']],
+      11: ['Repeat the pattern for the remaining spokes', ['Orange spokes first, then blue spokes.', 'Around the rim the order is always purple, green, blue, orange.']],
+      12: ['Get ready to true the wheel', ['Tighten every nipple until about 1 mm of thread shows.', 'Put a tag on the spoke next to the valve hole. It shows you where to start and stop.', 'Truing order: side to side, up and down, centering (dishing), then side to side again.']]
+    }[s];
+  }
+  function stepPanel() {
+    var L = laceSteps(made), s = L[stepAt], T = stepText(made, s), v = VIDEO[s === 12 ? 'c' : s === 9 || s === 10 ? 'b' : 'a'];
+    $('mkN').innerHTML = L.map(function (n, i) { return '<button type="button" data-i="' + i + '"' + (i === stepAt ? ' aria-current="step"' : '') + ' aria-label="' + tr('Step {0}', i + 1) + '">' + (i + 1) + '</button>'; }).join('');
+    $('mkT').textContent = tr('Step {0}', stepAt + 1) + '. ' + tr(T[0]);
+    $('mkD').innerHTML = ''; T[1].forEach(function (x) { var li = document.createElement('li'); li.textContent = tr(x); $('mkD').appendChild(li); });
+    $('mkV').href = v[0]; $('mkV').textContent = tr(v[1]);
+    $('mkP').disabled = !stepAt; $('mkF').disabled = stepAt === L.length - 1; $('mkGo').textContent = tr(playing ? 'Pause' : 'Play all');
+  }
+  function endStep() { cancelAnimationFrame(stepRun.id); clearTimeout(hold); }
+  function goStep(i) {
+    var L = laceSteps(made); endStep(); stepAt = Math.max(0, Math.min(L.length - 1, i)); stepPanel();
+    var s = L[stepAt], v = VIEW[s], g = made, X = 0, Y = 0;
+    if (s === 10) { // move to the last cross
+      var b = 2 * Math.PI / g.n, R = g.erd / 2, r = g.rf / 2, at = function (i, q, l) { var a = Math.PI / 2 + (i + .5) * b + q * 2 * g.x * b; return [l * Math.cos(a), l * Math.sin(a)]; }, A = at(3, -1, r), B = at(3, 0, R), C = at(1, 1, r), D = at(1, 0, R), sx = D[0] - C[0], sy = D[1] - C[1], m = ((C[0] - A[0]) * sy - (C[1] - A[1]) * sx) / ((B[0] - A[0]) * sy - (B[1] - A[1]) * sx);
+      X = (A[0] + (B[0] - A[0]) * m) / (R + 16); Y = (A[1] + (B[1] - A[1]) * m) / (R + 16);
+    }
+    two.look(v[0], v[1], v[2], X, Y);
+    glide(stepRun, TIME[s], function (t) { lace(g, s, t); }, true, function () { if (!playing) return; if (stepAt === L.length - 1) { playing = false; stepPanel(); } else hold = setTimeout(function () { goStep(stepAt + 1); }, 2600); });
+  }
+  // the steps open once the preview has no red marks
+  function laceUpdate(g, list, fits) {
+    var why = !two.ok ? 'This device cannot show 3D. The checks still work.' : !fits ? 'Fill in the numbers above. When the wheel check has no red marks, the building steps appear here.' : list.some(function (c) { return c[0] === 'bad'; }) ? 'Fix the red marks in the wheel check first. Then the building steps appear here.' : g.x && g.n % 4 ? 'These steps need a number of spokes that divides by 4 (20, 24, 28, 32, 36 ...).' : '';
+    $('mkNo').textContent = why ? tr(why) : ''; $('mkNo').hidden = !why; $('mkg').hidden = !!why;
+    if (why) { endStep(); playing = false; made = null; return; }
+    var n = {}, old = made; for (var k in g) n[k] = g[k];
+    if (isNaN(n.axle)) n.axle = 2 * (Math.max(n.lc, n.rc) + 25);
+    n.m = Math.min(n.lf, n.rf) >= MOTOR ? 1 : 0; n.weave = !n.m && n.x > 1;
+    var same = old && ['erd', 'axle', 'lc', 'rc', 'lf', 'rf', 'n', 'x', 'm'].every(function (k) { return old[k] === n[k]; }); made = n;
+    $('mkK').innerHTML = [0, 1, 3, 2].slice(0, n.x ? 4 : 2).map(function (c) { return '<span><i style="background:' + HEX[c] + '"></i>' + tr(['Left, OUT to IN', 'Right, OUT to IN', 'Left, IN to OUT', 'Right, IN to OUT'][c]) + '</span>'; }).join('');
+    if (same) return stepPanel();
+    playing = false; endStep(); if (!old || laceSteps(old).length !== laceSteps(n).length) stepAt = 0; stepPanel(); goStep(stepAt);
+  }
+  $('mkN').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { playing = false; goStep(+b.dataset.i); $('mkN').children[stepAt].focus(); } });
+  $('mkP').addEventListener('click', function () { playing = false; goStep(stepAt - 1); });
+  $('mkF').addEventListener('click', function () { playing = false; goStep(stepAt + 1); });
+  $('mkR').addEventListener('click', function () { playing = false; goStep(stepAt); });
+  $('mkGo').addEventListener('click', function () {
+    if (playing) { playing = false; clearTimeout(hold); return stepPanel(); }
+    playing = true; goStep(stepAt === laceSteps(made).length - 1 ? 0 : stepAt);
+  });
 
   // ---- language choice: English first (as in the videos), then the last choice; ?lang=ko or ?lang=ja opens a language directly ----
   var fixed = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, function (n) { return n.data.trim() && !n.parentNode.closest('script,#lang') ? 1 : 2; }), node;
