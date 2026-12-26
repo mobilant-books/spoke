@@ -262,13 +262,13 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
 
   // ---- 3D wheel preview ----
   /*CHECK*/
-  // Compares a spoke with the calculated length. Rule of thumb: 0 to 1 mm short is best, up to 2 mm short or 1.5 mm long still works.
+  // Compares a spoke with the calculated length. Short is safer than long: a long spoke can poke through the rim tape. 0 to 1 mm short is best, up to 2 mm short works, over 0.5 mm long is refused.
   function rate(have, calc) {
     var d = Math.round((have - calc) * 10) / 10, a = Math.abs(d);
     if (d < -2) return { d: d, l: 'bad', t: a + ' mm too short. Too few threads hold the nipple.' };
-    if (d > 1.5) return { d: d, l: 'bad', t: d + ' mm too long. The nipple can run out of thread before the spoke is tight.' };
-    if (d < -1) return { d: d, l: 'warn', t: a + ' mm short. Usable, but a longer spoke is better.' };
-    if (d > 0) return { d: d, l: 'warn', t: d + ' mm long. Usable, but a shorter spoke is better.' };
+    if (d > 0.5) return { d: d, l: 'bad', t: d + ' mm too long. It can poke through the rim tape and puncture the tube. Use a shorter spoke.' };
+    if (d < -1) return { d: d, l: 'warn', t: a + ' mm short. Usable, and safer than a spoke that is too long.' };
+    if (d > 0) return { d: d, l: 'warn', t: d + ' mm long. A slightly shorter spoke is safer for the rim tape and tube.' };
     return { d: d, l: 'ok', t: d ? 'Good fit (' + a + ' mm short).' : 'Good fit.' };
   }
   function buySize(calc) { return Math.floor(Math.round(calc * 10) / 10); }
@@ -382,7 +382,7 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
       });
       if (done) $('buy').tBodies[0].innerHTML = calc.map(function (c, k) { return '<tr><td>' + (k ? 'Right' : 'Left') + '</td><td>' + c + '</td><td><b>' + buySize(c) + '</b></td><td>' + Math.floor(g.n / 2) + '</td></tr>'; }).join('');
     }
-    $('buyN').textContent = fits && done ? 'Whole mm size, 0 to 1 mm shorter than calculated. Buy a few spares.' : 'Press Calculate to see the size to buy.';
+    $('buyN').textContent = fits && done ? 'Whole mm size, 0 to 1 mm shorter than calculated. Do not round up: a long spoke can poke through the rim tape and puncture the tube.' : 'Press Calculate to see the size to buy.';
     var asked = !isNaN(num('ownL')) || !isNaN(num('ownR')); if (asked && !done) list.unshift(['warn', 'Press Calculate to check the spokes you have.']);
     $('chk').innerHTML = ''; (list.length ? list : [['warn', 'Waiting for your measurements.']]).forEach(function (c) { var li = document.createElement('li'); li.className = c[0]; li.textContent = c[1]; $('chk').appendChild(li); });
     $('empty').hidden = fits && !!gl; $('empty').textContent = gl ? 'Fill in the numbers above to see your wheel in 3D.' : 'This device cannot show 3D. The checks still work.';
