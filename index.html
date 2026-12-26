@@ -738,7 +738,10 @@ function tr(k) {
       gl.uniformMatrix3fv(gl.getUniformLocation(prog, 'm'), false, [cy, sq * sy, -cq * sy, 0, cq, sq, sy, -sq * cy, cq * cy]);
       gl.uniform2f(gl.getUniformLocation(prog, 'f'), a > 1 ? f / a : f, a > 1 ? f : f * a);
       gl.uniform3f(gl.getUniformLocation(prog, 'o'), px, py, 0);
-      bind(buf); gl.drawArrays(gl.TRIANGLES, 0, count); if (still) { bind(buf2); gl.drawArrays(gl.TRIANGLES, 0, still.data.length / 9); }
+      bind(buf); gl.drawArrays(gl.TRIANGLES, 0, count); if (still) { bind(buf2); gl.drawArrays(gl.TRIANGLES, 0, still.solid);
+        // see-through part: first only its depth, then its nearest surface, very faint
+        var rest = still.data.length / 9 - still.solid; gl.colorMask(false, false, false, false); gl.drawArrays(gl.TRIANGLES, still.solid, rest); gl.colorMask(true, true, true, true);
+        gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, .09); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); gl.drawArrays(gl.TRIANGLES, still.solid, rest); gl.disable(gl.BLEND); gl.depthFunc(gl.LESS); }
       tags.forEach(function (t, i) { var X = t[0] - px, Y = t[1] - py, Z = t[2], d = 4 - (-cq * sy * X + sq * Y + cq * cy * Z), u = f * Math.min(c.clientWidth, c.clientHeight) / 2 / d, b = layer.children[i]; b.style.left = c.offsetLeft + c.clientWidth / 2 + (cy * X + sy * Z) * u + 'px'; b.style.top = c.offsetTop + c.clientHeight / 2 - (sq * sy * X + cq * Y - sq * cy * Z) * u + 'px'; });
     }
     function look(y, p, z, X, Y) {
@@ -1125,16 +1128,18 @@ function tr(k) {
     if (stood.key === key) return stood;
     var K = 1 / (R + 16), f = (R + 4) / 304, half = g.axle / 2, zs = Math.max(1, half / 74), o = [], c = Math.cos(DIP), n = Math.sin(DIP);
     var floor = function (x, y, z) { return [y * f, z * f, x * zs]; }, head = function (X, Y, Z) { return function (x, y, z) { var a = -(R + 4) + (z + Z) * f, b = -(y + Y) * f; return [a * c - b * n, a * n + b * c, x + X]; }; };
-    tool(o, K, 'base', floor, BLACK); tool(o, K, 'base_nuts', floor, STEEL); tool(o, K, 'swing_frame', floor, BLACK);
     [['left', -1], ['right', 1]].forEach(function (q) {
       var z = q[1], post = function (x, y, w) { return [y * f, w * f, x + z * half]; };
-      tool(o, K, q[0] + '_upright', post, SILVER); tool(o, K, q[0] + '_axle_claw', post, BLACK); tool(o, K, q[0] + '_upright_foot', post, BLACK);
+      tool(o, K, q[0] + '_upright', post, SILVER); tool(o, K, q[0] + '_axle_claw', post, BLACK);
       var open = (s > 18 && z > 0 ? wide : gap) + z * mid, a = s === 16 ? 1.25 : Math.asin(Math.max(-.3, Math.min(.3, open / 92))), ca = Math.cos(a), sa = Math.sin(a), h = head(z * 12.5, 0, 0), arm = function (x, y, w) { var u = x * z - 9, v = w + 92; return h(z * (9 + u * ca + v * sa), y, -92 - u * sa + v * ca); };
       tool(o, K, q[0] + '_caliper_arm', arm, RED); tool(o, K, q[0] + '_arm_tip', arm, STEEL); tool(o, K, q[0] + '_pivot_bolt', arm, STEEL);
     });
     var low = s === 16 ? -14.5 : -26; tool(o, K, 'carrier', head(0, 0, 0), BLACK); tool(o, K, 'closing_knob', head(0, 14, 0), BLACK); tool(o, K, 'closing_screw', head(0, 14, 0), STEEL); tool(o, K, 'gauge_collar', head(0, 34, 0), RED);
     tool(o, K, 'gauge_head', head(0, 29.4, low), RED); tool(o, K, 'gauge_plate', head(0, 29.4, low), STEEL);
-    stood = { key: key, data: new Float32Array(o) }; return stood;
+    var solid = o.length / 9; // the base comes last: it is drawn see-through, so the arms and the rim stay easy to read
+    tool(o, K, 'base', floor, BLACK); tool(o, K, 'base_nuts', floor, STEEL); tool(o, K, 'swing_frame', floor, BLACK);
+    [['left', -1], ['right', 1]].forEach(function (q) { tool(o, K, q[0] + '_upright_foot', function (x, y, w) { return [y * f, w * f, x + q[1] * half]; }, BLACK); });
+    stood = { key: key, data: new Float32Array(o), solid: solid }; return stood;
   }
   function meter(s, t) {
     var W = WORK[s]; $('mkTn').hidden = !W; if (!W) return;
