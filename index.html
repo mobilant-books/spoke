@@ -74,6 +74,7 @@ dialog button{padding:5px 14px;font:14px var(--ui)}
 #chk li{padding:7px 0 7px 26px;position:relative;border-top:1px solid #e9e9e9}
 #chk li:before{position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;color:#fff;font:700 12px/18px Arial,sans-serif;text-align:center}
 #chk .ok:before{content:"\2713";background:#2b8a3e}#chk .warn:before{content:"!";background:#b35c00}#chk .bad:before{content:"\00d7";background:#c92a2a}
+.tags{position:absolute;inset:0;overflow:hidden;pointer-events:none}.tags b{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;box-sizing:border-box;border:1.5px solid #555;border-radius:50%;background:#fff;color:#333;font:700 13px/19px var(--ui);text-align:center}
 .pvg[hidden]{display:none}
 .bigB span+span,.big .bigB span{display:none}.big .bigB span+span{display:inline}
 html.full{overflow:hidden}
@@ -388,6 +389,13 @@ var WORDS = {
     "Now install the blue spokes": ["이제 파란색 스포크를 끼웁니다", "次に青いスポークを取り付けます"],
     "Go to the other side. Each blue spoke crosses {0} purple spokes in the same way.": ["반대쪽으로 넘어갑니다. 파란색 스포크도 같은 방법으로 보라색 스포크 {0}개와 교차합니다.", "反対側に移ります。青いスポークも同じように、紫のスポーク{0}本と交差します。"],
     "Go to the other side. Each blue spoke crosses 1 purple spoke in the same way.": ["반대쪽으로 넘어갑니다. 파란색 스포크도 같은 방법으로 보라색 스포크 1개와 교차합니다.", "反対側に移ります。青いスポークも同じように、紫のスポーク1本と交差します。"],
+    "Count the rim holes: skip three, use the fourth": ["림 구멍 세기: 3개를 건너뛰고 4번째에 끼웁니다", "リムの穴を数えます：3つ飛ばして4番目に取り付けます"],
+    "Count the rim holes: skip one, use the next": ["림 구멍 세기: 1개를 건너뛰고 다음 구멍에 끼웁니다", "リムの穴を数えます：1つ飛ばして次の穴に取り付けます"],
+    "Start at the first purple spoke and go counterclockwise.": ["첫 번째 보라색 스포크에서 시작해 반시계 방향으로 셉니다.", "最初の紫のスポークから、反時計回りに数えます。"],
+    "Skip three rim holes (1, 2, 3). Put the next purple spoke in the fourth hole.": ["림 구멍 3개(1, 2, 3)를 건너뛰고, 다음 보라색 스포크를 4번째 구멍에 끼웁니다.", "リムの穴を3つ（1、2、3）飛ばし、次の紫のスポークを4番目の穴に取り付けます。"],
+    "Skip one rim hole (1). Put the next purple spoke in the second hole.": ["림 구멍 1개(1)를 건너뛰고, 다음 보라색 스포크를 2번째 구멍에 끼웁니다.", "リムの穴を1つ（1）飛ばし、次の紫のスポークを2番目の穴に取り付けます。"],
+    "On the hub flange, skip one hole and use the next.": ["허브 플랜지에서는 구멍 1개를 건너뛰고 다음 구멍을 씁니다.", "ハブフランジでは、穴を1つ飛ばして次の穴を使います。"],
+    "On the hub flange, use the very next hole.": ["허브 플랜지에서는 바로 다음 구멍을 씁니다.", "ハブフランジでは、すぐ次の穴を使います。"],
     "Target": ["기준", "基準"],
     "{0} spoke end: {1}": ["{0} 스포크 끝: {1}", "{0}スポークの先端：{1}"]
   }, LANG = 'en';
@@ -549,7 +557,8 @@ function tr(k) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') small(); });
   // a 3D window: drawing, dragging, arrow keys and view buttons
   function Stage(cv, spin) {
-    var gl = cv.getContext('webgl', { antialias: true }), prog, buf, count = 0, yaw = 35, pitch = 12, zoom = 1, px = 0, py = 0, run = {}, aim = { yaw: yaw, pitch: pitch, zoom: zoom }, drag = null, spinT = 0;
+    var gl = cv.getContext('webgl', { antialias: true }), prog, buf, count = 0, yaw = 35, pitch = 12, zoom = 1, px = 0, py = 0, run = {}, aim = { yaw: yaw, pitch: pitch, zoom: zoom }, drag = null, spinT = 0, tags = [], layer = document.createElement('div');
+    layer.className = 'tags'; layer.setAttribute('aria-hidden', 'true'); cv.parentNode.insertBefore(layer, cv.nextSibling);
     function start() {
       var sh = function (t, c) { var s = gl.createShader(t); gl.shaderSource(s, c); gl.compileShader(s); gl.attachShader(prog, s); };
       prog = gl.createProgram();
@@ -570,6 +579,7 @@ function tr(k) {
       gl.uniform2f(gl.getUniformLocation(prog, 'f'), a > 1 ? f / a : f, a > 1 ? f : f * a);
       gl.uniform3f(gl.getUniformLocation(prog, 'o'), px, py, 0);
       gl.drawArrays(gl.TRIANGLES, 0, count);
+      tags.forEach(function (t, i) { var X = t[0] - px, Y = t[1] - py, Z = t[2], d = 4 - (-cq * sy * X + sq * Y + cq * cy * Z), u = f * Math.min(c.clientWidth, c.clientHeight) / 2 / d, b = layer.children[i]; b.style.left = c.offsetLeft + c.clientWidth / 2 + (cy * X + sy * Z) * u + 'px'; b.style.top = c.offsetTop + c.clientHeight / 2 - (sq * sy * X + cq * Y - sq * cy * Z) * u + 'px'; });
     }
     function look(y, p, z, X, Y) {
       yaw = ((yaw - y + 180) % 360 + 360) % 360 - 180 + y;
@@ -620,7 +630,7 @@ function tr(k) {
     cv.addEventListener('keydown', function (e) { var k = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (!k) return; e.preventDefault(); stop(); look(aim.yaw + k[0], Math.max(-85, Math.min(85, aim.pitch + k[1])), aim.zoom); });
     cv.parentNode.querySelector('.views').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.big) return big(cv.closest('.pvg')); stop(); if (b.dataset.v) { var v = b.dataset.v.split(','); look(+v[0], +v[1], 1, 0, 0); } else look(aim.yaw, aim.pitch, Math.max(.6, Math.min(6, aim.zoom * b.dataset.z))); });
     window.addEventListener('resize', paint);
-    return { ok: !!gl, look: look, show: function (v) { if (!gl) return; if (!prog) start(); count = v.length / 9; if (count) gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW); paint(); } };
+    return { ok: !!gl, look: look, show: function (v, l) { if (!gl) return; tags = l || []; layer.innerHTML = tags.map(function (t) { return '<b' + (t[4] ? ' style="background:' + t[4] + ';color:#fff;border-color:' + t[4] + '"' : '') + '>' + t[3] + '</b>'; }).join(''); if (!prog) start(); count = v.length / 9; if (count) gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW); paint(); } };
   }
   var one = Stage($('gl'), true), two = Stage($('gl2'), false);
   function kit(K) {
@@ -743,23 +753,26 @@ function tr(k) {
   // rim holes counted counterclockwise from the valve, seen from the drive side: purple (left, OUT to IN), green (right, OUT to IN), blue (left, IN to OUT), orange (right, IN to OUT)
   var HUE = [[.62, .16, .66], [.2, .62, .25], [.25, .28, .8], [.93, .42, .08]], HEX = ['#9e2aa8', '#339e40', '#4047cc', '#ed6b14'];
   var VIEW = [0, [62, 14, 1.15], [62, 14, 1.15], [18, 8, 1], [18, 8, 1], [28, 10, .95], [28, 10, .95], [0, 0, .95], [58, 12, 1], [0, 0, 1], [40, 10, 3.4], [35, 12, 1], [35, 12, 1], [0, 0, 1]];
-  var TIME = [0, 2400, 2400, 1500, 1500, 5000, 5000, 3000, 2600, 2000, 2200, 6000, 6000, 600];
+  var TIME = [0, 2400, 2400, 1500, 1500, 10000, 10000, 3000, 2600, 2000, 2200, 9000, 9000, 600];
   var VIDEO = { a: ['https://youtu.be/oRPpp65Phbk', 'Video: spoke installation'], b: ['https://youtu.be/yupEDC9OFkQ', 'Video: cross patterns'], c: ['https://youtu.be/j13zHBstTsQ', 'Video: truing the wheel'] };
-  var made = null, stepAt = 0, stepRun = {}, playing = false, hold = 0, pick = null; // pick: the reader's own choice, interlaced or not
+  var made = null, stepAt = 0, stepRun = {}, playing = false, hold = 0, back = 0, pick = null; // pick: the reader's own choice, interlaced or not
+  VIEW[4.5] = [14, 24, 2.3]; TIME[4.5] = 7500; // 4.5: count the rim holes for the second purple spoke
   function ease(t, a, b) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
-  function laceSteps(g) { return g.x ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] : [1, 2, 3, 4, 5, 6, 13]; }
-  // numbers as in the Wheel book: its step 11 is shown in two parts, one colour at a time
-  function stepName(i) { return made.x && i > 9 ? ['11-1', '11-2', '12'][i - 10] : i + 1; }
+  function laceSteps(g) { return g.x ? [1, 2, 3, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 13] : [1, 2, 3, 4, 4.5, 5, 6, 13]; }
+  // numbers as in the Wheel book: its steps 5 and 11 are shown in two parts
+  function stepName(i) { var s = laceSteps(made)[i]; return { 4.5: '5-1', 5: '5-2', 11: '11-1', 12: '11-2', 13: made.x ? '12' : '7' }[s] || s; }
   // how far one spoke is at time t (0-1) of a step: slid into the flange, swung to the rim, woven behind its last cross, nipple on
   function spokeState(c, o, m, s, t, lap) {
-    var past = function (k) { return s > k ? 1 : 0; }, at = function (k, a, b) { return s === k ? ease(t, a, b) : past(k); }, go = function (k, a, b, from) { var q = a + (b - a) * .7 * (m > from + 1 ? (o - from) / (m - from - 1) : 0); return [q, q + (b - a) * .3]; }, w;
+    var past = function (k) { return s > k ? 1 : 0; }, at = function (k, a, b) { return s === k ? ease(t, a, b) : past(k); }, go = function (from) { var q = 1 / (m - from); return [(o - from) * q, (o - from + 1) * q]; }, w;
     if (c < 2 && !o) return { ins: at(c + 1, 0, .5), sw: at(c + 1, .5, 1), nip: at(c + 3, 0, .9), weave: 0 };
-    if (c < 2) { w = go(c + 5, 0, 1, 1); var d = w[1] - w[0]; return { ins: at(c + 5, w[0], w[0] + d * .4), sw: at(c + 5, w[0] + d * .4, w[0] + d * .75), nip: at(c + 5, w[0] + d * .7, w[1]), weave: 0 }; }
+    if (!c && o === 1) return { ins: at(4.5, .48, .68), sw: at(4.5, .66, .85), nip: at(4.5, .84, 1), weave: 0 };
+    var d = 1 / (m - (c === 0 ? 2 : c === 2 ? 0 : 1));
+    if (c < 2) { w = go(c ? 1 : 2); return { ins: at(c + 5, w[0], w[0] + d * .4), sw: at(c + 5, w[0] + d * .4, w[0] + d * .75), nip: at(c + 5, w[0] + d * .7, w[1]), weave: 0 }; }
     if (c === 3) {
       if (!o) return { ins: at(8, 0, 1), sw: at(9, 0, .75), nip: lap ? at(10, .9, 1) : at(9, .7, 1), weave: at(10, .9, .95) };
-      w = go(11, 0, 1, 1); return { ins: s === 8 ? at(8, 0, 1) : at(11, w[0], w[0] + .11), sw: at(11, w[0] + .09, w[1] - .07), nip: at(11, w[1] - .09, w[1]), weave: at(11, w[0], w[1]) };
+      w = go(1); return { ins: s === 8 ? at(8, 0, 1) : at(11, w[0], w[0] + .3 * d), sw: at(11, w[0] + .25 * d, w[1] - .22 * d), nip: at(11, w[1] - .3 * d, w[1]), weave: at(11, w[0], w[1]) };
     }
-    w = go(12, 0, 1, 0); return { ins: at(12, w[0], w[0] + .11), sw: at(12, w[0] + .09, w[1] - .07), nip: at(12, w[1] - .09, w[1]), weave: at(12, w[0] + .09, w[1]) };
+    w = go(0); return { ins: at(12, w[0], w[0] + .35 * d), sw: at(12, w[0] + .3 * d, w[1] - .22 * d), nip: at(12, w[1] - .3 * d, w[1]), weave: at(12, w[0] + .3 * d, w[1]) };
   }
   function lace(g, s, t) {
     V = []; var k = kit(1 / (g.erd / 2 + 16)), PI = Math.PI, R = g.erd / 2, st = 2 * PI / g.n, P = g.x ? 4 : 2, turn = g.x ? s > 7 ? 1 : s === 7 ? ease(t, .05, .9) : 0 : 1;
@@ -779,7 +792,7 @@ function tr(k) {
       pts.forEach(function (p, j) { var v = j / N; p[2] = um && v > um ? zm + (T[2] - zm) * (v - um) / (1 - um) : um ? h[2] + (zm - h[2]) * v / um + 4 * (v / um) * (1 - v / um) * sz : h[2] + (T[2] - h[2]) * v + 4 * v * (1 - v) * sz; });
       for (j = 0; j < N; j++) k.rod(pts[j], pts[j + 1], 1.9, HUE[3]);
     };
-    var now = { 5: 0, 6: 1, 3: 0, 4: 1, 9: 3, 10: 3, 11: 3, 12: 2 }[s];
+    var now = { 4.5: 0, 5: 0, 6: 1, 3: 0, 4: 1, 9: 3, 10: 3, 11: 3, 12: 2 }[s];
     for (var i = 0; i < g.n; i++) {
       var c = i % P, side = c % 2 ? 1 : -1, face = c < 2 ? -side : side, o = Math.floor(i / P), q = spokeState(c, o, g.n / P, s, t, g.weave), z0 = c % 2 ? g.rc : -g.lc;
       
@@ -800,7 +813,11 @@ function tr(k) {
       if (s === 13 && !i) k.rod(add(h, dir, L * .8), add(h, dir, L * .88), 6, [1, .82, .1]);
     }
     if (s > 2) { k.rod([0, R - 34, 0], [0, R, 0], 3, [.8, .62, .22]); k.rod([0, R - 44, 0], [0, R - 32, 0], 3.8, [.15, .15, .16]); }
-    two.show(V);
+    // counting: numbers beside the rim holes that are skipped and the one that is used
+    var tags = [], tag = function (o, c, n) { for (var j = 1; j <= n; j++) { var a = rimA((o - 1) * P + c + j); tags.push([1.1 * Math.cos(a), 1.1 * Math.sin(a), 0, j, j === P ? HEX[c] : '']); } };
+    if (s === 4.5) tag(1, 0, Math.min(P, Math.floor((t - .08) / (.36 / P)) + 1));
+    if (s === 5 || s === 6) { var c0 = s - 5, from = c0 ? 1 : 2, at = t * (g.n / P - from), o0 = Math.floor(at); if (t < 1) tag(from + o0, c0, Math.min(P, Math.floor((at - o0) / (.45 / P)) + 1)); }
+    two.show(V, tags);
   }
   function stepText(g, s) {
     var x = g.x;
@@ -809,6 +826,7 @@ function tr(k) {
       2: ['Install the first spoke on the drive-side flange', ['On the other side, find the nearest hole. Insert one spoke from OUT to IN.']],
       3: ['Put a nipple on the first spoke next to the valve hole (non-drive side)', ['Mark the valve hole with tape so you can find it easily.', 'Put the purple spoke in the rim hole next to the valve hole.', 'Turn the nipple a little, just enough to hold the spoke.']],
       4: ['Install the second spoke next to the first (drive side)', ['The hub now hangs steadily from the rim.', 'Do not tighten all the way. Leave about 1 mm of thread showing.']],
+      4.5: x ? ['Count the rim holes: skip three, use the fourth', ['Start at the first purple spoke and go counterclockwise.', 'Skip three rim holes (1, 2, 3). Put the next purple spoke in the fourth hole.', 'On the hub flange, skip one hole and use the next.']] : ['Count the rim holes: skip one, use the next', ['Start at the first purple spoke and go counterclockwise.', 'Skip one rim hole (1). Put the next purple spoke in the second hole.', 'On the hub flange, use the very next hole.']],
       5: ['Non-drive-side flange: install spokes from OUT to IN', x ? ['Purple spokes: use every other hole in the flange.', 'Skip three holes in the rim and use the fourth. Repeat for the rest of the purple spokes.'] : ['Purple spokes: use every hole in the flange.', 'Skip one hole in the rim and use the next. Repeat for the rest of the purple spokes.']],
       6: ['Drive-side flange: install spokes from OUT to IN', x ? ['Green spokes: use every other hole in the flange.', 'Go counterclockwise and use every fourth rim hole, next to each purple spoke.', 'You can bend a spoke a little to get it in. Tension pulls it straight again.'] : ['Green spokes: use every hole in the flange.', 'Fill the empty rim holes between the purple spokes.']],
       7: ['Turn the hub left as far as it goes', ['Left as seen from the drive side.', 'Check the valve hole: if you turn the hub the wrong way, spokes block the valve and you cannot attach a pump.']],
@@ -829,7 +847,7 @@ function tr(k) {
     $('mkV').href = v[0]; $('mkV').textContent = tr(v[1]);
     $('mkP').disabled = !stepAt; $('mkF').disabled = stepAt === L.length - 1; $('mkGo').textContent = tr(playing ? 'Pause' : 'Play all');
   }
-  function endStep() { cancelAnimationFrame(stepRun.id); clearTimeout(hold); }
+  function endStep() { cancelAnimationFrame(stepRun.id); clearTimeout(hold); clearTimeout(back); }
   function goStep(i) {
     var L = laceSteps(made); endStep(); stepAt = Math.max(0, Math.min(L.length - 1, i)); stepPanel();
     var s = L[stepAt], v = VIEW[s], g = made, X = 0, Y = 0;
@@ -837,6 +855,9 @@ function tr(k) {
       var b = 2 * Math.PI / g.n, R = g.erd / 2, r = g.rf / 2, at = function (i, q, l) { var a = Math.PI / 2 + (i + .5) * b + q * 2 * g.x * b; return [l * Math.cos(a), l * Math.sin(a)]; }, A = at(3, -1, r), B = at(3, 0, R), C = at(1, 1, r), D = at(1, 0, R), sx = D[0] - C[0], sy = D[1] - C[1], m = ((C[0] - A[0]) * sy - (C[1] - A[1]) * sx) / ((B[0] - A[0]) * sy - (B[1] - A[1]) * sx);
       if (g.weave) m = (m + .75) / 2;
       X = (A[0] + (B[0] - A[0]) * m) / (R + 16); Y = (A[1] + (B[1] - A[1]) * m) / (R + 16);
+    }
+    if (s === 4.5) { // near the rim while counting, then the whole wheel
+      var z = Math.PI / 2 + (g.x ? 2.5 : 1.5) * 2 * Math.PI / g.n; X = .82 * Math.cos(z); Y = .82 * Math.sin(z); back = setTimeout(function () { two.look(28, 10, .95, 0, 0); }, 3300);
     }
     two.look(v[0], v[1], s === 10 && g.weave ? 2.1 : v[2], X, Y);
     glide(stepRun, s === 10 && g.weave ? 9000 : TIME[s], function (t) { lace(g, s, t); }, true, function () { if (!playing) return; if (stepAt === L.length - 1) { playing = false; stepPanel(); } else hold = setTimeout(function () { goStep(stepAt + 1); }, 2600); });
