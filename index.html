@@ -75,16 +75,24 @@ dialog button{padding:5px 14px;font:14px var(--ui)}
 #chk li:before{position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;color:#fff;font:700 12px/18px Arial,sans-serif;text-align:center}
 #chk .ok:before{content:"\2713";background:#2b8a3e}#chk .warn:before{content:"!";background:#b35c00}#chk .bad:before{content:"\00d7";background:#c92a2a}
 .pvg[hidden]{display:none}
+.bigB span+span,.big .bigB span{display:none}.big .bigB span+span{display:inline}
+html.full{overflow:hidden}
+.pvg.big{position:fixed;inset:0;z-index:50;gap:0;background:#fff;grid-template-rows:minmax(0,1fr)}
+.big .stage{height:auto;border:0;display:flex;flex-direction:column;min-height:0}.big .gl{touch-action:none;flex:1 1 0;height:0;min-height:0}
+.big .side,.big #side{overflow:auto;padding:20px}
 #mkK{padding:5px 8px;left:6px;top:6px;background:rgba(244,245,246,.88)}
 #mkK{display:flex;flex-direction:column;gap:3px}
 #mkNo{margin:0;padding:26px;font-size:15px;color:#555;background:#f4f5f6;border:1px solid #ddd}
-#mkN{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 18px}
+#mkN{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 18px}
 #mk .side button{min-height:36px;padding:5px 8px;font:14px var(--ui);color:#444;background:#fff;border:1px solid #999;border-radius:2px;cursor:pointer}
 #mk .side button:hover{background:#eee}#mk .side button:disabled{color:#767676;background:#f0f0f0;border-color:#ccc;cursor:default}
+#mk #mkN button{padding:5px 1px;white-space:nowrap}
 #mkN button[aria-current]{color:#fff!important;background:#d0202a!important;border-color:#d0202a!important}
 #mk h3#mkT{font-size:17px;line-height:1.35;margin:0 0 10px}
 #mkD{margin:0 0 18px;padding:0 0 0 18px;font-size:15px;line-height:1.5;color:#333}#mkD li{margin:0 0 6px}
 #mkB{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+#mkO{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}#mkO[hidden]{display:none}#mk #mkO p{grid-column:1/-1;margin:0;font-size:14px;color:#444}
+#mk #mkO button[aria-pressed=true]{color:#fff;background:#444;border-color:#444}
 #mkV{font-size:14px;color:#d0202a}
 #web{margin:26px 0 0 28px;font:13px var(--ui);color:#666}
 #web a{color:#d0202a}
@@ -103,6 +111,7 @@ dialog button{padding:5px 14px;font:14px var(--ui)}
 .pvg{grid-template-columns:minmax(0,1fr)}.stage{height:auto}.gl{height:min(500px,92vw)}.views{position:static;padding:10px}
 .views button,#lang{min-height:40px}#lang{font-size:16px}.own input{height:40px;font-size:16px}#mk .side button{min-height:44px}
 #mkK{position:static;display:grid;grid-template-columns:1fr 1fr;padding:8px 10px 0;background:none}
+.pvg.big{grid-template-rows:minmax(0,1fr) auto}.big .side{max-height:46vh;padding:12px 14px}.big>#side{display:none}
 }
 @media (max-width:719px){
 h1{font-size:20px}
@@ -172,7 +181,7 @@ h1{font-size:20px}
 <div class="stage"><canvas id="gl" class="gl" tabindex="0" role="img" aria-label="3D preview of the wheel. Use the arrow keys to turn it."></canvas>
 <div id="empty">Fill in the numbers above to see your wheel in 3D.</div>
 <div class="key"><span><i style="background:#8a4fc0"></i>Left</span><span><i style="background:#2f9e5b"></i>Right</span></div>
-<div class="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0" data-t="Front view">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z="0.8" aria-label="Zoom out">&minus;</button></div></div>
+<div class="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0" data-t="Front view">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z="0.8" aria-label="Zoom out">&minus;</button><button type="button" class="bigB" data-big="1"><span>Full screen</span><span>Close</span></button></div></div>
 <div id="side">
 <div><h3>Recommended spokes</h3><table id="buy" hidden><thead><tr><th></th><th>Calculated</th><th>Buy</th><th>Qty</th></tr></thead><tbody></tbody></table><p id="buyN">Press Calculate to see the size to buy.</p></div>
 <div><h3>Check the spokes you have (mm)</h3><div class="own"><label>Left<input id="ownL" type="text" inputmode="decimal" autocomplete="off"></label><label>Right<input id="ownR" type="text" inputmode="decimal" autocomplete="off"></label></div><div id="ins"></div></div>
@@ -184,8 +193,9 @@ h1{font-size:20px}
 <div class="pvg" id="mkg" hidden>
 <div class="stage"><canvas id="gl2" class="gl" tabindex="0" role="img" aria-label="3D view of the building step. Use the arrow keys to turn it."></canvas>
 <div class="key" id="mkK"></div>
-<div class="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0" data-t="Front view">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z=".8" aria-label="Zoom out">−</button></div></div>
+<div class="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0" data-t="Front view">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z=".8" aria-label="Zoom out">−</button><button type="button" class="bigB" data-big="1"><span>Full screen</span><span>Close</span></button></div></div>
 <div class="side"><div id="mkN"></div><div aria-live="polite"><h3 id="mkT"></h3><ul id="mkD"></ul></div>
+<div id="mkO" role="group" aria-label="Interlacing (optional)"><p>Interlacing (optional)</p><button type="button" id="mkO1">Overlap (interlaced)</button><button type="button" id="mkO2">Non-overlap</button></div>
 <div id="mkB"><button type="button" id="mkP">Previous</button><button type="button" id="mkF">Next</button><button type="button" id="mkR">Replay</button><button type="button" id="mkGo"></button></div>
 <a id="mkV" target="_blank" rel="noopener"></a></div>
 </div></section>
@@ -350,12 +360,9 @@ var WORDS = {
     "Install one spoke in the opposite direction": ["반대 방향으로 스포크를 먼저 한 개 설치합니다", "反対向きのスポークを、まず1本取り付けます"],
     "The orange spoke crosses {0} green spokes on the same flange. That makes a {0}-cross wheel.": ["주황색 스포크가 같은 플랜지의 초록색 스포크와 {0}번 교차합니다. 그래서 {0} 크로스입니다.", "オレンジのスポークが、同じフランジの緑のスポークと{0}回交差します。これが{0}クロスです。"],
     "Lace with or without interlacing": ["스포크 패턴: 오버랩 / 논오버랩", "スポークパターン：Overlap / Non-Overlap"],
-    "Weave at the last cross: pass the orange spoke behind the green one.": ["오버랩: 마지막 크로스에서 주황색 스포크를 초록색 스포크 뒤로 통과시킵니다.", "Overlap：最後のクロスで、オレンジのスポークを緑のスポークの後ろに通します。"],
     "Bend the spoke like a bow, but never fold it. Tension pulls it straight again.": ["스포크를 활처럼 구부리되 꺾으면 안 됩니다. 장력을 주면 다시 곧게 펴집니다.", "スポークを弓のように曲げますが、折ってはいけません。張力をかけると、またまっすぐになります。"],
     "Thick or short spokes hardly bend. Let them pass each other without weaving.": ["논오버랩: 두껍거나 짧은 스포크는 거의 휘지 않으므로, 서로 엮지 않고 그대로 지나가게 합니다.", "Non-Overlap：太いスポークや短いスポークはほとんど曲がらないので、編まずにそのまま交差させます。"],
     "Almost every regular bicycle wheel weaves the spokes at the last cross.": ["일반 자전거 휠은 거의 모두 마지막 크로스에서 스포크를 엮습니다.", "普通の自転車のホイールは、ほとんどが最後のクロスでスポークを編みます。"],
-    "Repeat the pattern for the remaining spokes": ["나머지 스포크를 같은 패턴으로 전부 설치합니다", "残りのスポークも同じパターンで繰り返し取り付けます"],
-    "Orange spokes first, then blue spokes.": ["주황색 스포크를 먼저, 그다음 파란색 스포크를 설치합니다.", "オレンジのスポークを先に、次に青いスポークを取り付けます。"],
     "Around the rim the order is always purple, green, blue, orange.": ["림 구멍의 순서는 항상 보라, 초록, 파랑, 주황입니다.", "リムの穴の順番は、いつも紫、緑、青、オレンジです。"],
     "Get ready to true the wheel": ["림 정렬을 준비합니다", "振れ取りの準備をします"],
     "Tighten every nipple until about 1 mm of thread shows.": ["모든 니플을 나사산이 1mm 정도 보일 때까지 조입니다.", "すべてのニップルを、ねじ山が約1mm見えるまで締めます。"],
@@ -365,6 +372,22 @@ var WORDS = {
     "You can bend a spoke a little to get it in. Tension pulls it straight again.": ["끼울 때 스포크를 조금 구부려도 됩니다. 장력을 주면 다시 곧게 펴집니다.", "通すとき、スポークを少し曲げてもかまいません。張力をかけると、またまっすぐになります。"],
     "Very large motor or small rim: insert every spoke from OUT to IN instead.": ["모터가 아주 크거나 림이 작으면 모든 스포크를 밖에서 안(OUT → IN)으로만 끼웁니다.", "モーターがとても大きいときやリムが小さいときは、すべてのスポークをOUTからINの向きに通します。"],
     "Keep the crossed spokes away from the valve hole.": ["교차한 스포크가 밸브 구멍을 가리지 않게 합니다.", "交差したスポークがバルブ穴をふさがないようにします。"],
+    "Interlacing (optional)": ["스포크 겹치기 (선택)", "スポークの編み方（選択）"],
+    "Overlap (interlaced)": ["오버랩 (겹치기)", "Overlap（編む）"],
+    "Non-overlap": ["논오버랩 (안 겹침)", "Non-Overlap（編まない）"],
+    "Do not put the nipple on yet if you want to interlace.": ["오버랩으로 겹칠 때는 아직 니플을 끼우지 마세요.", "Overlapで編むときは、まだニップルを付けないでください。"],
+    "Cross in front of the first {0} green spokes, then pass behind the last one.": ["처음 {0}개의 초록색 스포크는 앞으로 지나가고, 마지막 1개는 뒤로 통과시킵니다.", "最初の{0}本の緑のスポークは前を通し、最後の1本は後ろを通します。"],
+    "Cross in front of the first green spoke, then pass behind the last one.": ["첫 번째 초록색 스포크는 앞으로 지나가고, 마지막 1개는 뒤로 통과시킵니다.", "最初の緑のスポークは前を通し、最後の1本は後ろを通します。"],
+    "Slide the tip behind the green spoke, put it in the rim hole and start the nipple.": ["스포크 끝을 초록색 스포크 뒤로 밀어 넣어 림 구멍에 끼우고, 니플을 조금 돌려 끼웁니다.", "スポークの先を緑のスポークの後ろに通し、リム穴に入れて、ニップルを少し回します。"],
+    "Interlace every spoke at its last cross.": ["모든 스포크를 마지막 크로스에서 겹쳐 끼웁니다.", "すべてのスポークを最後のクロスで編みます。"],
+    "Full screen": ["크게 보기", "大きく表示"],
+    "Finish the orange spokes first": ["주황색 스포크를 먼저 끝냅니다", "オレンジのスポークを先に終わらせます"],
+    "Put the rest of the orange spokes on, one by one. Each one crosses {0} green spokes.": ["남은 주황색 스포크를 1개씩 끼웁니다. 1개마다 초록색 스포크 {0}개와 교차합니다.", "残りのオレンジのスポークを1本ずつ取り付けます。1本ごとに緑のスポーク{0}本と交差します。"],
+    "Put the rest of the orange spokes on, one by one. Each one crosses 1 green spoke.": ["남은 주황색 스포크를 1개씩 끼웁니다. 1개마다 초록색 스포크 1개와 교차합니다.", "残りのオレンジのスポークを1本ずつ取り付けます。1本ごとに緑のスポーク1本と交差します。"],
+    "Do not start the blue spokes until every orange spoke is on.": ["주황색을 모두 끼운 다음에 파란색을 시작하세요.", "オレンジをすべて取り付けてから、青を始めてください。"],
+    "Now install the blue spokes": ["이제 파란색 스포크를 끼웁니다", "次に青いスポークを取り付けます"],
+    "Go to the other side. Each blue spoke crosses {0} purple spokes in the same way.": ["반대쪽으로 넘어갑니다. 파란색 스포크도 같은 방법으로 보라색 스포크 {0}개와 교차합니다.", "反対側に移ります。青いスポークも同じように、紫のスポーク{0}本と交差します。"],
+    "Go to the other side. Each blue spoke crosses 1 purple spoke in the same way.": ["반대쪽으로 넘어갑니다. 파란색 스포크도 같은 방법으로 보라색 스포크 1개와 교차합니다.", "反対側に移ります。青いスポークも同じように、紫のスポーク1本と交差します。"],
     "Target": ["기준", "基準"],
     "{0} spoke end: {1}": ["{0} 스포크 끝: {1}", "{0}スポークの先端：{1}"]
   }, LANG = 'en';
@@ -512,6 +535,18 @@ function tr(k) {
       if (t < 1) run.id = requestAnimationFrame(f); else if (end) end();
     });
   }
+  // full screen: fills the window everywhere (phones too), and the whole monitor where the browser allows it
+  function big(box, off) {
+    var on = !off && !box.classList.contains('big'), d = document;
+    [].forEach.call(d.querySelectorAll('.pvg.big'), function (e) { e.classList.remove('big'); }); if (on) box.classList.add('big');
+    d.documentElement.classList.toggle('full', on);
+    if (on) { if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(function () {}); }
+    else { if (d.fullscreenElement) d.exitFullscreen().catch(function () {}); box.scrollIntoView({ block: 'center' }); }
+    window.dispatchEvent(new Event('resize'));
+  }
+  function small() { var b = document.querySelector('.pvg.big'); if (b) big(b, true); }
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) small(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') small(); });
   // a 3D window: drawing, dragging, arrow keys and view buttons
   function Stage(cv, spin) {
     var gl = cv.getContext('webgl', { antialias: true }), prog, buf, count = 0, yaw = 35, pitch = 12, zoom = 1, px = 0, py = 0, run = {}, aim = { yaw: yaw, pitch: pitch, zoom: zoom }, drag = null, spinT = 0;
@@ -551,11 +586,39 @@ function tr(k) {
     function stop() { if (spin) { spin = false; aim = { yaw: yaw, pitch: pitch, zoom: zoom }; } }
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) spin = false;
     if (gl && spin) requestAnimationFrame(turn);
-    cv.addEventListener('pointerdown', function (e) { stop(); cancelAnimationFrame(run.id); drag = [e.clientX, e.clientY, yaw, pitch]; this.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', function (e) { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .5; pitch = Math.max(-85, Math.min(85, drag[3] + (e.clientY - drag[1]) * .5)); aim = { yaw: yaw, pitch: pitch, zoom: zoom }; paint(); });
-    ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { drag = null; }); });
+    // move the picture by (x, y) screen pixels; zoom around a point given in pixels from the centre
+    function slide(x, y) {
+      var u = 8 / (3.25 * zoom * Math.min(cv.clientWidth, cv.clientHeight)), a = yaw * Math.PI / 180, q = pitch * Math.PI / 180, c = Math.cos(a), X, lim = function (v) { return Math.max(-1, Math.min(1, v)); };
+      if (Math.abs(c) < .3) c = c < 0 ? -.3 : .3;
+      X = -x * u / c; px = lim(px + X); py = lim(py + (y * u - Math.sin(q) * Math.sin(a) * X) / Math.max(.3, Math.cos(q)));
+    }
+    function zoomAt(k, x, y) {
+      var old = zoom; zoom = Math.max(.6, Math.min(6, zoom * k));
+      if (zoom > old) slide(x * (1 - zoom / old), y * (1 - zoom / old)); else if (zoom < old) { var b = old > 1 ? Math.max(0, (zoom - 1) / (old - 1)) : 0; px *= b; py *= b; }
+    }
+    var hands = {}, pair = null;
+    function grip() { // two fingers: distance and middle
+      var k = Object.keys(hands); if (k.length !== 2) return null;
+      var a = hands[k[0]], b = hands[k[1]], r = cv.getBoundingClientRect(); return [Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), (a[0] + b[0]) / 2 - r.left - r.width / 2, (a[1] + b[1]) / 2 - r.top - r.height / 2];
+    }
+    cv.addEventListener('pointerdown', function (e) { stop(); cancelAnimationFrame(run.id); hands[e.pointerId] = [e.clientX, e.clientY]; pair = grip(); drag = [e.clientX, e.clientY, yaw, pitch, e.button === 2 || e.shiftKey]; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+    cv.addEventListener('pointermove', function (e) {
+      var was = hands[e.pointerId]; if (!was || !drag) return; hands[e.pointerId] = [e.clientX, e.clientY];
+      if (pair) { var g = grip(); slide(g[1] - pair[1], g[2] - pair[2]); zoomAt(g[0] / pair[0], g[1], g[2]); pair = g; }
+      else if (drag[4]) slide(e.clientX - was[0], e.clientY - was[1]);
+      else { yaw = drag[2] + (e.clientX - drag[0]) * .5; pitch = Math.max(-85, Math.min(85, drag[3] + (e.clientY - drag[1]) * .5)); }
+      aim = { yaw: yaw, pitch: pitch, zoom: zoom }; paint();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function (e) { delete hands[e.pointerId]; pair = grip(); var k = Object.keys(hands), h = hands[k[0]]; drag = k.length === 1 ? [h[0], h[1], yaw, pitch, false] : null; }); });
+    cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    // mouse wheel: in full screen, or after a click on the picture, so that it does not stop the page from scrolling
+    cv.addEventListener('wheel', function (e) {
+      if (!cv.closest('.big') && !e.ctrlKey && document.activeElement !== cv) return;
+      e.preventDefault(); stop(); cancelAnimationFrame(run.id); var r = cv.getBoundingClientRect(), d = e.deltaY * (e.deltaMode ? 33 : 1) * (e.ctrlKey ? 4 : 1);
+      zoomAt(Math.exp(-Math.max(-200, Math.min(200, d)) * .0016), e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); aim = { yaw: yaw, pitch: pitch, zoom: zoom }; paint();
+    }, { passive: false });
     cv.addEventListener('keydown', function (e) { var k = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (!k) return; e.preventDefault(); stop(); look(aim.yaw + k[0], Math.max(-85, Math.min(85, aim.pitch + k[1])), aim.zoom); });
-    cv.parentNode.querySelector('.views').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; stop(); if (b.dataset.v) { var v = b.dataset.v.split(','); look(+v[0], +v[1], 1, 0, 0); } else look(aim.yaw, aim.pitch, Math.max(.6, Math.min(6, aim.zoom * b.dataset.z))); });
+    cv.parentNode.querySelector('.views').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.big) return big(cv.closest('.pvg')); stop(); if (b.dataset.v) { var v = b.dataset.v.split(','); look(+v[0], +v[1], 1, 0, 0); } else look(aim.yaw, aim.pitch, Math.max(.6, Math.min(6, aim.zoom * b.dataset.z))); });
     window.addEventListener('resize', paint);
     return { ok: !!gl, look: look, show: function (v) { if (!gl) return; if (!prog) start(); count = v.length / 9; if (count) gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW); paint(); } };
   }
@@ -576,24 +639,42 @@ function tr(k) {
     var rod = function (a, b, r, c) {
       var d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(d[0], d[1], d[2]); if (l < 1e-6) return; d = d.map(function (v) { return v / l; });
       var h = Math.abs(d[2]) < .9 ? [0, 0, 1] : [1, 0, 0], X = function (p, q) { return [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; }, u = X(d, h), m = Math.hypot(u[0], u[1], u[2]); u = u.map(function (v) { return v / m; }); var w = X(d, u);
-      for (var i = 0; i < 8; i++) {
-        var N = [i, i + 1].map(function (k) { var t = k * PI / 4; return [0, 1, 2].map(function (e) { return u[e] * Math.cos(t) + w[e] * Math.sin(t); }); }), P = function (o, n) { return [0, 1, 2].map(function (e) { return o[e] + n[e] * r; }); };
+      for (var S = r > 2.5 ? 16 : 8, i = 0; i < S; i++) {
+        var N = [i, i + 1].map(function (k) { var t = 2 * k * PI / S; return [0, 1, 2].map(function (e) { return u[e] * Math.cos(t) + w[e] * Math.sin(t); }); }), P = function (o, n) { return [0, 1, 2].map(function (e) { return o[e] + n[e] * r; }); };
         put(P(a, N[0]), N[0], c); put(P(b, N[0]), N[0], c); put(P(b, N[1]), N[1], c); put(P(a, N[0]), N[0], c); put(P(b, N[1]), N[1], c); put(P(a, N[1]), N[1], c);
+        put(a, d, c); put(P(a, N[0]), d, c); put(P(a, N[1]), d, c); put(b, d, c); put(P(b, N[0]), d, c); put(P(b, N[1]), d, c);
       }
     };
-    return { lathe: lathe, rod: rod };
+    // hub flange with open spoke holes: center z, hole circle radius r, first hole angle a0, number of holes n
+    var flange = function (z, r, a0, n, c) {
+      var w = 4.5, H = 2.3, T = 1.6, half = PI / n, in0 = Math.max(6, r - w), dark = [.13, .14, .16], quad = function (p, q, u, v, m, d) { put(p, m, d); put(q, m, d); put(u, m, d); put(p, m, d); put(u, m, d); put(v, m, d); };
+      lathe([[z - T, 5], [z - T, in0 + .3]], 48, c); lathe([[z + T, in0 + .3], [z + T, 5]], 48, c);
+      for (var i = 0; i < n; i++) {
+        var a = a0 + i * 2 * half, A = [], B = [], j;
+        for (j = 0; j <= 16; j++) {
+          var e = Math.floor(j / 4) % 4, f = (j % 4) / 2 - 1, t = e === 0 ? f : e === 1 ? 1 : e === 2 ? -f : -1, o = e === 0 ? 1 : e === 1 ? -f : e === 2 ? -1 : f, R = o > 0 ? r + w * o : r + (r - in0) * o, x = R * Math.cos(a + t * half), y = R * Math.sin(a + t * half);
+          var X = r * Math.cos(a), Y = r * Math.sin(a), g = Math.atan2(o * w, -t * half * r), m = a - PI / 2 + g; A.push([x, y]); B.push([X + H * Math.cos(m), Y + H * Math.sin(m), Math.cos(m), Math.sin(m)]);
+        }
+        for (j = 0; j < 16; j++) {
+          [-T, T].forEach(function (h) { quad([A[j][0], A[j][1], z + h], [A[j + 1][0], A[j + 1][1], z + h], [B[j + 1][0], B[j + 1][1], z + h], [B[j][0], B[j][1], z + h], [0, 0, h > 0 ? 1 : -1], c); });
+          quad([B[j][0], B[j][1], z - T], [B[j + 1][0], B[j + 1][1], z - T], [B[j + 1][0], B[j + 1][1], z + T], [B[j][0], B[j][1], z + T], [-B[j][2], -B[j][3], 0], dark);
+          if (j < 4) quad([A[j][0], A[j][1], z - T], [A[j + 1][0], A[j + 1][1], z - T], [A[j + 1][0], A[j + 1][1], z + T], [A[j][0], A[j][1], z + T], [Math.cos(a), Math.sin(a), 0], c);
+        }
+      }
+    };
+    return { lathe: lathe, rod: rod, flange: flange };
   }
   var steel = [.72, .74, .77];
   function rimMesh(g, k) {
     var R = g.erd / 2, dark = [.4, .43, .47];
     k.lathe([[-6, R - 3], [6, R - 3], [11, R + 4], [12.5, R + 14], [10.5, R + 14], [9, R + 5], [-9, R + 5], [-10.5, R + 14], [-12.5, R + 14], [-11, R + 4], [-6, R - 3]], 96, dark);
   }
-  function hubMesh(g, k) {
+  function hubMesh(g, k, al, ar) { // al, ar: angle of one hole on the left and right flange
     var PI = Math.PI, lathe = k.lathe, rod = k.rod, black = [.27, .29, .32];
     var half = isNaN(g.axle) ? Math.max(g.lc, g.rc) + 25 : g.axle / 2, rl = g.lf / 2, rr = g.rf / 2, core = Math.min(rl, rr), sh = core > 45 ? core - 8 : Math.max(core * .55, 9);
     lathe([[-half - 7, 0], [-half - 7, 5], [half + 7, 5], [half + 7, 0]], 24, steel);
     lathe([[-half, 5], [-half, 9], [half, 9], [half, 5]], 24, steel);
-    [[-g.lc, rl], [g.rc, rr]].forEach(function (f) { lathe([[f[0] - 1.6, 5], [f[0] - 1.6, f[1] + 4.5], [f[0] + 1.6, f[1] + 4.5], [f[0] + 1.6, 5]], 48, black); });
+    k.flange(-g.lc, rl, al, g.n / 2, black); k.flange(g.rc, rr, ar, g.n / 2, black);
     // body: an ordinary hub shell (M = 0) that swells into a hub motor (M = 1)
     var M = g.m || 0, mix = function (a, b) { return a + (b - a) * M; }, bulge = function (c) { return c + Math.max(3, Math.min(18, half - c - 5)); }, bl = bulge(g.lc), br = bulge(g.rc);
     var side = function (z, c, b, q) { return [[z * (c + 7), 9, z * b, 13], [z * (c + 7), 13, z * b, q * .36], [z * (c + 5), sh * .92, z * (b - 2), q * .64], [z * (c + 3), sh, z * (c + (b - c) * .45), q - 9], [z * (c + 1.6), sh, z * (c + 1.6), q - 4]]; };
@@ -609,14 +690,14 @@ function tr(k) {
   }
   function build(g, own) {
     V = []; var k = kit(1 / (g.erd / 2 + 16)), rod = k.rod, PI = Math.PI, R = g.erd / 2, rl = g.lf / 2, rr = g.rf / 2, red = [.93, .1, .1];
-    rimMesh(g, k); hubMesh(g, k);
-    var step = 2 * PI / g.n, m = Math.floor(g.n / 2);
+    var step = 2 * PI / g.n; rimMesh(g, k); hubMesh(g, k, 0, step);
+    var m = Math.floor(g.n / 2);
     [[-1, rl, g.lc, 0, [.54, .31, .75]], [1, rr, g.rc, 1, [.18, .62, .36]]].forEach(function (s, k) {
       var rt = own[k], bad = rt && rt.l === 'bad', col = bad ? [.86, .25, .2] : s[4];
       for (var j = 0; j < m; j++) {
         var a = (2 * j + s[3]) * step, b = a + (j % 2 ? -1 : 1) * 2 * g.x * step, z = s[0] * s[2] + (j % 2 ? 2.6 : -2.6), h = [s[1] * Math.cos(a), s[1] * Math.sin(a), z], e = [R * Math.cos(b), R * Math.sin(b), 0], dd = rt ? rt.d : 0;
         var L = Math.hypot(e[0] - h[0], e[1] - h[1], e[2] - h[2]), at = function (v) { var q = v / L; return [0, 1, 2].map(function (i) { return h[i] + (e[i] - h[i]) * q; }); }, end = Math.max(L + dd, 5);
-        rod(h, at(Math.min(end, L)), 1.25, col); rod([h[0], h[1], s[0] * s[2] - 3.2], [h[0], h[1], s[0] * s[2] + 3.2], 1.7, steel);
+        rod(h, at(Math.min(end, L)), 1.25, col); var o = j % 2 ? -1 : 1, z0 = s[0] * s[2]; rod([h[0], h[1], z0 + o * 1.8], h, 1.25, col); rod([h[0], h[1], z0 + o * 3.4], [h[0], h[1], z0 + o * 1.65], 2.7, steel);
         if (bad) rod(at(Math.min(end, L)), at(Math.max(end, L)), 2.4, red);
         if (!bad || dd > 0 || dd > -10) rod(at(L - 11), at(L), 2.2, steel);
       }
@@ -661,47 +742,62 @@ function tr(k) {
   // ---- building the wheel, step by step: order, directions and colours of the Wheel book p43-58 and the video youtu.be/oRPpp65Phbk ----
   // rim holes counted counterclockwise from the valve, seen from the drive side: purple (left, OUT to IN), green (right, OUT to IN), blue (left, IN to OUT), orange (right, IN to OUT)
   var HUE = [[.62, .16, .66], [.2, .62, .25], [.25, .28, .8], [.93, .42, .08]], HEX = ['#9e2aa8', '#339e40', '#4047cc', '#ed6b14'];
-  var VIEW = [0, [62, 14, 1.15], [62, 14, 1.15], [18, 8, 1], [18, 8, 1], [28, 10, .95], [28, 10, .95], [0, 0, .95], [58, 12, 1], [0, 0, 1], [40, 10, 3.4], [35, 12, 1], [0, 0, 1]];
-  var TIME = [0, 2400, 2400, 1500, 1500, 5000, 5000, 3000, 2600, 2000, 2200, 8000, 600];
+  var VIEW = [0, [62, 14, 1.15], [62, 14, 1.15], [18, 8, 1], [18, 8, 1], [28, 10, .95], [28, 10, .95], [0, 0, .95], [58, 12, 1], [0, 0, 1], [40, 10, 3.4], [35, 12, 1], [35, 12, 1], [0, 0, 1]];
+  var TIME = [0, 2400, 2400, 1500, 1500, 5000, 5000, 3000, 2600, 2000, 2200, 6000, 6000, 600];
   var VIDEO = { a: ['https://youtu.be/oRPpp65Phbk', 'Video: spoke installation'], b: ['https://youtu.be/yupEDC9OFkQ', 'Video: cross patterns'], c: ['https://youtu.be/j13zHBstTsQ', 'Video: truing the wheel'] };
-  var made = null, stepAt = 0, stepRun = {}, playing = false, hold = 0;
+  var made = null, stepAt = 0, stepRun = {}, playing = false, hold = 0, pick = null; // pick: the reader's own choice, interlaced or not
   function ease(t, a, b) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
-  function laceSteps(g) { return g.x ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [1, 2, 3, 4, 5, 6, 12]; }
+  function laceSteps(g) { return g.x ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] : [1, 2, 3, 4, 5, 6, 13]; }
+  // numbers as in the Wheel book: its step 11 is shown in two parts, one colour at a time
+  function stepName(i) { return made.x && i > 9 ? ['11-1', '11-2', '12'][i - 10] : i + 1; }
   // how far one spoke is at time t (0-1) of a step: slid into the flange, swung to the rim, woven behind its last cross, nipple on
-  function spokeState(c, o, m, s, t) {
+  function spokeState(c, o, m, s, t, lap) {
     var past = function (k) { return s > k ? 1 : 0; }, at = function (k, a, b) { return s === k ? ease(t, a, b) : past(k); }, go = function (k, a, b, from) { var q = a + (b - a) * .7 * (m > from + 1 ? (o - from) / (m - from - 1) : 0); return [q, q + (b - a) * .3]; }, w;
     if (c < 2 && !o) return { ins: at(c + 1, 0, .5), sw: at(c + 1, .5, 1), nip: at(c + 3, 0, .9), weave: 0 };
     if (c < 2) { w = go(c + 5, 0, 1, 1); var d = w[1] - w[0]; return { ins: at(c + 5, w[0], w[0] + d * .4), sw: at(c + 5, w[0] + d * .4, w[0] + d * .75), nip: at(c + 5, w[0] + d * .7, w[1]), weave: 0 }; }
     if (c === 3) {
-      if (!o) return { ins: at(8, 0, 1), sw: at(9, 0, .75), nip: at(9, .7, 1), weave: at(10, .15, .85) };
-      w = go(11, 0, .45, 1); return { ins: s === 8 ? at(8, 0, 1) : at(11, w[0], w[0] + .05), sw: at(11, w[0] + .04, w[1] - .03), nip: at(11, w[1] - .04, w[1]), weave: at(11, w[0], w[1]) };
+      if (!o) return { ins: at(8, 0, 1), sw: at(9, 0, .75), nip: lap ? at(10, .9, 1) : at(9, .7, 1), weave: at(10, .9, .95) };
+      w = go(11, 0, 1, 1); return { ins: s === 8 ? at(8, 0, 1) : at(11, w[0], w[0] + .11), sw: at(11, w[0] + .09, w[1] - .07), nip: at(11, w[1] - .09, w[1]), weave: at(11, w[0], w[1]) };
     }
-    w = go(11, .47, 1, 0); return { ins: at(11, w[0], w[0] + .06), sw: at(11, w[0] + .05, w[1] - .02), nip: at(11, w[1] - .04, w[1]), weave: at(11, w[0] + .05, w[1]) };
+    w = go(12, 0, 1, 0); return { ins: at(12, w[0], w[0] + .11), sw: at(12, w[0] + .09, w[1] - .07), nip: at(12, w[1] - .09, w[1]), weave: at(12, w[0] + .09, w[1]) };
   }
   function lace(g, s, t) {
     V = []; var k = kit(1 / (g.erd / 2 + 16)), PI = Math.PI, R = g.erd / 2, st = 2 * PI / g.n, P = g.x ? 4 : 2, turn = g.x ? s > 7 ? 1 : s === 7 ? ease(t, .05, .9) : 0 : 1;
-    if (s > 2) rimMesh(g, k); hubMesh(g, k);
+    if (s > 2) rimMesh(g, k);
     var add = function (p, d, l) { return [p[0] + d[0] * l, p[1] + d[1] * l, p[2] + d[2] * l]; }, unit = function (a, b) { var d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(d[0], d[1], d[2]); return d.map(function (v) { return v / l; }); };
     var rimA = function (i) { return PI / 2 + (i + .5) * st; }, back = (1 - turn) * 2 * g.x * st, rimP = function (i) { return [R * Math.cos(rimA(i)), R * Math.sin(rimA(i)), 0]; };
-    var hubP = function (i, c, dz) { var a = rimA(i) + (c < 2 ? 2 : -2) * g.x * st - back, r = (c % 2 ? g.rf : g.lf) / 2; return [r * Math.cos(a), r * Math.sin(a), (c % 2 ? g.rc : -g.lc) + dz]; };
-    var now = { 5: 0, 6: 1, 3: 0, 4: 1, 9: 3, 10: 3 }[s];
+    var hubP = function (i, c, dz) { var a = rimA(i) + (c < 2 ? 2 : -2) * g.x * st - back, r = (c % 2 ? g.rf : g.lf) / 2; return [r * Math.cos(a), r * Math.sin(a), (c % 2 ? g.rc : -g.lc) + dz]; }, holeA = PI / 2 + .5 * st + 2 * g.x * st - back;
+    hubMesh(g, k, holeA, holeA + st);
+    // interlacing by hand: lift the tip off the rim, bow the spoke, dip the tip beside the last green spoke, slide it behind, let it go into the rim hole
+    var thread = function (i, h, L) {
+      var a0 = rimA(i), C = hubP(i - 2, 1, -2.6), D = rimP(i - 2), up = ease(t, .04, .16), over = ease(t, .12, .3), dip = ease(t, .3, .46), under = ease(t, .48, .78), home = ease(t, .76, .89);
+      var f = a0 - 2.7 * st * (over - under), rad = R * (1 - .05 * (up - home)), z = up * 40 * (1 - dip) - 2 * dip * (1 - home), T = [rad * Math.cos(f), rad * Math.sin(f), z];
+      var X = T[0] - h[0], Y = T[1] - h[1], len = Math.hypot(X, Y, T[2] - h[2]), sag = len * .5 * Math.sqrt(.375 * Math.max(0, L / len - 1)), k1 = ease(t, .48, .6) * PI / 2, sz = sag * Math.cos(k1), sp = sag * Math.sin(k1), l2 = Math.hypot(X, Y), pts = [], N = 18, um = 0, zm = 0, j, v;
+      for (j = 0; j <= N; j++) { v = j / N; var b = 4 * v * (1 - v) * sp; pts.push([h[0] + X * v + Y / l2 * b, h[1] + Y * v - X / l2 * b, 0]); }
+      var sideOf = function (p) { return (D[0] - C[0]) * (p[1] - C[1]) - (D[1] - C[1]) * (p[0] - C[0]); };
+      if (dip === 1) for (j = N; j > 0; j--) { var A = sideOf(pts[j - 1]), B = sideOf(pts[j]); if (A * B < 0) { var q = A / (A - B); um = (j - 1 + q) / N; var px = pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * q, py = pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * q; zm = C[2] * (1 - Math.hypot(px - C[0], py - C[1]) / Math.hypot(D[0] - C[0], D[1] - C[1])) - 3.4; break; } }
+      pts.forEach(function (p, j) { var v = j / N; p[2] = um && v > um ? zm + (T[2] - zm) * (v - um) / (1 - um) : um ? h[2] + (zm - h[2]) * v / um + 4 * (v / um) * (1 - v / um) * sz : h[2] + (T[2] - h[2]) * v + 4 * v * (1 - v) * sz; });
+      for (j = 0; j < N; j++) k.rod(pts[j], pts[j + 1], 1.9, HUE[3]);
+    };
+    var now = { 5: 0, 6: 1, 3: 0, 4: 1, 9: 3, 10: 3, 11: 3, 12: 2 }[s];
     for (var i = 0; i < g.n; i++) {
-      var c = i % P, side = c % 2 ? 1 : -1, face = c < 2 ? -side : side, o = Math.floor(i / P), q = spokeState(c, o, g.n / P, s, t), z0 = c % 2 ? g.rc : -g.lc;
-      var hole = hubP(i, c, 0); k.rod([hole[0], hole[1], z0 - 1.9], [hole[0], hole[1], z0 + 1.9], 1.6, [.86, .87, .88]);
-      if (s > 2) { var e = rimP(i), u = [e[0] / R, e[1] / R, 0]; k.rod(add(e, u, -4.2), e, 2.4, c === now || s === 11 ? HUE[c] : [.8, .82, .84]); }
+      var c = i % P, side = c % 2 ? 1 : -1, face = c < 2 ? -side : side, o = Math.floor(i / P), q = spokeState(c, o, g.n / P, s, t, g.weave), z0 = c % 2 ? g.rc : -g.lc;
+      
+      if (s > 2) { var e = rimP(i), u = [e[0] / R, e[1] / R, 0]; k.rod(add(e, u, -4.2), e, 2.4, c === now ? HUE[c] : [.8, .82, .84]); }
       if (!q.ins) continue;
       var h = hubP(i, c, face * 2.6), end = rimP(i), d0 = [0, 0, face], d1 = unit(h, end), F = hubP(i, c, face * 2.6), L; F = null;
       var a = 4 * PI * g.x / g.n, r = (c % 2 ? g.rf : g.lf) / 2; L = Math.sqrt(R * R + r * r - 2 * R * r * Math.cos(a) + h[2] * h[2]);
       if (q.ins < 1) { var b0 = add(h, d0, -(L + 25) * (1 - q.ins)); k.rod(b0, add(b0, d0, L), 1.9, HUE[c]); k.rod(add(b0, d0, -1.6), b0, 2.8, HUE[c]); continue; }
       var w = q.sw * PI / 2, dir = d0.map(function (v, j) { return v * Math.cos(w) + d1[j] * Math.sin(w); }), l0 = Math.hypot(dir[0], dir[1], dir[2]), tip; dir = dir.map(function (v) { return v / l0; }); tip = add(h, dir, L);
       k.rod([h[0], h[1], z0 - face * 3.6], [h[0], h[1], z0 - face * 1.7], 2.8, HUE[c]); k.rod([h[0], h[1], z0 - face * 1.8], h, 1.9, HUE[c]);
+      if (g.weave && s === 10 && c === 3 && !o && t < .9) { thread(i, h, L); continue; }
       if (c > 1 && q.weave && g.weave) {
         // last cross: the neighbour two rim holes back towards the valve on the same flange
         var A = h, B = end, C = hubP(i - 2, c - 2, -side * 2.6), D = rimP(i - 2), rx = B[0] - A[0], ry = B[1] - A[1], sx = D[0] - C[0], sy = D[1] - C[1], den = rx * sy - ry * sx, m = ((C[0] - A[0]) * sy - (C[1] - A[1]) * sx) / den, n = ((C[0] - A[0]) * ry - (C[1] - A[1]) * rx) / den;
         var mid = add(h, dir, L * m); mid[2] += (C[2] * (1 - n) - side * 3.4 - mid[2]) * q.weave * q.sw; k.rod(h, mid, 1.9, HUE[c]); k.rod(mid, tip, 1.9, HUE[c]);
       } else k.rod(h, tip, 1.9, HUE[c]);
       if (q.nip) { var f = (1 - q.nip) * 70, n0 = add(tip, dir, f); k.rod(add(n0, dir, -11), n0, 2.3, [.72, .74, .77]); k.rod(add(n0, dir, -1.5), add(n0, dir, 1.5), 3.6, [.72, .74, .77]); }
-      if (s === 12 && !i) k.rod(add(h, dir, L * .8), add(h, dir, L * .88), 6, [1, .82, .1]);
+      if (s === 13 && !i) k.rod(add(h, dir, L * .8), add(h, dir, L * .88), 6, [1, .82, .1]);
     }
     if (s > 2) { k.rod([0, R - 34, 0], [0, R, 0], 3, [.8, .62, .22]); k.rod([0, R - 44, 0], [0, R - 32, 0], 3.8, [.15, .15, .16]); }
     two.show(V);
@@ -717,17 +813,19 @@ function tr(k) {
       6: ['Drive-side flange: install spokes from OUT to IN', x ? ['Green spokes: use every other hole in the flange.', 'Go counterclockwise and use every fourth rim hole, next to each purple spoke.', 'You can bend a spoke a little to get it in. Tension pulls it straight again.'] : ['Green spokes: use every hole in the flange.', 'Fill the empty rim holes between the purple spokes.']],
       7: ['Turn the hub left as far as it goes', ['Left as seen from the drive side.', 'Check the valve hole: if you turn the hub the wrong way, spokes block the valve and you cannot attach a pump.']],
       8: ['Fill the remaining flange holes from IN to OUT', ['From here on, install every spoke from IN to OUT.', 'New to this? Attach all the drive-side spokes first (orange), then do the non-drive side (blue).'].concat(g.m ? ['Very large motor or small rim: insert every spoke from OUT to IN instead.'] : [])],
-      9: ['Install one spoke in the opposite direction', [tr('The orange spoke crosses {0} green spokes on the same flange. That makes a {0}-cross wheel.', x), 'Keep the crossed spokes away from the valve hole.']],
-      10: ['Lace with or without interlacing', g.weave ? ['Weave at the last cross: pass the orange spoke behind the green one.', 'Bend the spoke like a bow, but never fold it. Tension pulls it straight again.'] : ['Thick or short spokes hardly bend. Let them pass each other without weaving.', 'Almost every regular bicycle wheel weaves the spokes at the last cross.']],
-      11: ['Repeat the pattern for the remaining spokes', ['Orange spokes first, then blue spokes.', 'Around the rim the order is always purple, green, blue, orange.']],
-      12: ['Get ready to true the wheel', ['Tighten every nipple until about 1 mm of thread shows.', 'Put a tag on the spoke next to the valve hole. It shows you where to start and stop.', 'Truing order: side to side, up and down, centering (dishing), then side to side again.']]
+      9: ['Install one spoke in the opposite direction', (g.weave ? ['Do not put the nipple on yet if you want to interlace.'] : []).concat([tr('The orange spoke crosses {0} green spokes on the same flange. That makes a {0}-cross wheel.', x), 'Keep the crossed spokes away from the valve hole.'])],
+      10: ['Lace with or without interlacing', g.weave ? [x > 2 ? tr('Cross in front of the first {0} green spokes, then pass behind the last one.', x - 1) : 'Cross in front of the first green spoke, then pass behind the last one.', 'Bend the spoke like a bow, but never fold it. Tension pulls it straight again.', 'Slide the tip behind the green spoke, put it in the rim hole and start the nipple.'] : ['Thick or short spokes hardly bend. Let them pass each other without weaving.', 'Almost every regular bicycle wheel weaves the spokes at the last cross.']],
+      11: ['Finish the orange spokes first', [x > 1 ? tr('Put the rest of the orange spokes on, one by one. Each one crosses {0} green spokes.', x) : 'Put the rest of the orange spokes on, one by one. Each one crosses 1 green spoke.'].concat(g.weave ? ['Interlace every spoke at its last cross.'] : [], ['Do not start the blue spokes until every orange spoke is on.'])],
+      12: ['Now install the blue spokes', [x > 1 ? tr('Go to the other side. Each blue spoke crosses {0} purple spokes in the same way.', x) : 'Go to the other side. Each blue spoke crosses 1 purple spoke in the same way.'].concat(g.weave ? ['Interlace every spoke at its last cross.'] : [], ['Around the rim the order is always purple, green, blue, orange.'])],
+      13: ['Get ready to true the wheel', ['Tighten every nipple until about 1 mm of thread shows.', 'Put a tag on the spoke next to the valve hole. It shows you where to start and stop.', 'Truing order: side to side, up and down, centering (dishing), then side to side again.']]
     }[s];
   }
   function stepPanel() {
-    var L = laceSteps(made), s = L[stepAt], T = stepText(made, s), v = VIDEO[s === 12 ? 'c' : s === 9 || s === 10 ? 'b' : 'a'];
-    $('mkN').innerHTML = L.map(function (n, i) { return '<button type="button" data-i="' + i + '"' + (i === stepAt ? ' aria-current="step"' : '') + ' aria-label="' + tr('Step {0}', i + 1) + '">' + (i + 1) + '</button>'; }).join('');
-    $('mkT').textContent = tr('Step {0}', stepAt + 1) + '. ' + tr(T[0]);
+    var L = laceSteps(made), s = L[stepAt], T = stepText(made, s), v = VIDEO[s === 13 ? 'c' : s === 9 || s === 10 ? 'b' : 'a'];
+    $('mkN').innerHTML = L.map(function (n, i) { return '<button type="button" data-i="' + i + '"' + (i === stepAt ? ' aria-current="step"' : '') + ' aria-label="' + tr('Step {0}', stepName(i)) + '">' + stepName(i) + '</button>'; }).join('');
+    $('mkT').textContent = tr('Step {0}', stepName(stepAt)) + '. ' + tr(T[0]);
     $('mkD').innerHTML = ''; T[1].forEach(function (x) { var li = document.createElement('li'); li.textContent = tr(x); $('mkD').appendChild(li); });
+    $('mkO').hidden = !(made.x > 1 && s > 8 && s < 13); $('mkO1').setAttribute('aria-pressed', made.weave); $('mkO2').setAttribute('aria-pressed', !made.weave);
     $('mkV').href = v[0]; $('mkV').textContent = tr(v[1]);
     $('mkP').disabled = !stepAt; $('mkF').disabled = stepAt === L.length - 1; $('mkGo').textContent = tr(playing ? 'Pause' : 'Play all');
   }
@@ -737,10 +835,11 @@ function tr(k) {
     var s = L[stepAt], v = VIEW[s], g = made, X = 0, Y = 0;
     if (s === 10) { // move to the last cross
       var b = 2 * Math.PI / g.n, R = g.erd / 2, r = g.rf / 2, at = function (i, q, l) { var a = Math.PI / 2 + (i + .5) * b + q * 2 * g.x * b; return [l * Math.cos(a), l * Math.sin(a)]; }, A = at(3, -1, r), B = at(3, 0, R), C = at(1, 1, r), D = at(1, 0, R), sx = D[0] - C[0], sy = D[1] - C[1], m = ((C[0] - A[0]) * sy - (C[1] - A[1]) * sx) / ((B[0] - A[0]) * sy - (B[1] - A[1]) * sx);
+      if (g.weave) m = (m + .75) / 2;
       X = (A[0] + (B[0] - A[0]) * m) / (R + 16); Y = (A[1] + (B[1] - A[1]) * m) / (R + 16);
     }
-    two.look(v[0], v[1], v[2], X, Y);
-    glide(stepRun, TIME[s], function (t) { lace(g, s, t); }, true, function () { if (!playing) return; if (stepAt === L.length - 1) { playing = false; stepPanel(); } else hold = setTimeout(function () { goStep(stepAt + 1); }, 2600); });
+    two.look(v[0], v[1], s === 10 && g.weave ? 2.1 : v[2], X, Y);
+    glide(stepRun, s === 10 && g.weave ? 9000 : TIME[s], function (t) { lace(g, s, t); }, true, function () { if (!playing) return; if (stepAt === L.length - 1) { playing = false; stepPanel(); } else hold = setTimeout(function () { goStep(stepAt + 1); }, 2600); });
   }
   // the steps open once the preview has no red marks
   function laceUpdate(g, list, fits) {
@@ -749,13 +848,14 @@ function tr(k) {
     if (why) { endStep(); playing = false; made = null; return; }
     var n = {}, old = made; for (var k in g) n[k] = g[k];
     if (isNaN(n.axle)) n.axle = 2 * (Math.max(n.lc, n.rc) + 25);
-    n.m = Math.min(n.lf, n.rf) >= MOTOR ? 1 : 0; n.weave = !n.m && n.x > 1;
+    n.m = Math.min(n.lf, n.rf) >= MOTOR ? 1 : 0; n.weave = n.x > 1 && (pick === null ? !n.m : pick);
     var same = old && ['erd', 'axle', 'lc', 'rc', 'lf', 'rf', 'n', 'x', 'm'].every(function (k) { return old[k] === n[k]; }); made = n;
     $('mkK').innerHTML = [0, 1, 3, 2].slice(0, n.x ? 4 : 2).map(function (c) { return '<span><i style="background:' + HEX[c] + '"></i>' + tr(['Left, OUT to IN', 'Right, OUT to IN', 'Left, IN to OUT', 'Right, IN to OUT'][c]) + '</span>'; }).join('');
     if (same) return stepPanel();
     playing = false; endStep(); if (!old || laceSteps(old).length !== laceSteps(n).length) stepAt = 0; stepPanel(); goStep(stepAt);
   }
   $('mkN').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { playing = false; goStep(+b.dataset.i); $('mkN').children[stepAt].focus(); } });
+  ['mkO1', 'mkO2'].forEach(function (id, i) { $(id).addEventListener('click', function () { pick = !i; made.weave = pick; playing = false; goStep(laceSteps(made).indexOf(10)); }); });
   $('mkP').addEventListener('click', function () { playing = false; goStep(stepAt - 1); });
   $('mkF').addEventListener('click', function () { playing = false; goStep(stepAt + 1); });
   $('mkR').addEventListener('click', function () { playing = false; goStep(stepAt); });
