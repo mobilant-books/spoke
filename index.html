@@ -262,13 +262,13 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
 
   // ---- 3D wheel preview ----
   /*CHECK*/
-  // Compares a spoke with the calculated length. Short is safer than long: a long spoke can poke through the rim tape. 0 to 1 mm short is best, up to 2 mm short works, over 0.5 mm long is refused.
+  // Wheel book p38: up to 1.2 mm off is fine, about 1 mm short is safest, never more than 2 mm short. 0 = level with the top of the nipple head (ERD, book p20).
   function rate(have, calc) {
     var d = Math.round((have - calc) * 10) / 10, a = Math.abs(d);
     if (d < -2) return { d: d, l: 'bad', t: a + ' mm too short. Too few threads hold the nipple.' };
-    if (d > 0.5) return { d: d, l: 'bad', t: d + ' mm too long. It can poke through the rim tape and puncture the tube. Use a shorter spoke.' };
+    if (d > 1.2) return { d: d, l: 'bad', t: d + ' mm too long. The end sticks out past the nipple head and can poke through the rim tape and puncture the tube.' };
     if (d < -1) return { d: d, l: 'warn', t: a + ' mm short. Usable, and safer than a spoke that is too long.' };
-    if (d > 0) return { d: d, l: 'warn', t: d + ' mm long. A slightly shorter spoke is safer for the rim tape and tube.' };
+    if (d > 0) return { d: d, l: 'warn', t: d + ' mm long. OK only if the end stays below the top of the nipple head. If it sticks out, grind it flush.' };
     return { d: d, l: 'ok', t: d ? 'Good fit (' + a + ' mm short).' : 'Good fit.' };
   }
   function buySize(calc) { return Math.floor(Math.round(calc * 10) / 10); }
@@ -375,8 +375,8 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
     count = V.length / 9; gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
   }
   function inset(side, r) {
-    var y = Math.max(8, Math.min(112, 40 - r.d * 4)), c = { ok: '#2b8a3e', warn: '#b35c00', bad: '#c92a2a' }[r.l];
-    return '<svg viewBox="0 0 176 146" role="img" aria-label="' + side + ' spoke end: ' + r.t + '"><path d="M15 22C18 52 38 62 58 62H92C112 62 132 52 135 22" fill="none" stroke="#444" stroke-width="5"/><path d="M62 34H88V46L83 54V100H67V54L62 46Z" fill="#d5d8dc" stroke="#777"/><rect x="71" y="' + y + '" width="8" height="' + (126 - y) + '" fill="' + c + '"/><path d="M40 40H140" stroke="#111" stroke-dasharray="3 2"/><text x="143" y="43">Target</text><text x="75" y="140" text-anchor="middle">' + side + ': ' + (r.d ? Math.abs(r.d) + ' mm ' + (r.d < 0 ? 'short' : 'long') : 'exact') + '</text></svg>';
+    var y = Math.max(8, Math.min(112, 34 - r.d * 4)), c = { ok: '#2b8a3e', warn: '#b35c00', bad: '#c92a2a' }[r.l];
+    return '<svg viewBox="0 0 176 146" role="img" aria-label="' + side + ' spoke end: ' + r.t + '"><path d="M15 22C18 52 38 62 58 62H92C112 62 132 52 135 22" fill="none" stroke="#444" stroke-width="5"/><path d="M62 34H88V46L83 54V100H67V54L62 46Z" fill="#d5d8dc" stroke="#777"/><rect x="71" y="' + y + '" width="8" height="' + (126 - y) + '" fill="' + c + '"/><path d="M40 34H140" stroke="#111" stroke-dasharray="3 2"/><text x="143" y="37">Target</text><text x="75" y="140" text-anchor="middle">' + side + ': ' + (r.d ? Math.abs(r.d) + ' mm ' + (r.d < 0 ? 'short' : 'long') : 'exact') + '</text></svg>';
   }
   function preview() {
     var g = { type: $('type').value, n: +$('spokes').value, x: $('cross').value === '' ? NaN : +$('cross').value };
