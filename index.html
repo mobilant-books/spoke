@@ -38,6 +38,35 @@ dialog h2{margin:0 0 8px;font-size:18px}
 dialog input{display:block;width:100%;margin:3px 0 10px;padding:5px;font:14px var(--ui)}
 dialog button{padding:5px 14px;font:14px var(--ui)}
 #dia label span,#keys{display:none}
+#pv{margin:34px 0 0;border-top:1px solid #e6e6e6;padding-top:16px}
+#pv h2{margin:0 0 12px;font-weight:400;font-size:19px;color:#d0202a;text-transform:uppercase}
+#pv h3{margin:0 0 6px;font-size:14px;color:#333}
+#pvg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px}
+#stage{position:relative;height:500px;background:#f4f5f6;border:1px solid #ddd}
+#gl{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+#empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;font-size:15px;color:#555;pointer-events:none}
+#empty[hidden]{display:none}
+#key{position:absolute;left:12px;top:10px;font:13px var(--ui);color:#444;pointer-events:none}
+#key span{margin-right:14px}#key i{display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:3px}
+#views{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
+#views button{padding:5px 10px;min-height:32px;font:13px var(--ui);color:#444;background:#fff;border:1px solid #999;border-radius:2px;cursor:pointer}
+#views button:hover{background:#eee}
+#side>div{margin:0 0 20px}
+#buy{width:100%;border-collapse:collapse;font:14px var(--ui);color:#444}
+#buy th{font-weight:400;text-align:left;padding:5px 6px 5px 0;color:#666}
+#buy td{padding:5px 6px;border-top:1px solid #e3e3e3;text-align:right}#buy tr>:first-child{text-align:left}
+#buy thead th:not(:first-child){text-align:right}
+#buy b{font-size:17px;color:#222}
+#side p{margin:6px 0 0;font-size:13px;line-height:1.45;color:#666}
+.own{display:flex;gap:14px}.own label{flex:1;font-size:13px;color:#444}
+.own input{display:block;width:100%;height:32px;margin-top:4px;padding:0 8px;font:15px var(--ui);color:#333;border:1px solid #999;border-radius:0}
+#ins{display:flex;gap:14px;margin-top:10px}#ins:empty{display:none}#ins svg{flex:1;min-width:0;background:#f4f5f6;border:1px solid #ddd}
+#ins text{font-family:var(--ui);font-size:9px;fill:#444}
+#chk{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:#333}
+#chk li{padding:7px 0 7px 26px;position:relative;border-top:1px solid #e9e9e9}
+#chk li:before{position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;color:#fff;font:700 12px/18px Arial,sans-serif;text-align:center}
+#chk .ok:before{content:"\2713";background:#2b8a3e}#chk .warn:before{content:"!";background:#b35c00}#chk .bad:before{content:"\00d7";background:#c92a2a}
 #web{margin:26px 0 0 28px;font:13px var(--ui);color:#666}
 #web a{color:#d0202a}
 @media (max-width:1239px){#page{width:auto;max-width:1240px}}
@@ -52,6 +81,8 @@ dialog button{padding:5px 14px;font:14px var(--ui)}
 .res{margin-left:0;font-size:19px}
 .acc{padding:6px 0}.acc input{width:20px;height:20px;vertical-align:-4px}
 #web{margin-left:0}
+#pvg{grid-template-columns:minmax(0,1fr)}#stage{height:auto}#gl{height:min(500px,92vw)}#views{position:static;padding:10px}
+#views button{min-height:40px}.own input{height:40px;font-size:16px}
 }
 @media (max-width:719px){
 h1{font-size:20px}
@@ -115,6 +146,18 @@ h1{font-size:20px}
 </svg>
 </div>
 </div>
+<section id="pv" aria-labelledby="pvT">
+<h2 id="pvT">Wheel Preview</h2>
+<div id="pvg">
+<div id="stage"><canvas id="gl" tabindex="0" role="img" aria-label="3D preview of the wheel. Use the arrow keys to turn it."></canvas>
+<div id="empty">Fill in the numbers above to see your wheel in 3D.</div>
+<div id="key"><span><i style="background:#8a4fc0"></i>Left</span><span><i style="background:#2f9e5b"></i>Right</span></div>
+<div id="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z="0.8" aria-label="Zoom out">&minus;</button></div></div>
+<div id="side">
+<div><h3>Recommended spokes</h3><table id="buy" hidden><thead><tr><th></th><th>Calculated</th><th>Buy</th><th>Qty</th></tr></thead><tbody></tbody></table><p id="buyN">Press Calculate to see the size to buy.</p></div>
+<div><h3>Check the spokes you have (mm)</h3><div class="own"><label>Left<input id="ownL" type="text" inputmode="decimal" autocomplete="off"></label><label>Right<input id="ownR" type="text" inputmode="decimal" autocomplete="off"></label></div><div id="ins"></div></div>
+<div><h3>Wheel check</h3><ul id="chk" aria-live="polite"></ul></div>
+</div></div></section>
 <p id="web" hidden><a href="SpokeCalculator.exe" download>Download for Windows</a> (works without internet)</p>
 </div>
 <dialog id="dlg"><h2>Disclaimer</h2><p>This calculator gives an estimate from the numbers you enter. The result is only as accurate as your measurements. Measure the rim and hub yourself, and confirm the final length before you buy, cut, or install spokes. For J-bend spokes only.</p><p>The calculator works offline. Nothing you enter leaves this device.</p><form method="dialog"><button>Close</button></form></dialog>
@@ -183,11 +226,14 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
   ['axle', 'lo', 'ro'].forEach(function (i) { $(i).addEventListener('input', toCenter); });
   $('lc').addEventListener('input', function () { toNut('lc', 'lo'); });
   $('rc').addEventListener('input', function () { toNut('rc', 'ro'); });
+  var done = false;
   function clear() {
+    done = false;
     $('resL').textContent = $('resR').textContent = $('msg').textContent = '';
-    document.querySelectorAll('.bad').forEach(function (e) { e.classList.remove('bad'); });
+    document.querySelectorAll('input.bad,select.bad').forEach(function (e) { e.classList.remove('bad'); });
   }
-  document.addEventListener('input', function (e) { if (!e.target.closest('dialog') && e.target.id !== 'accept') clear(); });
+  document.addEventListener('input', function (e) { if (!e.target.closest('dialog,#pv') && e.target.id !== 'accept') clear(); preview(); });
+  document.addEventListener('change', function (e) { if (!e.target.closest('dialog')) preview(); });
   $('accept').addEventListener('change', function () { $('msg').textContent = ''; });
 
   // ---- calculate ----
@@ -207,12 +253,149 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
     var f = function (d, c) { return String(Math.round(spokeLength(num('erd'), num(d), num(c), num('hole'), n, x) * 10) / 10); };
     $('resL').textContent = 'Left spoke length: ' + f('lf', 'lc');
     $('resR').textContent = 'Right spoke length: ' + f('rf', 'rc');
+    done = true; preview();
     if (720 * x / n > 110) $('msg').textContent = 'Check the lacing pattern: ' + x + ' Cross does not normally fit a ' + n + '-spoke wheel.';
   }
   $('form').addEventListener('submit', function (e) { e.preventDefault(); calculate(); });
   $('dia').addEventListener('keydown', function (e) { if (e.key === 'Enter') calculate(); });
   $('view').addEventListener('click', function () { $('dlg').showModal(); });
   $('type').addEventListener('change', draw);
+
+  // ---- 3D wheel preview ----
+  /*CHECK*/
+  // Compares a spoke with the calculated length. Rule of thumb: 0 to 1 mm short is best, up to 2 mm short or 1.5 mm long still works.
+  function rate(have, calc) {
+    var d = Math.round((have - calc) * 10) / 10, a = Math.abs(d);
+    if (d < -2) return { d: d, l: 'bad', t: a + ' mm too short. Too few threads hold the nipple.' };
+    if (d > 1.5) return { d: d, l: 'bad', t: d + ' mm too long. The nipple can run out of thread before the spoke is tight.' };
+    if (d < -1) return { d: d, l: 'warn', t: a + ' mm short. Usable, but a longer spoke is better.' };
+    if (d > 0) return { d: d, l: 'warn', t: d + ' mm long. Usable, but a shorter spoke is better.' };
+    return { d: d, l: 'ok', t: d ? 'Good fit (' + a + ' mm short).' : 'Good fit.' };
+  }
+  function buySize(calc) { return Math.floor(Math.round(calc * 10) / 10); }
+  // g: erd, axle, lo, ro, lc, rc, lf, rf, hole, n, x (NaN when empty)
+  function wheelCheck(g) {
+    var o = [], add = function (l, t) { o.push([l, t]); }, R = g.erd / 2, sides = [['Left', g.lf, g.lc, g.lo], ['Right', g.rf, g.rc, g.ro]];
+    if (g.erd < 150 || g.erd > 680) add('warn', 'Effective rim diameter ' + g.erd + ' mm is unusual. Most rims are between 200 and 620 mm.');
+    if (g.lc + g.rc <= 0) add('bad', 'The two flanges overlap. Check the axle width and the lock nut to flange distances.');
+    sides.forEach(function (s) {
+      if (s[1] >= g.erd) add('bad', s[0] + ' flange is larger than the rim.');
+      else if (s[1] < 25) add('warn', s[0] + ' flange diameter ' + s[1] + ' mm is very small. Measure from hole center to hole center.');
+      if (s[3] < 0) add('bad', s[0] + ' flange is outside the lock nut. Check flange to center.');
+      if (s[2] <= 0 && g.lc + g.rc > 0) add('bad', s[0] + ' flange is past the center of the hub, so its spokes cannot pull the rim to that side.');
+    });
+    if (g.hole < 2) add('bad', 'Spoke hole ' + g.hole + ' mm is too small for a 2.0 mm (14G) spoke.');
+    else if (g.hole > 4) add('warn', 'Spoke hole ' + g.hole + ' mm is large. A 2.0 mm spoke may need a washer.');
+    var most = Math.floor(110 * g.n / 720);
+    if (g.x > most) add('bad', g.x + ' Cross does not fit ' + g.n + ' spokes. Use ' + (most ? most + ' Cross or less.' : 'Radial.'));
+    else if (g.x && g.n % 4) add('warn', g.n + ' spokes have an odd number on each side, so a crossed pattern does not close. Use Radial.');
+    if (g.x && g.x <= most) {
+      var a = Math.max.apply(null, sides.map(function (s) { var r = s[1] / 2, t = 4 * Math.PI * g.x / g.n; return Math.atan2(r * Math.sin(t), R - r * Math.cos(t)) * 180 / Math.PI; }));
+      if (a > 14) add('warn', 'Spokes meet the rim at a steep angle (' + Math.round(a) + '\u00b0) and can bend at the nipple. Try fewer crosses.');
+    }
+    if (g.lc > 0 && g.rc > 0) {
+      var b = sides.map(function (s) { return s[2] / (spokeLength(g.erd, s[1], s[2], 0, g.n, g.x)); }), q = Math.round(Math.min(b[0], b[1]) / Math.max(b[0], b[1]) * 100);
+      if (q < 98) add(q < 45 ? 'warn' : 'ok', (b[0] > b[1] ? 'Left' : 'Right') + ' spokes will have about ' + q + '% of the tension of the other side.' + (q < 45 ? ' That is low, so those spokes can loosen.' : ''));
+      else add('ok', 'Tension is even on both sides.');
+    }
+    return o;
+  }
+  /*ENDCHECK*/
+  var gl = $('gl').getContext('webgl', { antialias: true }), prog, buf, count = 0, yaw = 35, pitch = 12, zoom = 1, V;
+  function start() {
+    var sh = function (t, c) { var s = gl.createShader(t); gl.shaderSource(s, c); gl.compileShader(s); gl.attachShader(prog, s); };
+    prog = gl.createProgram();
+    sh(gl.VERTEX_SHADER, 'attribute vec3 p,n,c;uniform mat3 m;uniform vec2 f;varying vec3 N,C;void main(){vec3 v=m*p;N=m*n;C=c;float z=v.z-4.;gl_Position=vec4(f*v.xy,-1.22*z-2.22,-z);}');
+    sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec3 N,C;void main(){vec3 n=normalize(N);if(n.z<0.)n=-n;float d=max(dot(n,normalize(vec3(.4,.7,.8))),0.),e=max(dot(n,normalize(vec3(-.7,-.1,.5))),0.),s=pow(max(dot(n,normalize(vec3(.2,.4,1.))),0.),30.);gl_FragColor=vec4(C*(.42+.6*d+.22*e)+.22*s,1.);}');
+    gl.linkProgram(prog); gl.useProgram(prog); buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    ['p', 'n', 'c'].forEach(function (k, i) { var l = gl.getAttribLocation(prog, k); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 36, i * 12); });
+    gl.enable(gl.DEPTH_TEST);
+  }
+  function paint() {
+    if (!gl || !prog) return;
+    var c = $('gl'), k = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    gl.viewport(0, 0, w, h); gl.clearColor(.957, .961, .965, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!count || !w || !h) return;
+    var y = yaw * Math.PI / 180, q = pitch * Math.PI / 180, cy = Math.cos(y), sy = Math.sin(y), cq = Math.cos(q), sq = Math.sin(q), f = 3.25 * zoom, a = w / h;
+    gl.uniformMatrix3fv(gl.getUniformLocation(prog, 'm'), false, [cy, sq * sy, -cq * sy, 0, cq, sq, sy, -sq * cy, cq * cy]);
+    gl.uniform2f(gl.getUniformLocation(prog, 'f'), a > 1 ? f / a : f, a > 1 ? f : f * a);
+    gl.drawArrays(gl.TRIANGLES, 0, count);
+  }
+  function build(g, own, calc) {
+    V = []; var K = 1 / (g.erd / 2 + 16), PI = Math.PI;
+    var put = function (p, n, c) { V.push(p[0] * K, p[1] * K, p[2] * K, n[0], n[1], n[2], c[0], c[1], c[2]); };
+    // turned part around the axle: list of [z, radius]
+    var lathe = function (pr, seg, c) {
+      for (var i = 0; i + 1 < pr.length; i++) {
+        var a = pr[i], b = pr[i + 1], nz = a[1] - b[1], nr = b[0] - a[0], l = Math.hypot(nz, nr) || 1; nz /= l; nr /= l;
+        for (var j = 0; j < seg; j++) {
+          var t = 2 * PI * j / seg, u = 2 * PI * (j + 1) / seg, P = function (q, w) { return [q[1] * Math.cos(w), q[1] * Math.sin(w), q[0]]; }, N = function (w) { return [nr * Math.cos(w), nr * Math.sin(w), nz]; };
+          put(P(a, t), N(t), c); put(P(b, t), N(t), c); put(P(b, u), N(u), c); put(P(a, t), N(t), c); put(P(b, u), N(u), c); put(P(a, u), N(u), c);
+        }
+      }
+    };
+    var rod = function (a, b, r, c) {
+      var d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(d[0], d[1], d[2]); if (l < 1e-6) return; d = d.map(function (v) { return v / l; });
+      var h = Math.abs(d[2]) < .9 ? [0, 0, 1] : [1, 0, 0], X = function (p, q) { return [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; }, u = X(d, h), m = Math.hypot(u[0], u[1], u[2]); u = u.map(function (v) { return v / m; }); var w = X(d, u);
+      for (var i = 0; i < 8; i++) {
+        var N = [i, i + 1].map(function (k) { var t = k * PI / 4; return [0, 1, 2].map(function (e) { return u[e] * Math.cos(t) + w[e] * Math.sin(t); }); }), P = function (o, n) { return [0, 1, 2].map(function (e) { return o[e] + n[e] * r; }); };
+        put(P(a, N[0]), N[0], c); put(P(b, N[0]), N[0], c); put(P(b, N[1]), N[1], c); put(P(a, N[0]), N[0], c); put(P(b, N[1]), N[1], c); put(P(a, N[1]), N[1], c);
+      }
+    };
+    var steel = [.72, .74, .77], dark = [.4, .43, .47], black = [.27, .29, .32], red = [.93, .1, .1], R = g.erd / 2;
+    lathe([[-6, R - 3], [6, R - 3], [11, R + 4], [12.5, R + 14], [10.5, R + 14], [9, R + 5], [-9, R + 5], [-10.5, R + 14], [-12.5, R + 14], [-11, R + 4], [-6, R - 3]], 96, dark);
+    var half = isNaN(g.axle) ? Math.max(g.lc, g.rc) + 25 : g.axle / 2, rl = g.lf / 2, rr = g.rf / 2, core = Math.min(rl, rr), sh = core > 45 ? core - 8 : Math.max(core * .55, 9);
+    lathe([[-half - 7, 0], [-half - 7, 5], [half + 7, 5], [half + 7, 0]], 24, steel);
+    lathe([[-half, 5], [-half, 9], [half, 9], [half, 5]], 24, steel);
+    [[-g.lc, rl], [g.rc, rr]].forEach(function (f) { lathe([[f[0] - 1.6, 5], [f[0] - 1.6, f[1] + 4.5], [f[0] + 1.6, f[1] + 4.5], [f[0] + 1.6, 5]], 48, black); });
+    lathe([[-g.lc, sh], [g.rc, sh]], 40, black);
+    if (g.type === 'R' && half - g.rc > 24) lathe([[g.rc + 6, 5], [g.rc + 6, 17], [half - 4, 17], [half - 4, 5]], 18, steel);
+    var step = 2 * PI / g.n, m = Math.floor(g.n / 2);
+    [[-1, rl, g.lc, 0, [.54, .31, .75]], [1, rr, g.rc, 1, [.18, .62, .36]]].forEach(function (s, k) {
+      var rt = own[k], bad = rt && rt.l === 'bad', col = bad ? [.86, .25, .2] : s[4];
+      for (var j = 0; j < m; j++) {
+        var a = (2 * j + s[3]) * step, b = a + (j % 2 ? -1 : 1) * 2 * g.x * step, z = s[0] * s[2] + (j % 2 ? 2.6 : -2.6), h = [s[1] * Math.cos(a), s[1] * Math.sin(a), z], e = [R * Math.cos(b), R * Math.sin(b), 0], dd = rt ? rt.d : 0;
+        var L = Math.hypot(e[0] - h[0], e[1] - h[1], e[2] - h[2]), at = function (v) { var q = v / L; return [0, 1, 2].map(function (i) { return h[i] + (e[i] - h[i]) * q; }); }, end = Math.max(L + dd, 5);
+        rod(h, at(Math.min(end, L)), 1.25, col); rod([h[0], h[1], s[0] * s[2] - 3.2], [h[0], h[1], s[0] * s[2] + 3.2], 1.7, steel);
+        if (bad) rod(at(Math.min(end, L)), at(Math.max(end, L)), 2.4, red);
+        if (!bad || dd > 0 || dd > -10) rod(at(L - 11), at(L), 2.2, steel);
+      }
+    });
+    if (!prog) start();
+    count = V.length / 9; gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
+  }
+  function inset(side, r) {
+    var y = Math.max(8, Math.min(112, 40 - r.d * 4)), c = { ok: '#2b8a3e', warn: '#b35c00', bad: '#c92a2a' }[r.l];
+    return '<svg viewBox="0 0 176 146" role="img" aria-label="' + side + ' spoke end: ' + r.t + '"><path d="M15 22C18 52 38 62 58 62H92C112 62 132 52 135 22" fill="none" stroke="#444" stroke-width="5"/><path d="M62 34H88V46L83 54V100H67V54L62 46Z" fill="#d5d8dc" stroke="#777"/><rect x="71" y="' + y + '" width="8" height="' + (126 - y) + '" fill="' + c + '"/><path d="M40 40H140" stroke="#111" stroke-dasharray="3 2"/><text x="143" y="43">Target</text><text x="75" y="140" text-anchor="middle">' + side + ': ' + (r.d ? Math.abs(r.d) + ' mm ' + (r.d < 0 ? 'short' : 'long') : 'exact') + '</text></svg>';
+  }
+  function preview() {
+    var g = { type: $('type').value, n: +$('spokes').value, x: $('cross').value === '' ? NaN : +$('cross').value };
+    F.forEach(function (f) { g[f[0]] = num(f[0]); });
+    var list = [], miss = ['erd', 'lc', 'rc', 'lf', 'rf', 'hole'].some(function (i) { return isNaN(g[i]); }) || !g.n || isNaN(g.x), fits = !miss && g.erd > 0 && g.lf > 0 && g.rf > 0 && g.hole > 0 && g.erd > Math.max(g.lf, g.rf), own = [null, null], calc;
+    if (!miss) list = fits ? wheelCheck(g) : [['bad', 'The rim must be larger than the hub flanges, and every size must be above 0.']];
+    $('buy').hidden = !(fits && done); $('ins').innerHTML = '';
+    if (fits) {
+      calc = [[g.lf, g.lc], [g.rf, g.rc]].map(function (s) { return Math.round(spokeLength(g.erd, s[0], s[1], g.hole, g.n, g.x) * 10) / 10; });
+      ['ownL', 'ownR'].forEach(function (i, k) {
+        var v = num(i), side = k ? 'Right' : 'Left'; if (isNaN(v) || !done) return;
+        own[k] = rate(v, calc[k]); list.splice(k && own[0] ? 1 : 0, 0, [own[k].l, side + ' spoke ' + v + ' mm: ' + own[k].t]); $('ins').innerHTML += inset(side, own[k]);
+      });
+      if (done) $('buy').tBodies[0].innerHTML = calc.map(function (c, k) { return '<tr><td>' + (k ? 'Right' : 'Left') + '</td><td>' + c + '</td><td><b>' + buySize(c) + '</b></td><td>' + Math.floor(g.n / 2) + '</td></tr>'; }).join('');
+    }
+    $('buyN').textContent = fits && done ? 'Whole mm size, 0 to 1 mm shorter than calculated. Buy a few spares.' : 'Press Calculate to see the size to buy.';
+    var asked = !isNaN(num('ownL')) || !isNaN(num('ownR')); if (asked && !done) list.unshift(['warn', 'Press Calculate to check the spokes you have.']);
+    $('chk').innerHTML = ''; (list.length ? list : [['warn', 'Waiting for your measurements.']]).forEach(function (c) { var li = document.createElement('li'); li.className = c[0]; li.textContent = c[1]; $('chk').appendChild(li); });
+    $('empty').hidden = fits && !!gl; $('empty').textContent = gl ? 'Fill in the numbers above to see your wheel in 3D.' : 'This device cannot show 3D. The checks still work.';
+    if (gl) { if (fits) build(g, own, calc); else count = 0; paint(); }
+  }
+  var drag = null;
+  $('gl').addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY, yaw, pitch]; this.setPointerCapture(e.pointerId); });
+  $('gl').addEventListener('pointermove', function (e) { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .5; pitch = Math.max(-85, Math.min(85, drag[3] + (e.clientY - drag[1]) * .5)); paint(); });
+  ['pointerup', 'pointercancel'].forEach(function (t) { $('gl').addEventListener(t, function () { drag = null; }); });
+  $('gl').addEventListener('keydown', function (e) { var k = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (!k) return; e.preventDefault(); yaw += k[0]; pitch = Math.max(-85, Math.min(85, pitch + k[1])); paint(); });
+  $('views').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.v) { var v = b.dataset.v.split(','); yaw = +v[0]; pitch = +v[1]; zoom = 1; } else zoom = Math.max(.6, Math.min(6, zoom * b.dataset.z)); paint(); });
+  window.addEventListener('resize', paint);
 
   // ---- the reader's own saved rims and hubs ----
   var KIND = { rim: ['erd'], hub: ['axle', 'lo', 'ro', 'lf', 'rf', 'hole'] }, db = { rim: [], hub: [] }, saving, ADD = '\u0001add';
@@ -235,7 +418,7 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
     $(k + 'Model').addEventListener('change', function () {
       var mk = $(k + 'Make').value, md = this.value, p = db[k].filter(function (q) { return q.make === mk && q.model === md; })[0];
       if (!p) return;
-      KIND[k].forEach(function (i) { $(i).value = p.v[i]; }); if (k === 'hub') toCenter();
+      KIND[k].forEach(function (i) { $(i).value = p.v[i]; }); if (k === 'hub') toCenter(); clear(); preview();
     });
   });
   $('sCancel').addEventListener('click', function () { $('save').close(); });
@@ -249,7 +432,7 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
     $('save').close(); makes(k); $(k + 'Make').value = mk; models(k); $(k + 'Model').value = md;
     if (!ok) $('msg').textContent = 'Could not save on this device. The ' + k + ' stays only until you close the window.';
   });
-  draw();
+  draw(); preview();
   // web version only: PC download link, and offline use after the first visit
   if (/^http/.test(location.protocol)) {
     $('web').hidden = false;
