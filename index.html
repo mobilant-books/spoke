@@ -98,21 +98,19 @@ html.full{overflow:hidden}
 #web{margin:26px 0 0 28px;font:13px var(--ui);color:#666}
 #web a{color:#d0202a}
 .swap{margin-left:10px;padding:4px 10px;min-height:30px;font:normal 13px var(--ui);color:#444;background:#fff;border:1px solid #999;border-radius:2px;cursor:pointer}.swap:hover{background:#eee}
-#sp h2{margin:34px 0 14px;padding-top:16px;border-top:1px solid #e6e6e6;font-weight:400;font-size:19px;color:#d0202a;text-transform:uppercase}
-.spg{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:40px;align-items:start}
+.spp{display:grid;gap:14px}.spp>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center}.spp svg,.spm svg{display:block;width:100%;background:#f4f5f6;border:1px solid #ddd}.spp p{display:flex;margin:0;font-size:15px;line-height:1.5;color:#333}.spp b{flex:none}
+#sp details{border-top:1px solid #e6e6e6}#sp .spg+details{margin-top:30px}#sp summary{padding:13px 0;font-size:15px;color:#333;cursor:pointer}#sp details p{margin:0 0 12px;font-size:14px;line-height:1.55;color:#444}.spm{display:grid;grid-template-columns:repeat(2,minmax(0,440px));gap:16px 40px;padding-bottom:16px}
+.spg{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:56px;align-items:start}
 .spf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0}.spf label{font-size:15px;color:#333}
 #sp input,#sp select{width:120px;height:36px;padding:0 8px;text-align:center;font:16px var(--ui);color:#333;background:#fff;border:1px solid #999;border-radius:0}
 .spt{width:100%;margin:12px 0 0;border-collapse:collapse}.spt th{padding:5px 0;font-weight:400;font-size:15px;color:#333;text-align:left}.spt thead th{text-align:center;font-size:14px;color:#666}.spt td{width:132px;padding:5px 0 5px 12px}
-#sp th b,#sp h3 b,#sp svg .n{display:inline-block;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#d0202a;color:#fff;font:700 13px/22px Arial,sans-serif;text-align:center}
+#sp th b,.spp b{display:inline-block;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#d0202a;color:#fff;font:700 13px/22px Arial,sans-serif;text-align:center}
 .spn{margin:10px 0 0;font-size:13px;line-height:1.5;color:#666}
 #spO{width:100%;margin:20px 0 0;border-collapse:collapse;font:15px var(--ui);color:#444}#spO th{font-weight:400;text-align:left;padding:6px 6px 6px 0;color:#666}#spO td{padding:6px;border-top:1px solid #e3e3e3;text-align:right}#spO tr>:first-child{text-align:left}#spO thead th:not(:first-child){text-align:right}#spO b{font-size:19px;color:#222}
-#spV{display:block;width:100%;max-width:520px;margin:0 auto;background:#f4f5f6;border:1px solid #ddd}
-.spm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}.spm svg{display:block;width:100%;background:#f4f5f6;border:1px solid #ddd;margin:0 0 12px}
-.spm h3{margin:0 0 6px;font-size:15px;color:#333}.spm h3:not(:first-of-type){margin-top:18px}.spm p,.spm li{margin:0 0 8px;font-size:14px;line-height:1.55;color:#444}.spm ol{margin:0 0 8px;padding-left:20px}
 #sp svg text{font-family:var(--ui);font-size:12px;fill:#333}
 #spGU{padding:7px 14px;font:15px var(--ui);color:#444;background:#efefef;border:1px solid #888;border-radius:2px;cursor:pointer}#spGU:disabled{color:#888;cursor:not-allowed}#spGO{font-weight:700}#spGO:empty{display:none}
 .chk{margin:14px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:#333}
-@media (max-width:1039px){.spg,.spm{grid-template-columns:minmax(0,1fr)}#sp input,#sp select{height:40px}.spt td{width:104px}.spt td input{width:92px!important}.swap{display:block;margin:10px 0 0;min-height:40px}}
+@media (max-width:1039px){.spg,#sp .spm{grid-template-columns:minmax(0,1fr)}#sp input,#sp select{height:40px}.spt td{width:104px}.spt td input{width:92px!important}.swap{display:block;margin:10px 0 0;min-height:40px}}
 [hidden]{display:none!important}
 @media (max-width:1239px){#page{width:auto;max-width:1240px}}
 @media (max-width:1039px){
@@ -224,32 +222,30 @@ h1{font-size:20px}
 <div>
 <div class="spf"><label for="spE">Effective Rim Diameter</label><input id="spE" type="text" inputmode="decimal" autocomplete="off"></div>
 <div class="spf"><label for="spN">Number of Spokes</label><select id="spN"><option></option><option>16</option><option>20</option><option>24</option><option>28</option><option>32</option><option>36</option></select></div>
-<div class="spf"><label for="spX">Lacing Pattern</label><select id="spX"><option value=""></option><option value="0">Radial</option><option value="1">1 Cross</option><option value="2">2 Cross</option><option value="3">3 Cross</option><option value="4">4 Cross</option></select></div>
+<p class="spn" id="spXN" aria-live="polite"></p>
 <table class="spt"><thead><tr><th></th><th>Left</th><th>Right</th></tr></thead><tbody>
 <tr><th><b>1</b><span>Center to spoke line</span></th><td><input id="spWL" aria-label="Center to spoke line, left" type="text" inputmode="decimal" autocomplete="off"></td><td><input id="spWR" aria-label="Center to spoke line, right" type="text" inputmode="decimal" autocomplete="off"></td></tr>
 <tr><th><b>2</b><span>Hub diameter</span></th><td><input id="spDL" aria-label="Hub diameter, left" type="text" inputmode="decimal" autocomplete="off"></td><td><input id="spDR" aria-label="Hub diameter, right" type="text" inputmode="decimal" autocomplete="off"></td></tr>
 <tr><th><b>3</b><span>Spoke offset</span></th><td><input id="spSL" aria-label="Spoke offset, left" type="text" inputmode="decimal" autocomplete="off"></td><td><input id="spSR" aria-label="Spoke offset, right" type="text" inputmode="decimal" autocomplete="off"></td></tr>
 </tbody></table>
-<p class="spn">If the hub maker lists these numbers, use them. If not, measure as shown below.</p>
+<p class="spn">If the hub maker lists these numbers, use them.</p>
 <table id="spO" hidden><thead><tr><th></th><th>Calculated</th><th>Buy</th><th>Qty</th></tr></thead><tbody></tbody></table>
 <ul id="spC" class="chk" aria-live="polite"></ul>
 </div>
-<div><svg id="spV" viewBox="0 0 520 520" role="img" aria-label="Wheel seen from the right side, drawn from your numbers"></svg><p class="spn" id="spVN"></p></div>
+<div class="spp">
+<div><svg viewBox="70 0 180 190" aria-hidden="true" id="spA"></svg><p><b>1</b><span>From the wheel center to the middle of the spoke holes.</span></p></div>
+<div><svg viewBox="70 0 180 190" aria-hidden="true" id="spB"></svg><p><b>2</b><span>From the axle center to the point where two spokes of one post meet, times 2.</span></p></div>
+<div><svg viewBox="70 0 180 190" aria-hidden="true" id="spD"></svg><p><b>3</b><span>From that point to the seat of the spoke head.</span></p></div>
 </div>
-<h2>How to measure a straight-pull hub</h2>
-<div class="spm">
-<div><svg viewBox="0 0 320 190" aria-hidden="true" id="spA"></svg><h3><b>1</b><span>Center to spoke line</span></h3><p>Measure from the lock nut to the middle of the spoke holes. Subtract it from half of the axle width.</p></div>
-<div><svg viewBox="0 0 320 190" aria-hidden="true" id="spB"></svg><h3><b>2</b><span>Hub diameter</span></h3><p>Put two spokes in the same post. Their center lines cross at one point. Measure from the axle center to that point and double it.</p><p>An error of 1 mm here changes the spoke length by only about 0.1 mm.</p></div>
-<div><svg viewBox="0 0 320 190" aria-hidden="true" id="spD"></svg><h3><b>3</b><span>Spoke offset</span></h3><p>This is the distance from the crossing point to the seat of the spoke head. An error of 1 mm makes the spoke 1 mm wrong, so measure it with two spokes:</p>
-<ol><li>Put two straight-pull spokes of the same length in one post, pointing away from each other.</li><li>Pull both tight and hold them flat, in line with the flange.</li><li>Measure from tip to tip and enter it here.</li></ol>
+</div>
+<details><summary>I do not know the spoke offset</summary><div class="spm"><svg viewBox="0 40 320 140" aria-hidden="true" id="spT"></svg><div>
+<p>Put two equal spokes in one post, pull them straight in opposite directions, and measure from tip to tip.</p>
 <div class="spf"><label for="spK">Length of your two spokes</label><input id="spK" type="text" inputmode="decimal" autocomplete="off"></div>
 <div class="spf"><label for="spGL">Tip to tip, left</label><input id="spGL" type="text" inputmode="decimal" autocomplete="off"></div>
 <div class="spf"><label for="spGR">Tip to tip, right</label><input id="spGR" type="text" inputmode="decimal" autocomplete="off"></div>
-<p id="spGO" aria-live="polite"></p><button type="button" id="spGU" disabled>Use these offsets</button></div>
-<div><svg viewBox="0 0 320 190" aria-hidden="true" id="spW"></svg><h3><span>Counting the crosses</span></h3><p>Follow one spoke from the hub to the rim. Count the spokes it crosses on the same side. Do not count the other spoke from the same post.</p><p>The hub decides the number of crosses. You cannot choose it freely. Most hubs: 20 spokes 2 cross, 24 spokes 2 cross, 28 spokes 3 cross, 32 spokes 3 cross.</p>
-<h3><span>Radial wheel</span></h3><p>Measure the hub diameter between the seats of two opposite spoke heads. Enter 0 for the offset.</p>
-<h3><span>Before you order</span></h3><p>The formula was compared with another wheel-building calculator and gave the same lengths. It has not been tested on a finished wheel. Buy one spoke for each side first and try it.</p></div>
-</div>
+<p id="spGO" aria-live="polite"></p><button type="button" id="spGU" disabled>Use these offsets</button></div></div></details>
+<details id="spXD"><summary>My hub has a different number of crosses</summary><div class="spm"><svg viewBox="0 0 320 190" aria-hidden="true" id="spW"></svg><div><div class="spf"><label for="spX">Lacing Pattern</label><select id="spX"><option value=""></option><option value="0">Radial</option><option value="1">1 Cross</option><option value="2">2 Cross</option><option value="3">3 Cross</option><option value="4">4 Cross</option></select></div><p>Follow one spoke to the rim and count the spokes it crosses on the same side. Do not count its partner from the same post.</p><p>Radial wheel: measure the hub diameter between the seats of two opposite spoke heads. Enter 0 for the offset.</p></div></div></details>
+<details><summary>Before you order</summary><p>The formula was compared with another wheel-building calculator and gave the same lengths. It has not been tested on a finished wheel. Buy one spoke for each side first and try it.</p></details>
 </section>
 <p id="web" hidden><a href="SpokeCalculator.exe" download>Download for Windows</a> (works without internet)</p>
 </div>
@@ -468,25 +464,11 @@ var WORDS = {
     "Spoke offset": ["스포크 오프셋", "スポークオフセット"],
     "Spoke offset, left": ["스포크 오프셋, 왼쪽", "スポークオフセット、左"],
     "Spoke offset, right": ["스포크 오프셋, 오른쪽", "スポークオフセット、右"],
-    "If the hub maker lists these numbers, use them. If not, measure as shown below.": ["허브 제조사가 이 값을 공개했다면 그대로 쓰세요. 없으면 아래 방법으로 측정합니다.", "ハブメーカーがこの数値を公開していれば、それを使ってください。なければ、下の方法で測ります。"],
-    "Wheel seen from the right side, drawn from your numbers": ["입력한 숫자로 그린, 오른쪽에서 본 휠", "入力した数値で描いた、右側から見たホイール"],
-    "How to measure a straight-pull hub": ["스트레이트 풀 허브 측정 방법", "ストレートプルハブの測り方"],
-    "Measure from the lock nut to the middle of the spoke holes. Subtract it from half of the axle width.": ["락너트에서 스포크 구멍의 가운데까지 잽니다. 액슬 폭의 절반에서 이 값을 뺍니다.", "ロックナットからスポーク穴の真ん中までを測ります。ハブ幅の半分からこの値を引きます。"],
-    "Put two spokes in the same post. Their center lines cross at one point. Measure from the axle center to that point and double it.": ["같은 기둥에 스포크 2개를 끼웁니다. 두 스포크의 중심선이 한 점에서 만납니다. 액슬 중심에서 그 점까지 재고 2를 곱합니다.", "同じ台座にスポークを2本入れます。2本の中心線は1点で交わります。ハブ軸の中心からその点までを測り、2倍します。"],
-    "An error of 1 mm here changes the spoke length by only about 0.1 mm.": ["여기서 1mm 틀려도 스포크 길이는 약 0.1mm만 달라집니다.", "ここで1mm間違えても、スポークの長さは約0.1mmしか変わりません。"],
-    "This is the distance from the crossing point to the seat of the spoke head. An error of 1 mm makes the spoke 1 mm wrong, so measure it with two spokes:": ["두 스포크가 만나는 점에서 스포크 머리가 걸리는 자리까지의 거리입니다. 1mm 틀리면 스포크 길이도 1mm 틀리므로, 스포크 2개로 측정합니다.", "交点からスポークの頭が当たる面までの距離です。1mm間違えるとスポークの長さも1mm狂うので、スポーク2本で測ります。"],
-    "Put two straight-pull spokes of the same length in one post, pointing away from each other.": ["길이가 같은 스트레이트 풀 스포크 2개를 한 기둥에 서로 반대 방향으로 끼웁니다.", "同じ長さのストレートプルスポーク2本を、1つの台座に互いに反対向きに入れます。"],
-    "Pull both tight and hold them flat, in line with the flange.": ["2개를 팽팽하게 당겨 플랜지와 나란하게 폅니다.", "2本をしっかり引き、フランジと平行にまっすぐ保ちます。"],
-    "Measure from tip to tip and enter it here.": ["양쪽 끝에서 끝까지 재서 여기에 입력합니다.", "端から端までを測り、ここに入力します。"],
     "Length of your two spokes": ["측정용 스포크 1개의 길이", "測定用スポーク1本の長さ"],
     "Tip to tip, left": ["끝에서 끝까지, 왼쪽", "端から端まで、左"],
     "Tip to tip, right": ["끝에서 끝까지, 오른쪽", "端から端まで、右"],
     "Use these offsets": ["이 오프셋 사용하기", "このオフセットを使う"],
-    "Counting the crosses": ["크로스 세는 방법", "クロスの数え方"],
-    "Follow one spoke from the hub to the rim. Count the spokes it crosses on the same side. Do not count the other spoke from the same post.": ["스포크 1개를 허브에서 림까지 따라가며, 같은 쪽에서 교차하는 스포크를 셉니다. 같은 기둥에서 나온 짝은 세지 않습니다.", "スポーク1本をハブからリムまでたどり、同じ側で交差するスポークを数えます。同じ台座から出ているもう1本は数えません。"],
-    "The hub decides the number of crosses. You cannot choose it freely. Most hubs: 20 spokes 2 cross, 24 spokes 2 cross, 28 spokes 3 cross, 32 spokes 3 cross.": ["크로스 수는 허브 모양으로 정해지며 마음대로 바꿀 수 없습니다. 보통 20개와 24개는 2크로스, 28개와 32개는 3크로스입니다.", "クロスの数はハブの形で決まり、自由には選べません。多くのハブでは、20本と24本は2クロス、28本と32本は3クロスです。"],
     "Radial wheel": ["레디얼 휠", "ラジアルホイール"],
-    "Measure the hub diameter between the seats of two opposite spoke heads. Enter 0 for the offset.": ["마주 보는 두 스포크 머리가 걸리는 자리 사이를 허브 직경으로 잽니다. 오프셋은 0을 입력합니다.", "向かい合う2本のスポークの頭が当たる面の間を、ハブの直径として測ります。オフセットは0を入力します。"],
     "Before you order": ["주문하기 전에", "注文する前に"],
     "The formula was compared with another wheel-building calculator and gave the same lengths. It has not been tested on a finished wheel. Buy one spoke for each side first and try it.": ["계산식은 다른 휠 제작 계산기와 비교해 같은 길이가 나오는 것을 확인했습니다. 실제로 완성한 휠로는 아직 시험하지 않았습니다. 먼저 한쪽에 1개씩만 사서 끼워 보세요.", "計算式は別のホイール組み計算機と比べ、同じ長さになることを確認しました。完成したホイールではまだ試していません。まず左右1本ずつ買って、試してください。"],
     "With {0} spokes, {1} cross is unusual for a straight-pull hub. Count the crosses again.": ["스트레이트 풀 허브에서 스포크 {0}개에 {1}크로스는 드뭅니다. 크로스를 다시 세어 보세요.", "ストレートプルハブで{0}本の{1}クロスは珍しい組み合わせです。クロスの数をもう一度数えてください。"],
@@ -495,15 +477,22 @@ var WORDS = {
     "{0}: a hub diameter of {1} mm is unusual. Measure again.": ["{0}: 허브 직경 {1}mm는 드뭅니다. 다시 측정하세요.", "{0}：ハブの直径{1}mmは珍しい値です。もう一度測ってください。"],
     "Buy whole mm sizes, 0 to 1 mm shorter than calculated. Try one spoke on each side before you order the rest.": ["계산값보다 0~1mm 짧은 정수 길이로 삽니다. 나머지를 주문하기 전에 한쪽에 1개씩 끼워 보세요.", "計算値より0〜1mm短い、1mm単位の長さを買います。残りを注文する前に、左右1本ずつ試してください。"],
     "Fill in all the numbers to see the spoke lengths.": ["숫자를 모두 입력하면 스포크 길이가 나옵니다.", "数値をすべて入力すると、スポークの長さが表示されます。"],
-    "Example": ["예시", "例"],
-    "Seen from the right side. The thick spoke crosses {0} spokes on its own side. Compare this with your wheel.": ["오른쪽에서 본 모습입니다. 굵은 스포크가 같은 쪽 스포크 {0}개와 교차합니다. 실제 휠과 비교해 보세요.", "右側から見た図です。太いスポークが同じ側のスポーク{0}本と交差します。実物のホイールと比べてください。"],
-    "Seen from the right side. Compare this with your wheel.": ["오른쪽에서 본 모습입니다. 실제 휠과 비교해 보세요.", "右側から見た図です。実物のホイールと比べてください。"],
     "{0} offset: {1} mm": ["{0} 오프셋: {1}mm", "{0}のオフセット：{1}mm"],
     "Also fill in the rim diameter, spokes, crosses, hub diameter and the length of your two spokes.": ["림 유효 직경, 스포크 개수, 크로스, 허브 직경, 측정용 스포크 길이도 입력하세요.", "リムの有効直径、スポークの本数、クロス、ハブの直径、測定用スポークの長さも入力してください。"],
-    "Wheel center": ["휠 중심", "ホイール中心"],
-    "Crossing point": ["만나는 점", "交点"],
     "Tip to tip": ["끝에서 끝까지", "端から端まで"],
     "Offset": ["오프셋", "オフセット"],
+    "From the wheel center to the middle of the spoke holes.": ["휠 중심에서 스포크 구멍의 가운데까지.", "ホイール中心からスポーク穴の真ん中まで。"],
+    "From the axle center to the point where two spokes of one post meet, times 2.": ["액슬 중심에서 같은 기둥의 스포크 2개가 만나는 점까지, 곱하기 2.", "ハブ軸の中心から、同じ台座のスポーク2本が交わる点まで、かける2。"],
+    "From that point to the seat of the spoke head.": ["그 점에서 스포크 머리가 걸리는 자리까지.", "その点から、スポークの頭が当たる面まで。"],
+    "I do not know the spoke offset": ["스포크 오프셋을 모를 때", "スポークオフセットがわからないとき"],
+    "Put two equal spokes in one post, pull them straight in opposite directions, and measure from tip to tip.": ["길이가 같은 스포크 2개를 한 기둥에 끼웁니다. 서로 반대쪽으로 곧게 당겨 끝에서 끝까지 잽니다.", "同じ長さのスポーク2本を1つの台座に入れます。互いに反対側へまっすぐ引き、端から端までを測ります。"],
+    "Follow one spoke to the rim and count the spokes it crosses on the same side. Do not count its partner from the same post.": ["스포크 1개를 림까지 따라가며, 같은 쪽에서 교차하는 스포크를 셉니다. 같은 기둥에서 나온 짝은 세지 않습니다.", "スポーク1本をリムまでたどり、同じ側で交差するスポークを数えます。同じ台座から出ているもう1本は数えません。"],
+    "If the hub maker lists these numbers, use them.": ["허브 제조사가 이 값을 공개했다면 그대로 쓰세요.", "ハブメーカーがこの数値を公開していれば、それを使ってください。"],
+    "My hub has a different number of crosses": ["크로스 수가 다를 때", "クロスの数が違うとき"],
+    "Calculated as {0} cross. The hub sets this number.": ["{0}크로스로 계산합니다. 크로스 수는 허브에서 정해져 있습니다.", "{0}クロスで計算します。クロスの数はハブで決まっています。"],
+    "Calculated as radial.": ["레디얼로 계산합니다.", "ラジアルで計算します。"],
+    "Choose the number of crosses below.": ["아래에서 크로스 수를 고르세요.", "下でクロスの数を選んでください。"],
+    "Radial wheel: measure the hub diameter between the seats of two opposite spoke heads. Enter 0 for the offset.": ["레디얼 휠은 마주 보는 두 스포크 머리가 걸리는 자리 사이를 허브 직경으로 잽니다. 오프셋은 0을 입력합니다.", "ラジアルホイールは、向かい合う2本のスポークの頭が当たる面の間を、ハブの直径として測ります。オフセットは0を入力します。"],
     "Target": ["기준", "基準"],
     "{0} spoke end: {1}": ["{0} 스포크 끝: {1}", "{0}スポークの先端：{1}"]
   }, LANG = 'en';
@@ -995,9 +984,10 @@ function tr(k) {
 
   // ---- straight-pull hubs: own form, measuring help and drawing; the J-bend page stays as in the videos ----
   var SPC = ['#8a4fc0', '#2f9e5b'];
+  var EX = { e: 600, n: 28, x: 3, s: [{ d: 40, o: 2 }, { d: 40, o: 2 }] };
   function spGet() { var g = { e: num('spE'), n: +$('spN').value, x: $('spX').value === '' ? NaN : +$('spX').value, s: ['L', 'R'].map(function (k) { return { w: num('spW' + k), d: num('spD' + k), o: num('spS' + k) }; }) }; return g; }
-  function spDraw(g, near) { // near: hub close-up with the crosses numbered
-    var st = 2 * Math.PI / g.n, a = strayAngle(g.n, g.x), far = g.s[1].d / 2 / Math.max(.15, Math.cos(g.x * 2 * st)), k = near ? Math.min(3, 128 / far) : 460 / g.e, R = g.e / 2 * k, C = near ? 160 : 260, Y = near ? 152 : 260, h = near ? '' : '<circle cx="260" cy="260" r="236" fill="none" stroke="#555d66" stroke-width="12"/>', top = '';
+  function spDraw(g) { // hub close-up with the crosses numbered
+    var st = 2 * Math.PI / g.n, a = strayAngle(g.n, g.x), far = g.s[1].d / 2 / Math.max(.15, Math.cos(g.x * 2 * st)), k = Math.min(3, 128 / far), R = g.e / 2 * k, C = 160, Y = 152, h = '', top = '';
     var at = function (r, t) { return [C + r * Math.sin(t), Y - r * Math.cos(t)]; }, line = function (p, q, c, w) { return '<path d="M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'L' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + '" stroke="' + c + '" stroke-width="' + w + '" fill="none" stroke-linecap="round"/>'; };
     [0, 1].forEach(function (s) {
       var r = g.s[s].d / 2 * k, o = g.s[s].o * k, first = null;
@@ -1005,11 +995,11 @@ function tr(k) {
         var t = (g.x ? 4 : 2) * st * j + (s ? st : 0) - (g.x ? a : 0), P = at(r, t);
         (g.x ? [1, -1] : [1]).forEach(function (m) {
           var Q = at(R, t + m * a), l = Math.hypot(Q[0] - P[0], Q[1] - P[1]), H = [P[0] - (Q[0] - P[0]) / l * o, P[1] - (Q[1] - P[1]) / l * o], hot = s === 1 && !j && m === 1;
-          h += line(H, Q, SPC[s], hot ? near ? 5 : 4 : near ? 2.2 : 1.6); if (s) h += '<circle cx="' + H[0].toFixed(1) + '" cy="' + H[1].toFixed(1) + '" r="2.6" fill="' + SPC[s] + '"/>';
+          h += line(H, Q, SPC[s], hot ? 5 : 2.2); if (s) h += '<circle cx="' + H[0].toFixed(1) + '" cy="' + H[1].toFixed(1) + '" r="2.6" fill="' + SPC[s] + '"/>';
           if (hot) first = [P, Q];
         });
       }
-      if (s && g.x && near) for (j = 1; j <= g.x; j++) { // number the crosses of one spoke
+      if (s) for (j = 1; j <= g.x; j++) { // number the crosses of one spoke
         var u = 4 * st * j + st - a, A = at(r, u), B = at(R, u - a), F1 = first[0], F2 = first[1], dx = F2[0] - F1[0], dy = F2[1] - F1[1], ex = B[0] - A[0], ey = B[1] - A[1], q = ((A[0] - F1[0]) * ey - (A[1] - F1[1]) * ex) / (dx * ey - dy * ex), X = [F1[0] + dx * q, F1[1] + dy * q];
         top += '<circle cx="' + X[0].toFixed(1) + '" cy="' + X[1].toFixed(1) + '" r="10" fill="#fff" stroke="#333"/><text x="' + X[0].toFixed(1) + '" y="' + (X[1] + 4.2).toFixed(1) + '" text-anchor="middle" style="font-weight:700">' + j + '</text>';
       }
@@ -1019,6 +1009,7 @@ function tr(k) {
   function spUpdate() {
     var g = spGet(), two = g.s, whole = g.e > 0 && g.n && !isNaN(g.x), ready = whole && two.every(function (s) { return s.w > 0 && s.d > 0 && s.d < g.e && !isNaN(s.o); }), li = [], add = function (c, t) { li.push('<li class="' + c + '">' + t + '</li>'); }, side = [tr('Left'), tr('Right')];
     $('spO').hidden = !ready;
+    $('spXN').textContent = !g.n ? '' : isNaN(g.x) ? tr('Choose the number of crosses below.') : g.x ? tr('Calculated as {0} cross. The hub sets this number.', g.x) : tr('Calculated as radial.');
     if (ready) {
       $('spO').tBodies[0].innerHTML = two.map(function (s, i) { var L = straightLength(g.e, s.d, s.w, s.o, g.n, g.x); return '<tr><th>' + side[i] + '</th><td>' + L.toFixed(1) + '</td><td><b>' + Math.floor(L + 1e-6) + '</b></td><td>' + g.n / 2 + '</td></tr>'; }).join('');
       var deg = strayAngle(g.n, g.x) * 180 / Math.PI;
@@ -1031,8 +1022,7 @@ function tr(k) {
       add('ok', tr('Buy whole mm sizes, 0 to 1 mm shorter than calculated. Try one spoke on each side before you order the rest.'));
     } else add('warn', tr('Fill in all the numbers to see the spoke lengths.'));
     $('spC').innerHTML = li.join('');
-    var d = ready ? g : { e: 600, n: 28, x: 3, s: [{ d: 40, o: 2 }, { d: 40, o: 2 }] }; $('spV').innerHTML = spDraw(d); $('spW').innerHTML = spDraw(d.x ? d : { e: 600, n: 28, x: 3, s: [{ d: 40, o: 2 }, { d: 40, o: 2 }] }, true);
-    $('spVN').textContent = (ready ? '' : tr('Example') + ': ') + (d.x ? tr('Seen from the right side. The thick spoke crosses {0} spokes on its own side. Compare this with your wheel.', d.x) : tr('Seen from the right side. Compare this with your wheel.'));
+    var d = ready ? g : EX; $('spW').innerHTML = spDraw(d.x ? d : EX);
     // offset from two spokes of known length in one post, held flat
     var K = num('spK'), off = ['L', 'R'].map(function (k, i) { var G = num('spG' + k); return whole && g.x && K > 0 && G > 0 && two[i].d > 0 ? straightOffset(g.e, two[i].d, g.n, g.x, K, G) : NaN; }), any = off.some(function (v) { return !isNaN(v); });
     $('spGO').textContent = any ? off.map(function (v, i) { return isNaN(v) ? '' : tr('{0} offset: {1} mm', side[i], v.toFixed(1)); }).filter(Boolean).join(' / ') : num('spGL') > 0 || num('spGR') > 0 ? tr('Also fill in the rim diameter, spokes, crosses, hub diameter and the length of your two spokes.') : '';
@@ -1041,16 +1031,19 @@ function tr(k) {
   function spHelp() { // the three measuring pictures
     var T = function (x, y, t, a) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || 'middle') + '">' + t + '</text>'; }, dim = function (x1, y1, x2, y2) { return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="#e00000" stroke-width="1.4" marker-start="url(#a2)" marker-end="url(#a2)"/>'; }, defs = '<defs><marker id="a2" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="#e00000"/></marker></defs>';
     var dash = ' stroke="#666" stroke-width="1" stroke-dasharray="5 4" fill="none"/>';
-    $('spA').innerHTML = defs + '<path d="M40 104h240v12H40z" fill="#9aa0a8"/><path d="M62 98h196v24H62z" fill="#6b7280"/><path d="M96 74h20v72H96zM208 74h20v72h-20zM116 90h92v40h-92z" fill="#3b4048"/><path d="M106 74 150 8" stroke="' + SPC[0] + '" stroke-width="4"/><path d="M218 74 170 8" stroke="' + SPC[1] + '" stroke-width="4"/><path d="M160 4v182"' + dash + '<path d="M106 146v34M218 146v34"' + dash + dim(106, 170, 160, 170) + dim(160, 170, 218, 170) + T(133, 164, tr('Left')) + T(189, 164, tr('Right')) + T(166, 116, tr('Wheel center'), 'start').replace('<text', '<text style="fill:#fff"');
-    var post = '<circle cx="160" cy="130" r="26" fill="#3b4048"/><circle cx="160" cy="130" r="9" fill="#9aa0a8"/><path d="M146 58h28v50h-28z" fill="#3b4048"/>';
-    $('spB').innerHTML = defs + '<circle cx="160" cy="130" r="58"' + dash + post + '<path d="M144 73 306 62" stroke="' + SPC[1] + '" stroke-width="4"/><path d="M176 73 14 62" stroke="' + SPC[0] + '" stroke-width="4"/><circle cx="160" cy="72" r="4.500" fill="#e00000"/><path d="M160 72h72M160 130h72" stroke="#e00000" stroke-width="1"/>' + dim(226, 72, 226, 130) + T(236, 108, '× 2', 'start').replace('<text', '<text style="font-size:20px;font-weight:700"') + T(160, 50, tr('Crossing point'));
-    $('spD').innerHTML = defs + '<path d="M118 84h84v44h-84z" fill="#c9cdd2"/><path d="M160 60v90"' + dash + '<path d="M132 97H300" stroke="' + SPC[1] + '" stroke-width="5"/><path d="M130 91v12" stroke="' + SPC[1] + '" stroke-width="6"/><path d="M188 115H20" stroke="' + SPC[0] + '" stroke-width="5"/><path d="M190 109v12" stroke="' + SPC[0] + '" stroke-width="6"/><path d="M20 118v52M300 100v70M132 90V60M188 122v26"' + dash + dim(20, 164, 300, 164) + dim(132, 68, 160, 68) + T(160, 158, tr('Tip to tip')) + T(146, 50, tr('Offset')) + T(166, 80, tr('Crossing point'), 'start');
+    var N = function (x, y, n) { return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#d0202a"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">' + n + '</text>'; };
+    $('spA').innerHTML = defs + '<path d="M74 104h172v12H74z" fill="#9aa0a8"/><path d="M96 74h20v72H96zM208 74h20v72h-20zM116 90h92v40h-92z" fill="#3b4048"/><path d="M106 74 150 8" stroke="' + SPC[0] + '" stroke-width="4"/><path d="M218 74 170 8" stroke="' + SPC[1] + '" stroke-width="4"/><path d="M160 4v182"' + dash + '<path d="M106 146v34M218 146v34"' + dash + dim(106, 172, 160, 172) + dim(160, 172, 218, 172) + N(133, 156, 1) + N(189, 156, 1);
+    $('spB').innerHTML = defs + '<circle cx="160" cy="125" r="58"' + dash + '<circle cx="160" cy="125" r="26" fill="#3b4048"/><circle cx="160" cy="125" r="9" fill="#9aa0a8"/><path d="M146 53h28v50h-28z" fill="#3b4048"/><path d="M144 68 306 57" stroke="' + SPC[1] + '" stroke-width="4"/><path d="M176 68 14 57" stroke="' + SPC[0] + '" stroke-width="4"/><circle cx="160" cy="67" r="5" fill="#e00000"/><path d="M160 67h54M160 125h54" stroke="#e00000" stroke-width="1"/>' + dim(208, 67, 208, 125) + N(228, 96, 2);
+    $('spD').innerHTML = defs + '<path d="M118 78h84v52h-84z" fill="#c9cdd2"/><path d="M160 46v100"' + dash + '<path d="M131 93H250" stroke="' + SPC[1] + '" stroke-width="7"/><path d="M129 84v18" stroke="' + SPC[1] + '" stroke-width="8"/><path d="M189 115H70" stroke="' + SPC[0] + '" stroke-width="7"/><path d="M191 106v18" stroke="' + SPC[0] + '" stroke-width="8"/><path d="M133 82V46"' + dash + '<circle cx="160" cy="104" r="5" fill="#e00000"/>' + dim(133, 56, 160, 56) + N(146, 36, 3);
+    $('spT').innerHTML = defs + '<path d="M118 84h84v44h-84z" fill="#c9cdd2"/><path d="M132 97H300" stroke="' + SPC[1] + '" stroke-width="5"/><path d="M130 91v12" stroke="' + SPC[1] + '" stroke-width="6"/><path d="M188 115H20" stroke="' + SPC[0] + '" stroke-width="5"/><path d="M190 109v12" stroke="' + SPC[0] + '" stroke-width="6"/><path d="M20 118v52M300 100v70"' + dash + dim(20, 160, 300, 160) + T(160, 153, tr('Tip to tip'));
   }
   function mode(sp) {
     $('sp').hidden = !sp; ['cols', 'pv', 'mk', 'subJ', 'hrJ'].forEach(function (i) { $(i).hidden = sp; });
     if (sp) spUpdate(); else window.dispatchEvent(new Event('resize'));
   }
   [].forEach.call(document.querySelectorAll('.swap'), function (b) { b.addEventListener('click', function () { var sp = b.dataset.mode === 's'; mode(sp); try { history.replaceState(null, '', location.pathname + (sp ? '?type=straight' : '')); } catch (e) {} scrollTo(0, 0); }); });
+  // the hub fixes the crosses, so the usual number is filled in; the reader changes it only for an unusual hub
+  $('spN').addEventListener('change', function () { var x = { 20: 2, 24: 2, 28: 3, 32: 3, 36: 4 }[this.value]; $('spX').value = x || ''; if (this.value && !x) $('spXD').open = true; });
   $('sp').addEventListener('input', spUpdate); $('sp').addEventListener('change', spUpdate);
   // ---- language choice: English first (as in the videos), then the last choice; ?lang=ko or ?lang=ja opens a language directly ----
   var fixed = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, function (n) { return n.data.trim() && !n.parentNode.closest('script,#lang') ? 1 : 2; }), node;
