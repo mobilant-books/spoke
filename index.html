@@ -428,7 +428,6 @@ var WORDS = {
     "Start with just this one. It sets the pattern for all the others.": ["먼저 이 한 개만 끼웁니다. 나머지 스포크는 이 한 개를 기준으로 끼웁니다.", "まずこの1本だけを通します。残りのスポークは、この1本を基準にします。"],
     "Count the rim holes counterclockwise, starting with the hole after the first purple spoke (1, 2, 3). The orange spoke goes in the third hole.": ["첫 번째 보라색 스포크 다음 구멍부터 반시계 방향으로 1, 2, 3을 셉니다. 주황색 스포크는 3번 구멍에 끼웁니다.", "最初の紫のスポークの次の穴から、反時計回りに1、2、3と数えます。オレンジのスポークは3番の穴に取り付けます。"],
     "From here on, install every spoke from IN to OUT.": ["이제부터 모든 스포크는 안에서 밖(IN → OUT) 방향으로 설치합니다.", "ここからは、すべてのスポークをINからOUTの向きに取り付けます。"],
-    "New to this? Attach all the drive-side spokes first (orange), then do the non-drive side (blue).": ["초보자는 Drive Side(주황색)를 전부 림에 고정한 다음 Non-Drive Side(파란색)를 설치하세요.", "初心者は、先にドライブ側（オレンジ）をすべてリムに固定し、その後で反ドライブ側（青）を取り付けてください。"],
     "Install one spoke in the opposite direction": ["반대 방향으로 스포크를 먼저 한 개 설치합니다", "反対向きのスポークを、まず1本取り付けます"],
     "The orange spoke crosses {0} green spokes on the same flange. That makes a {0}-cross wheel.": ["주황색 스포크가 같은 플랜지의 초록색 스포크와 {0}번 교차합니다. 그래서 {0} 크로스입니다.", "オレンジのスポークが、同じフランジの緑のスポークと{0}回交差します。これが{0}クロスです。"],
     "Lace with or without interlacing": ["스포크 패턴: 오버랩 / 논오버랩", "スポークパターン：Overlap / Non-Overlap"],
@@ -556,6 +555,7 @@ var WORDS = {
     "Leave the same 1 mm of thread on every spoke. An even start keeps the tension even.": ["모든 스포크의 나사산을 똑같이 1mm만 남깁니다. 시작이 같아야 장력도 고르게 올라갑니다.", "どのスポークもねじ山を同じ1mmだけ残します。始まりがそろうと、テンションも均等に上がります。"],
     "For high tension, put a little oil on the nipples first.": ["장력을 높게 올릴 휠은 먼저 니플에 오일을 조금 바릅니다.", "高いテンションで組むホイールは、先にニップルへ少しオイルを付けます。"],
     "Turn {0} of 3: correct only a little": ["{0}바퀴째 / 3: 한 번에 조금만", "{0}周目 / 3：1回に少しだけ"],
+    "Fix the red marks in the wheel check before you buy spokes.": ["스포크를 사기 전에 휠 점검의 빨간 표시를 먼저 고치세요.", "スポークを買う前に、ホイール点検の赤い印を直してください。"],
     "Target": ["기준", "基準"],
     "{0} spoke end: {1}": ["{0} 스포크 끝: {1}", "{0}スポークの先端：{1}"]
   }, LANG = 'en';
@@ -905,7 +905,7 @@ function tr(k) {
     F.forEach(function (f) { g[f[0]] = num(f[0]); });
     var list = [], miss = ['erd', 'lc', 'rc', 'lf', 'rf', 'hole'].some(function (i) { return isNaN(g[i]); }) || !g.n || isNaN(g.x), fits = !miss && g.erd > 0 && g.lf > 0 && g.rf > 0 && g.hole > 0 && g.erd > Math.max(g.lf, g.rf), own = [null, null], calc;
     if (!miss) list = fits ? wheelCheck(g) : [['bad', tr('The rim must be larger than the hub flanges, and every size must be above 0.')]];
-    $('buy').hidden = !(fits && done); $('ins').innerHTML = '';
+    var no = list.some(function (c) { return c[0] === 'bad'; }); $('buy').hidden = !(fits && done) || no; $('ins').innerHTML = '';
     if (fits) {
       calc = [[g.lf, g.lc], [g.rf, g.rc]].map(function (s) { return Math.round(spokeLength(g.erd, s[0], s[1], g.hole, g.n, g.x) * 10) / 10; });
       ['ownL', 'ownR'].forEach(function (i, k) {
@@ -914,7 +914,7 @@ function tr(k) {
       });
       if (done) $('buy').tBodies[0].innerHTML = calc.map(function (c, k) { return '<tr><td>' + tr(k ? 'Right' : 'Left') + '</td><td>' + c + '</td><td><b>' + buySize(c) + '</b></td><td>' + Math.floor(g.n / 2) + '</td></tr>'; }).join('');
     }
-    $('buyN').textContent = tr(fits && done ? 'Whole mm size, 0 to 1 mm shorter than calculated. Do not round up: a long spoke can poke through the rim tape and puncture the tube.' : 'Press Calculate to see the size to buy.');
+    $('buyN').textContent = tr(done && no ? 'Fix the red marks in the wheel check before you buy spokes.' : fits && done ? 'Whole mm size, 0 to 1 mm shorter than calculated. Do not round up: a long spoke can poke through the rim tape and puncture the tube.' : 'Press Calculate to see the size to buy.');
     var asked = !isNaN(num('ownL')) || !isNaN(num('ownR')); if (asked && !done) list.unshift(['warn', tr('Press Calculate to check the spokes you have.')]);
     $('chk').innerHTML = ''; (list.length ? list : [['warn', tr('Waiting for your measurements.')]]).forEach(function (c) { var li = document.createElement('li'); li.className = c[0]; li.textContent = c[1]; $('chk').appendChild(li); });
     $('empty').hidden = fits && one.ok; $('empty').textContent = tr(one.ok ? 'Fill in the numbers above to see your wheel in 3D.' : 'This device cannot show 3D. The checks still work.');
@@ -1159,7 +1159,7 @@ function tr(k) {
       5: ['Non-drive-side flange: install spokes from OUT to IN', x ? ['Purple spokes: use every other hole in the flange.', 'Skip three holes in the rim and use the fourth. Repeat for the rest of the purple spokes.'] : ['Purple spokes: use every hole in the flange.', 'Skip one hole in the rim and use the next. Repeat for the rest of the purple spokes.']],
       6: ['Drive-side flange: install spokes from OUT to IN', x ? ['Green spokes: use every other hole in the flange.', 'Go counterclockwise and use every fourth rim hole, next to each purple spoke.', 'You can bend a spoke a little to get it in. Tension pulls it straight again.'] : ['Green spokes: use every hole in the flange.', 'Fill the empty rim holes between the purple spokes.']],
       7: ['Turn the hub left as far as it goes', ['Left as seen from the drive side.', 'Check the valve hole: if you turn the hub the wrong way, spokes block the valve and you cannot attach a pump.']],
-      8: ['Insert one orange spoke from IN to OUT (drive side)', ['From here on, install every spoke from IN to OUT.', 'Start with just this one. It sets the pattern for all the others.', 'New to this? Attach all the drive-side spokes first (orange), then do the non-drive side (blue).'].concat(g.m ? ['Very large motor or small rim: insert every spoke from OUT to IN instead.'] : [])],
+      8: ['Insert one orange spoke from IN to OUT (drive side)', ['From here on, install every spoke from IN to OUT.', 'Start with just this one. It sets the pattern for all the others.'].concat(g.m ? ['Very large motor or small rim: insert every spoke from OUT to IN instead.'] : [])],
       9: ['Install one spoke in the opposite direction', (g.weave ? ['Do not put the nipple on yet if you want to interlace.'] : []).concat([tr('The orange spoke crosses {0} green spokes on the same flange. That makes a {0}-cross wheel.', x), 'Count the rim holes counterclockwise, starting with the hole after the first purple spoke (1, 2, 3). The orange spoke goes in the third hole.', 'Keep the crossed spokes away from the valve hole.'])],
       10: ['Lace with or without interlacing', g.weave ? [x > 2 ? tr('Cross in front of the first {0} green spokes, then pass behind the last one.', x - 1) : 'Cross in front of the first green spoke, then pass behind the last one.', 'Bend the spoke like a bow, but never fold it. Tension pulls it straight again.', 'Slide the tip behind the green spoke, put it in the rim hole and start the nipple.'] : ['Thick or short spokes hardly bend. Let them pass each other without weaving.', 'Almost every regular bicycle wheel weaves the spokes at the last cross.']],
       11: ['Finish the orange spokes first', [x > 1 ? tr('Put the rest of the orange spokes on, one by one. Each one crosses {0} green spokes.', x) : 'Put the rest of the orange spokes on, one by one. Each one crosses 1 green spoke.'].concat(g.weave ? ['Interlace every spoke at its last cross.'] : [], ['Do not start the blue spokes until every orange spoke is on.'])],
