@@ -11,6 +11,13 @@
 body{margin:0;background:#fff;color:#444;font-family:var(--sans)}
 #page{width:1240px;margin:0 auto;padding:22px 24px 40px}
 h1{margin:0;font-weight:400;font-size:23px;color:#d0202a;text-transform:uppercase}
+#top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#lang{flex:none;height:30px;padding:0 6px;font:14px var(--ui);color:#444;background:#fff;border:1px solid #999;border-radius:2px}
+:root:lang(ko){--sans:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--ui:var(--sans);--serif:var(--sans)}
+:root:lang(ja){--sans:"Yu Gothic UI",Meiryo,"Hiragino Sans","Noto Sans JP",sans-serif;--ui:var(--sans);--serif:var(--sans)}
+:root:not(:lang(en)) :is(.sub,#form .f,.disc,.acc,.res){font-style:normal}
+:root:not(:lang(en)) :is(h1,h2,p,li,label,#empty){word-break:keep-all;overflow-wrap:anywhere}
+:root:lang(ja) :is(p,li,#empty){word-break:normal}
 .sub{margin:6px 0 16px;font:italic 15px var(--serif);color:#666}
 .sub b{font-weight:400;color:#d0202a}
 hr{border:0;border-top:1px solid #e6e6e6;margin:0 0 12px}
@@ -82,7 +89,7 @@ dialog button{padding:5px 14px;font:14px var(--ui)}
 .acc{padding:6px 0}.acc input{width:20px;height:20px;vertical-align:-4px}
 #web{margin-left:0}
 #pvg{grid-template-columns:minmax(0,1fr)}#stage{height:auto}#gl{height:min(500px,92vw)}#views{position:static;padding:10px}
-#views button{min-height:40px}.own input{height:40px;font-size:16px}
+#views button,#lang{min-height:40px}#lang{font-size:16px}.own input{height:40px;font-size:16px}
 }
 @media (max-width:719px){
 h1{font-size:20px}
@@ -100,7 +107,7 @@ h1{font-size:20px}
 </head>
 <body>
 <div id="page">
-<h1>Mobilant Spoke Length Calculator</h1>
+<div id="top"><h1>Mobilant Spoke Length Calculator</h1><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option></select></div>
 <p class="sub">All measurements are in millimeters (mm) <b>(Not intended for use with straight pull spokes)</b></p>
 <hr>
 <div id="cols">
@@ -152,7 +159,7 @@ h1{font-size:20px}
 <div id="stage"><canvas id="gl" tabindex="0" role="img" aria-label="3D preview of the wheel. Use the arrow keys to turn it."></canvas>
 <div id="empty">Fill in the numbers above to see your wheel in 3D.</div>
 <div id="key"><span><i style="background:#8a4fc0"></i>Left</span><span><i style="background:#2f9e5b"></i>Right</span></div>
-<div id="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z="0.8" aria-label="Zoom out">&minus;</button></div></div>
+<div id="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0" data-t="Front view">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z="0.8" aria-label="Zoom out">&minus;</button></div></div>
 <div id="side">
 <div><h3>Recommended spokes</h3><table id="buy" hidden><thead><tr><th></th><th>Calculated</th><th>Buy</th><th>Qty</th></tr></thead><tbody></tbody></table><p id="buyN">Press Calculate to see the size to buy.</p></div>
 <div><h3>Check the spokes you have (mm)</h3><div class="own"><label>Left<input id="ownL" type="text" inputmode="decimal" autocomplete="off"></label><label>Right<input id="ownR" type="text" inputmode="decimal" autocomplete="off"></label></div><div id="ins"></div></div>
@@ -170,6 +177,115 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
   return Math.sqrt(R * R + r * r + w * w - 2 * R * r * Math.cos(t)) - hole / 2;
 }
 /*END*/
+// ---- languages: English text is the key, then [Korean, Japanese] ----
+var WORDS = {
+    "Mobilant Spoke Length Calculator": ["모빌란트 스포크 길이 계산기", "Mobilant スポーク長計算機"],
+    "Spoke Length Calculator": ["스포크 길이 계산기", "スポーク長計算機"],
+    "All measurements are in millimeters (mm)": ["모든 치수는 밀리미터(mm)입니다", "寸法はすべてミリメートル（mm）です"],
+    "(Not intended for use with straight pull spokes)": ["(스트레이트 풀 스포크에는 쓸 수 없습니다)", "（ストレートプルスポークには使えません）"],
+    "Wheel Type": ["휠 종류 (Wheel Type)", "ホイールの種類 (Wheel Type)"],
+    "Front": ["앞 휠", "前輪"],
+    "Rear": ["뒷 휠", "後輪"],
+    "Rim Manufacturer": ["림 제조사 (Rim Manufacturer)", "リムメーカー (Rim Manufacturer)"],
+    "Rim Model": ["림 모델 (Rim Model)", "リムの型番 (Rim Model)"],
+    "Hub Manufacturer": ["허브 제조사 (Hub Manufacturer)", "ハブメーカー (Hub Manufacturer)"],
+    "Hub Model": ["허브 모델 (Hub Model)", "ハブの型番 (Hub Model)"],
+    "Not needed": ["입력 필요 없음", "入力不要"],
+    "Number of Spokes": ["스포크 개수 (Number of Spokes)", "スポークの本数 (Number of Spokes)"],
+    "Lacing Pattern": ["크로스 패턴 (Lacing Pattern)", "クロスの数 (Lacing Pattern)"],
+    "Radial": ["레디얼 (0)", "ラジアル (0)"],
+    "{0} Cross": ["{0} 크로스", "{0}クロス"],
+    "Disclaimer -": ["주의 사항 -", "注意事項 -"],
+    "Disclaimer": ["주의 사항", "注意事項"],
+    "View": ["보기", "表示"],
+    "Accept": ["동의 (Accept)", "同意する (Accept)"],
+    "Calculate": ["계산하기", "計算する"],
+    "Effective Rim Diameter": ["림 유효 직경 (ERD)", "リムの有効直径 (ERD)"],
+    "Axle Width": ["액슬 폭", "ハブ幅"],
+    "Lock nut to": ["락너트와", "ロックナット"],
+    "flange": ["플랜지 거리", "〜フランジ"],
+    "Flange to center": ["플랜지와 중심 거리", "フランジ〜中心"],
+    "Flange to": ["플랜지와", "フランジ"],
+    "center": ["중심 거리", "〜中心"],
+    "Lock nut to flange": ["락너트와 플랜지 거리", "ロックナット〜フランジ"],
+    "Left": ["왼쪽", "左"],
+    "Right": ["오른쪽", "右"],
+    "Flange": ["플랜지", "フランジ"],
+    "Diameter": ["직경", "直径"],
+    "Spoke Hole Diameter": ["스포크 구멍 직경", "スポーク穴の直径"],
+    "Effective rim diameter": ["림 유효 직경 (ERD)", "リムの有効直径 (ERD)"],
+    "Axle width": ["액슬 폭", "ハブ幅"],
+    "Left lock nut to flange": ["왼쪽 락너트와 플랜지 거리", "左ロックナット〜フランジ"],
+    "Left flange to center": ["왼쪽 플랜지와 중심 거리", "左フランジ〜中心"],
+    "Right flange to center": ["오른쪽 플랜지와 중심 거리", "右フランジ〜中心"],
+    "Right lock nut to flange": ["오른쪽 락너트와 플랜지 거리", "右ロックナット〜フランジ"],
+    "Left flange diameter": ["왼쪽 플랜지 직경", "左フランジの直径"],
+    "Right flange diameter": ["오른쪽 플랜지 직경", "右フランジの直径"],
+    "Spoke hole diameter": ["스포크 구멍 직경", "スポーク穴の直径"],
+    "Wheel Preview": ["휠 미리보기", "ホイールのプレビュー"],
+    "3D preview of the wheel. Use the arrow keys to turn it.": ["휠의 3D 미리보기입니다. 화살표 키로 돌립니다.", "ホイールの3Dプレビューです。矢印キーで回せます。"],
+    "Fill in the numbers above to see your wheel in 3D.": ["위에 숫자를 입력하면 휠이 3D로 보입니다.", "上に数値を入力すると、ホイールが3Dで表示されます。"],
+    "This device cannot show 3D. The checks still work.": ["이 기기에서는 3D를 볼 수 없습니다. 점검 기능은 그대로 작동합니다.", "この端末では3Dを表示できません。チェック機能は使えます。"],
+    "Angle": ["비스듬히", "斜め"],
+    "Side": ["옆면", "側面"],
+    "Front view": ["정면", "正面"],
+    "Zoom in": ["확대", "拡大"],
+    "Zoom out": ["축소", "縮小"],
+    "Recommended spokes": ["추천 스포크", "おすすめのスポーク"],
+    "Calculated": ["계산값", "計算値"],
+    "Buy": ["주문 길이", "注文する長さ"],
+    "Qty": ["개수", "本数"],
+    "Press Calculate to see the size to buy.": ["계산하기를 누르면 주문할 길이가 나옵니다.", "「計算する」を押すと、注文する長さが表示されます。"],
+    "Whole mm size, 0 to 1 mm shorter than calculated. Do not round up: a long spoke can poke through the rim tape and puncture the tube.": ["계산값보다 0~1mm 짧은 정수 길이입니다. 올림하지 마세요. 긴 스포크는 림 테이프를 뚫고 튜브에 펑크를 낼 수 있습니다.", "計算値より0〜1mm短い、1mm単位の長さです。切り上げないでください。長いスポークはリムテープを突き破り、チューブをパンクさせることがあります。"],
+    "Check the spokes you have (mm)": ["갖고 있는 스포크 점검 (mm)", "手持ちのスポークをチェック (mm)"],
+    "Wheel check": ["휠 점검", "ホイールのチェック"],
+    "Download for Windows": ["윈도우용 내려받기", "Windows版をダウンロード"],
+    "(works without internet)": ["(인터넷 없이 사용)", "（インターネットなしで使えます）"],
+    "This calculator gives an estimate from the numbers you enter. The result is only as accurate as your measurements. Measure the rim and hub yourself, and confirm the final length before you buy, cut, or install spokes. For J-bend spokes only.": ["이 계산기는 입력한 숫자로 예상 길이를 계산합니다. 결과는 측정한 만큼만 정확합니다. 림과 허브를 직접 재고, 스포크를 주문하거나 자르거나 설치하기 전에 최종 길이를 확인하세요. J벤드 스포크 전용입니다.", "この計算機は、入力した数値から長さの目安を計算します。結果の正確さは測定の正確さで決まります。リムとハブは必ず自分で測り、スポークの購入・切断・取り付けの前に最終的な長さを確認してください。Jベンドスポーク専用です。"],
+    "The calculator works offline. Nothing you enter leaves this device.": ["인터넷 없이 작동합니다. 입력한 내용은 이 기기 밖으로 나가지 않습니다.", "オフラインで動きます。入力した内容が端末の外に送られることはありません。"],
+    "Close": ["닫기", "閉じる"],
+    "Language": ["언어", "言語"],
+    "Please fill in: {0}.": ["다음 칸을 입력하세요: {0}", "次の項目を入力してください：{0}"],
+    "The effective rim diameter must be larger than the hub flanges.": ["림 유효 직경은 허브 플랜지보다 커야 합니다.", "リムの有効直径は、ハブのフランジより大きくなければなりません。"],
+    "Please check Accept first.": ["먼저 동의에 체크하세요.", "先に「同意する」にチェックを入れてください。"],
+    "Left spoke length: {0}": ["왼쪽 스포크 길이: {0}", "左スポークの長さ: {0}"],
+    "Right spoke length: {0}": ["오른쪽 스포크 길이: {0}", "右スポークの長さ: {0}"],
+    "Check the lacing pattern: {0} Cross does not normally fit a {1}-spoke wheel.": ["크로스 패턴을 확인하세요. {1}개 스포크 휠에는 보통 {0} 크로스를 쓸 수 없습니다.", "クロスの数を確認してください。{1}本スポークのホイールでは、通常{0}クロスは組めません。"],
+    "{0} mm too short. Too few threads hold the nipple.": ["{0}mm 너무 짧습니다. 니플에 물리는 나사산이 부족합니다.", "{0}mm短すぎます。ニップルにかかるねじ山が足りません。"],
+    "{0} mm too long. The end sticks out past the nipple head and can poke through the rim tape and puncture the tube.": ["{0}mm 너무 깁니다. 끝이 니플 머리 위로 튀어나와 림 테이프를 뚫고 튜브에 펑크를 낼 수 있습니다.", "{0}mm長すぎます。先端がニップルの頭から飛び出し、リムテープを突き破ってチューブをパンクさせることがあります。"],
+    "{0} mm short. Usable, and safer than a spoke that is too long.": ["{0}mm 짧습니다. 사용할 수 있고, 긴 스포크보다 안전합니다.", "{0}mm短めです。使用でき、長すぎるスポークより安全です。"],
+    "{0} mm long. OK only if the end stays below the top of the nipple head. If it sticks out, grind it flush.": ["{0}mm 깁니다. 끝이 니플 머리를 넘지 않을 때만 괜찮습니다. 튀어나오면 갈아 내세요.", "{0}mm長めです。先端がニップルの頭を越えない場合だけ使えます。飛び出したら、平らに削ってください。"],
+    "Good fit ({0} mm short).": ["잘 맞습니다 ({0}mm 짧음).", "ちょうどよい長さです（{0}mm短め）。"],
+    "Good fit.": ["잘 맞습니다.", "ちょうどよい長さです。"],
+    "Effective rim diameter {0} mm is unusual. Most rims are between 200 and 620 mm.": ["림 유효 직경 {0}mm는 흔하지 않은 값입니다. 대부분의 림은 200~620mm입니다.", "リムの有効直径{0}mmは、あまりない値です。ほとんどのリムは200〜620mmです。"],
+    "The two flanges overlap. Check the axle width and the lock nut to flange distances.": ["양쪽 플랜지가 겹칩니다. 액슬 폭과 락너트-플랜지 거리를 확인하세요.", "左右のフランジが重なっています。ハブ幅と、ロックナットからフランジまでの距離を確認してください。"],
+    "{0} flange is larger than the rim.": ["{0} 플랜지가 림보다 큽니다.", "{0}フランジがリムより大きくなっています。"],
+    "{0} flange diameter {1} mm is very small. Measure from hole center to hole center.": ["{0} 플랜지 직경 {1}mm는 매우 작습니다. 구멍 중심에서 반대쪽 구멍 중심까지 재세요.", "{0}フランジの直径{1}mmは小さすぎます。穴の中心から反対側の穴の中心までを測ってください。"],
+    "{0} flange is outside the lock nut. Check flange to center.": ["{0} 플랜지가 락너트 바깥에 있습니다. 플랜지와 중심 거리를 확인하세요.", "{0}フランジがロックナットの外側にあります。フランジから中心までの距離を確認してください。"],
+    "{0} flange is past the center of the hub, so its spokes cannot pull the rim to that side.": ["{0} 플랜지가 허브 중심을 넘어가 있어, 스포크가 림을 그쪽으로 당길 수 없습니다.", "{0}フランジがハブの中心を越えているため、スポークがリムをその側へ引けません。"],
+    "Spoke hole {0} mm is too small for a 2.0 mm (14G) spoke.": ["스포크 구멍 {0}mm는 2.0mm(14G) 스포크에 너무 작습니다.", "スポーク穴{0}mmは、2.0mm（14G）のスポークには小さすぎます。"],
+    "Spoke hole {0} mm is large. A 2.0 mm spoke may need a washer.": ["스포크 구멍 {0}mm는 큽니다. 2.0mm 스포크에는 와셔가 필요할 수 있습니다.", "スポーク穴{0}mmは大きめです。2.0mmのスポークにはワッシャーが必要な場合があります。"],
+    "{0} Cross does not fit {1} spokes. Use {2} Cross or less.": ["{1}개 스포크에는 {0} 크로스를 쓸 수 없습니다. {2} 크로스 이하로 하세요.", "{1}本スポークでは{0}クロスは組めません。{2}クロス以下にしてください。"],
+    "{0} Cross does not fit {1} spokes. Use Radial.": ["{1}개 스포크에는 {0} 크로스를 쓸 수 없습니다. 레디얼로 하세요.", "{1}本スポークでは{0}クロスは組めません。ラジアルにしてください。"],
+    "{0} spokes have an odd number on each side, so a crossed pattern does not close. Use Radial.": ["{0}개 스포크는 한쪽이 홀수라서 크로스 패턴이 맞아떨어지지 않습니다. 레디얼로 하세요.", "{0}本スポークは片側が奇数になるため、クロスでは組めません。ラジアルにしてください。"],
+    "Spokes meet the rim at a steep angle ({0}°) and can bend at the nipple. Try fewer crosses.": ["스포크가 림에 너무 비스듬히({0}°) 들어가 니플 부분에서 휠 수 있습니다. 크로스 수를 줄여 보세요.", "スポークがリムに入る角度が大きく（{0}°）、ニップルの部分で曲がることがあります。クロスの数を減らしてみてください。"],
+    "{0} spokes will have about {1}% of the tension of the other side.": ["{0} 스포크의 장력은 반대쪽의 약 {1}%가 됩니다.", "{0}スポークの張力は、反対側の約{1}%になります。"],
+    "{0} spokes will have about {1}% of the tension of the other side. That is low, so those spokes can loosen.": ["{0} 스포크의 장력은 반대쪽의 약 {1}%밖에 되지 않아 풀릴 수 있습니다.", "{0}スポークの張力は反対側の約{1}%しかないため、緩むことがあります。"],
+    "Tension is even on both sides.": ["양쪽 장력이 같습니다.", "左右の張力は同じです。"],
+    "{0} spoke {1} mm: {2}": ["{0} 스포크 {1}mm: {2}", "{0}スポーク {1}mm：{2}"],
+    "The rim must be larger than the hub flanges, and every size must be above 0.": ["림은 허브 플랜지보다 커야 하고, 모든 치수는 0보다 커야 합니다.", "リムはハブのフランジより大きく、寸法はすべて0より大きくしてください。"],
+    "Press Calculate to check the spokes you have.": ["계산하기를 누르면 갖고 있는 스포크를 점검합니다.", "「計算する」を押すと、手持ちのスポークをチェックします。"],
+    "Waiting for your measurements.": ["치수를 입력하면 점검 결과가 나옵니다.", "寸法を入力すると、結果が表示されます。"],
+    "{0} mm short": ["{0}mm 짧음", "{0}mm短い"],
+    "{0} mm long": ["{0}mm 김", "{0}mm長い"],
+    "exact": ["정확함", "ぴったり"],
+    "Target": ["기준", "基準"],
+    "{0} spoke end: {1}": ["{0} 스포크 끝: {1}", "{0}スポークの先端：{1}"]
+  }, LANG = 'en';
+function tr(k) {
+  var w = LANG !== 'en' && WORDS[k], a = arguments;
+  return (w ? w[LANG === 'ko' ? 0 : 1] : k).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; });
+}
 (function () {
   var $ = function (id) { return document.getElementById(id); }, S = 680 / 440;
   // id, name, x, y (centre), width in diagram units, initial value
@@ -231,7 +347,7 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
     $('resL').textContent = $('resR').textContent = $('msg').textContent = '';
     document.querySelectorAll('input.bad,select.bad').forEach(function (e) { e.classList.remove('bad'); });
   }
-  document.addEventListener('input', function (e) { if (!e.target.closest('dialog,#pv') && e.target.id !== 'accept') clear(); preview(); });
+  document.addEventListener('input', function (e) { if (!e.target.closest('dialog,#pv') && e.target.id !== 'accept' && e.target.id !== 'lang') clear(); preview(); });
   document.addEventListener('change', function (e) { if (!e.target.closest('dialog')) preview(); });
   $('accept').addEventListener('change', function () { $('msg').textContent = ''; });
 
@@ -245,15 +361,15 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
       var v = num(i), pos = i !== 'lc' && i !== 'rc';
       if (isNaN(v) || (pos && v <= 0)) bad.push([i, F.filter(function (f) { return f[0] === i; })[0][1]]);
     });
-    if (bad.length) { bad.forEach(function (b) { $(b[0]).classList.add('bad'); }); $('msg').textContent = 'Please fill in: ' + bad.map(function (b) { return b[1]; }).join(', ') + '.'; $(bad[0][0]).focus(); return; }
-    if (num('erd') <= Math.max(num('lf'), num('rf'))) { $('erd').classList.add('bad'); $('msg').textContent = 'The effective rim diameter must be larger than the hub flanges.'; return; }
-    if (!$('accept').checked) { $('msg').textContent = 'Please check Accept first.'; return; }
+    if (bad.length) { bad.forEach(function (b) { $(b[0]).classList.add('bad'); }); $('msg').textContent = tr('Please fill in: {0}.', bad.map(function (b) { return tr(b[1]); }).join(', ')); $(bad[0][0]).focus(); return; }
+    if (num('erd') <= Math.max(num('lf'), num('rf'))) { $('erd').classList.add('bad'); $('msg').textContent = tr('The effective rim diameter must be larger than the hub flanges.'); return; }
+    if (!$('accept').checked) { $('msg').textContent = tr('Please check Accept first.'); return; }
     x = +x;
     var f = function (d, c) { return String(Math.round(spokeLength(num('erd'), num(d), num(c), num('hole'), n, x) * 10) / 10); };
-    $('resL').textContent = 'Left spoke length: ' + f('lf', 'lc');
-    $('resR').textContent = 'Right spoke length: ' + f('rf', 'rc');
+    $('resL').textContent = tr('Left spoke length: {0}', f('lf', 'lc'));
+    $('resR').textContent = tr('Right spoke length: {0}', f('rf', 'rc'));
     done = true; preview();
-    if (720 * x / n > 110) $('msg').textContent = 'Check the lacing pattern: ' + x + ' Cross does not normally fit a ' + n + '-spoke wheel.';
+    if (720 * x / n > 110) $('msg').textContent = tr('Check the lacing pattern: {0} Cross does not normally fit a {1}-spoke wheel.', x, n);
   }
   $('form').addEventListener('submit', function (e) { e.preventDefault(); calculate(); });
   $('dia').addEventListener('keydown', function (e) { if (e.key === 'Enter') calculate(); });
@@ -265,37 +381,37 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
   // Wheel book p38: up to 1.2 mm off is fine, about 1 mm short is safest, never more than 2 mm short. 0 = level with the top of the nipple head (ERD, book p20).
   function rate(have, calc) {
     var d = Math.round((have - calc) * 10) / 10, a = Math.abs(d);
-    if (d < -2) return { d: d, l: 'bad', t: a + ' mm too short. Too few threads hold the nipple.' };
-    if (d > 1.2) return { d: d, l: 'bad', t: d + ' mm too long. The end sticks out past the nipple head and can poke through the rim tape and puncture the tube.' };
-    if (d < -1) return { d: d, l: 'warn', t: a + ' mm short. Usable, and safer than a spoke that is too long.' };
-    if (d > 0) return { d: d, l: 'warn', t: d + ' mm long. OK only if the end stays below the top of the nipple head. If it sticks out, grind it flush.' };
-    return { d: d, l: 'ok', t: d ? 'Good fit (' + a + ' mm short).' : 'Good fit.' };
+    if (d < -2) return { d: d, l: 'bad', t: tr('{0} mm too short. Too few threads hold the nipple.', a) };
+    if (d > 1.2) return { d: d, l: 'bad', t: tr('{0} mm too long. The end sticks out past the nipple head and can poke through the rim tape and puncture the tube.', d) };
+    if (d < -1) return { d: d, l: 'warn', t: tr('{0} mm short. Usable, and safer than a spoke that is too long.', a) };
+    if (d > 0) return { d: d, l: 'warn', t: tr('{0} mm long. OK only if the end stays below the top of the nipple head. If it sticks out, grind it flush.', d) };
+    return { d: d, l: 'ok', t: d ? tr('Good fit ({0} mm short).', a) : tr('Good fit.') };
   }
   function buySize(calc) { return Math.floor(Math.round(calc * 10) / 10); }
   // g: erd, axle, lo, ro, lc, rc, lf, rf, hole, n, x (NaN when empty)
   function wheelCheck(g) {
-    var o = [], add = function (l, t) { o.push([l, t]); }, R = g.erd / 2, sides = [['Left', g.lf, g.lc, g.lo], ['Right', g.rf, g.rc, g.ro]];
-    if (g.erd < 150 || g.erd > 680) add('warn', 'Effective rim diameter ' + g.erd + ' mm is unusual. Most rims are between 200 and 620 mm.');
-    if (g.lc + g.rc <= 0) add('bad', 'The two flanges overlap. Check the axle width and the lock nut to flange distances.');
+    var o = [], add = function (l, t) { o.push([l, t]); }, R = g.erd / 2, sides = [[tr('Left'), g.lf, g.lc, g.lo], [tr('Right'), g.rf, g.rc, g.ro]];
+    if (g.erd < 150 || g.erd > 680) add('warn', tr('Effective rim diameter {0} mm is unusual. Most rims are between 200 and 620 mm.', g.erd));
+    if (g.lc + g.rc <= 0) add('bad', tr('The two flanges overlap. Check the axle width and the lock nut to flange distances.'));
     sides.forEach(function (s) {
-      if (s[1] >= g.erd) add('bad', s[0] + ' flange is larger than the rim.');
-      else if (s[1] < 25) add('warn', s[0] + ' flange diameter ' + s[1] + ' mm is very small. Measure from hole center to hole center.');
-      if (s[3] < 0) add('bad', s[0] + ' flange is outside the lock nut. Check flange to center.');
-      if (s[2] <= 0 && g.lc + g.rc > 0) add('bad', s[0] + ' flange is past the center of the hub, so its spokes cannot pull the rim to that side.');
+      if (s[1] >= g.erd) add('bad', tr('{0} flange is larger than the rim.', s[0]));
+      else if (s[1] < 25) add('warn', tr('{0} flange diameter {1} mm is very small. Measure from hole center to hole center.', s[0], s[1]));
+      if (s[3] < 0) add('bad', tr('{0} flange is outside the lock nut. Check flange to center.', s[0]));
+      if (s[2] <= 0 && g.lc + g.rc > 0) add('bad', tr('{0} flange is past the center of the hub, so its spokes cannot pull the rim to that side.', s[0]));
     });
-    if (g.hole < 2) add('bad', 'Spoke hole ' + g.hole + ' mm is too small for a 2.0 mm (14G) spoke.');
-    else if (g.hole > 4) add('warn', 'Spoke hole ' + g.hole + ' mm is large. A 2.0 mm spoke may need a washer.');
+    if (g.hole < 2) add('bad', tr('Spoke hole {0} mm is too small for a 2.0 mm (14G) spoke.', g.hole));
+    else if (g.hole > 4) add('warn', tr('Spoke hole {0} mm is large. A 2.0 mm spoke may need a washer.', g.hole));
     var most = Math.floor(110 * g.n / 720);
-    if (g.x > most) add('bad', g.x + ' Cross does not fit ' + g.n + ' spokes. Use ' + (most ? most + ' Cross or less.' : 'Radial.'));
-    else if (g.x && g.n % 4) add('warn', g.n + ' spokes have an odd number on each side, so a crossed pattern does not close. Use Radial.');
+    if (g.x > most) add('bad', most ? tr('{0} Cross does not fit {1} spokes. Use {2} Cross or less.', g.x, g.n, most) : tr('{0} Cross does not fit {1} spokes. Use Radial.', g.x, g.n));
+    else if (g.x && g.n % 4) add('warn', tr('{0} spokes have an odd number on each side, so a crossed pattern does not close. Use Radial.', g.n));
     if (g.x && g.x <= most) {
       var a = Math.max.apply(null, sides.map(function (s) { var r = s[1] / 2, t = 4 * Math.PI * g.x / g.n; return Math.atan2(r * Math.sin(t), R - r * Math.cos(t)) * 180 / Math.PI; }));
-      if (a > 14) add('warn', 'Spokes meet the rim at a steep angle (' + Math.round(a) + '\u00b0) and can bend at the nipple. Try fewer crosses.');
+      if (a > 14) add('warn', tr('Spokes meet the rim at a steep angle ({0}\u00b0) and can bend at the nipple. Try fewer crosses.', Math.round(a)));
     }
     if (g.lc > 0 && g.rc > 0) {
       var b = sides.map(function (s) { return s[2] / (spokeLength(g.erd, s[1], s[2], 0, g.n, g.x)); }), q = Math.round(Math.min(b[0], b[1]) / Math.max(b[0], b[1]) * 100);
-      if (q < 98) add(q < 45 ? 'warn' : 'ok', (b[0] > b[1] ? 'Left' : 'Right') + ' spokes will have about ' + q + '% of the tension of the other side.' + (q < 45 ? ' That is low, so those spokes can loosen.' : ''));
-      else add('ok', 'Tension is even on both sides.');
+      if (q < 98) add(q < 45 ? 'warn' : 'ok', tr('{0} spokes will have about {1}% of the tension of the other side.' + (q < 45 ? ' That is low, so those spokes can loosen.' : ''), tr(b[0] > b[1] ? 'Left' : 'Right'), q));
+      else add('ok', tr('Tension is even on both sides.'));
     }
     return o;
   }
@@ -376,26 +492,26 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
   }
   function inset(side, r) {
     var y = Math.max(8, Math.min(112, 34 - r.d * 4)), c = { ok: '#2b8a3e', warn: '#b35c00', bad: '#c92a2a' }[r.l];
-    return '<svg viewBox="0 0 176 146" role="img" aria-label="' + side + ' spoke end: ' + r.t + '"><path d="M15 22C18 52 38 62 58 62H92C112 62 132 52 135 22" fill="none" stroke="#444" stroke-width="5"/><path d="M62 34H88V46L83 54V100H67V54L62 46Z" fill="#d5d8dc" stroke="#777"/><rect x="71" y="' + y + '" width="8" height="' + (126 - y) + '" fill="' + c + '"/><path d="M40 34H140" stroke="#111" stroke-dasharray="3 2"/><text x="143" y="37">Target</text><text x="75" y="140" text-anchor="middle">' + side + ': ' + (r.d ? Math.abs(r.d) + ' mm ' + (r.d < 0 ? 'short' : 'long') : 'exact') + '</text></svg>';
+    return '<svg viewBox="0 0 176 146" role="img" aria-label="' + tr('{0} spoke end: {1}', side, r.t) + '"><path d="M15 22C18 52 38 62 58 62H92C112 62 132 52 135 22" fill="none" stroke="#444" stroke-width="5"/><path d="M62 34H88V46L83 54V100H67V54L62 46Z" fill="#d5d8dc" stroke="#777"/><rect x="71" y="' + y + '" width="8" height="' + (126 - y) + '" fill="' + c + '"/><path d="M40 34H140" stroke="#111" stroke-dasharray="3 2"/><text x="143" y="37">' + tr('Target') + '</text><text x="75" y="140" text-anchor="middle">' + side + ': ' + (r.d ? tr(r.d < 0 ? '{0} mm short' : '{0} mm long', Math.abs(r.d)) : tr('exact')) + '</text></svg>';
   }
   function preview() {
     var g = { type: $('type').value, n: +$('spokes').value, x: $('cross').value === '' ? NaN : +$('cross').value };
     F.forEach(function (f) { g[f[0]] = num(f[0]); });
     var list = [], miss = ['erd', 'lc', 'rc', 'lf', 'rf', 'hole'].some(function (i) { return isNaN(g[i]); }) || !g.n || isNaN(g.x), fits = !miss && g.erd > 0 && g.lf > 0 && g.rf > 0 && g.hole > 0 && g.erd > Math.max(g.lf, g.rf), own = [null, null], calc;
-    if (!miss) list = fits ? wheelCheck(g) : [['bad', 'The rim must be larger than the hub flanges, and every size must be above 0.']];
+    if (!miss) list = fits ? wheelCheck(g) : [['bad', tr('The rim must be larger than the hub flanges, and every size must be above 0.')]];
     $('buy').hidden = !(fits && done); $('ins').innerHTML = '';
     if (fits) {
       calc = [[g.lf, g.lc], [g.rf, g.rc]].map(function (s) { return Math.round(spokeLength(g.erd, s[0], s[1], g.hole, g.n, g.x) * 10) / 10; });
       ['ownL', 'ownR'].forEach(function (i, k) {
-        var v = num(i), side = k ? 'Right' : 'Left'; if (isNaN(v) || !done) return;
-        own[k] = rate(v, calc[k]); list.splice(k && own[0] ? 1 : 0, 0, [own[k].l, side + ' spoke ' + v + ' mm: ' + own[k].t]); $('ins').innerHTML += inset(side, own[k]);
+        var v = num(i), side = tr(k ? 'Right' : 'Left'); if (isNaN(v) || !done) return;
+        own[k] = rate(v, calc[k]); list.splice(k && own[0] ? 1 : 0, 0, [own[k].l, tr('{0} spoke {1} mm: {2}', side, v, own[k].t)]); $('ins').innerHTML += inset(side, own[k]);
       });
-      if (done) $('buy').tBodies[0].innerHTML = calc.map(function (c, k) { return '<tr><td>' + (k ? 'Right' : 'Left') + '</td><td>' + c + '</td><td><b>' + buySize(c) + '</b></td><td>' + Math.floor(g.n / 2) + '</td></tr>'; }).join('');
+      if (done) $('buy').tBodies[0].innerHTML = calc.map(function (c, k) { return '<tr><td>' + tr(k ? 'Right' : 'Left') + '</td><td>' + c + '</td><td><b>' + buySize(c) + '</b></td><td>' + Math.floor(g.n / 2) + '</td></tr>'; }).join('');
     }
-    $('buyN').textContent = fits && done ? 'Whole mm size, 0 to 1 mm shorter than calculated. Do not round up: a long spoke can poke through the rim tape and puncture the tube.' : 'Press Calculate to see the size to buy.';
-    var asked = !isNaN(num('ownL')) || !isNaN(num('ownR')); if (asked && !done) list.unshift(['warn', 'Press Calculate to check the spokes you have.']);
-    $('chk').innerHTML = ''; (list.length ? list : [['warn', 'Waiting for your measurements.']]).forEach(function (c) { var li = document.createElement('li'); li.className = c[0]; li.textContent = c[1]; $('chk').appendChild(li); });
-    $('empty').hidden = fits && !!gl; $('empty').textContent = gl ? 'Fill in the numbers above to see your wheel in 3D.' : 'This device cannot show 3D. The checks still work.';
+    $('buyN').textContent = tr(fits && done ? 'Whole mm size, 0 to 1 mm shorter than calculated. Do not round up: a long spoke can poke through the rim tape and puncture the tube.' : 'Press Calculate to see the size to buy.');
+    var asked = !isNaN(num('ownL')) || !isNaN(num('ownR')); if (asked && !done) list.unshift(['warn', tr('Press Calculate to check the spokes you have.')]);
+    $('chk').innerHTML = ''; (list.length ? list : [['warn', tr('Waiting for your measurements.')]]).forEach(function (c) { var li = document.createElement('li'); li.className = c[0]; li.textContent = c[1]; $('chk').appendChild(li); });
+    $('empty').hidden = fits && !!gl; $('empty').textContent = tr(gl ? 'Fill in the numbers above to see your wheel in 3D.' : 'This device cannot show 3D. The checks still work.');
     if (gl) { if (fits) morph(g, own, calc); else { cancelAnimationFrame(shapeRun.id); shape = null; count = 0; paint(); } }
   }
   // ---- smooth movement ----
@@ -429,7 +545,20 @@ function spokeLength(erd, flange, center, hole, spokes, cross) {
   $('views').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.v) { var v = b.dataset.v.split(','); yaw = ((yaw - v[0] + 180) % 360 + 360) % 360 - 180 + +v[0]; look(+v[0], +v[1], 1); } else look(aim.yaw, aim.pitch, Math.max(.6, Math.min(6, aim.zoom * b.dataset.z))); });
   window.addEventListener('resize', paint);
 
-  draw(); preview();
+  // ---- language choice: English first (as in the videos), then the last choice; ?lang=ko or ?lang=ja opens a language directly ----
+  var fixed = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, function (n) { return n.data.trim() && !n.parentNode.closest('script,#lang') ? 1 : 2; }), node;
+  while ((node = walk.nextNode())) fixed.push([node, node.data, node.parentNode.dataset.t || node.data.trim()]);
+  var named = [].map.call(document.querySelectorAll('[aria-label]'), function (e) { return [e, e.getAttribute('aria-label')]; });
+  function setLang(l) {
+    LANG = /^(ko|ja)$/.test(l) ? l : 'en'; document.documentElement.lang = LANG; $('lang').value = LANG;
+    fixed.forEach(function (f) { var m = /^(\d) Cross$/.exec(f[2]); f[0].data = LANG === 'en' ? f[1] : f[1].replace(f[1].trim(), function () { return m ? tr('{0} Cross', m[1]) : tr(f[2]); }); });
+    named.forEach(function (f) { f[0].setAttribute('aria-label', tr(f[1])); });
+    document.title = tr('Spoke Length Calculator');
+    $('msg').textContent = ''; if (done) calculate(); else preview();
+  }
+  var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  $('lang').addEventListener('change', function () { try { localStorage.setItem('lang', this.value); } catch (e) {} setLang(this.value); });
+  draw(); setLang((/[?&]lang=(\w+)/.exec(location.search) || [])[1] || saved);
   // web version only: PC download link, and offline use after the first visit
   if (/^http/.test(location.protocol)) {
     $('web').hidden = false;
