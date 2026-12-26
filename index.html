@@ -223,7 +223,7 @@ h1{font-size:20px}
 <p id="wtNo"></p>
 <div class="pvg" id="wtg" hidden>
 <div class="stage"><canvas id="gl3" class="gl" tabindex="0" role="img" aria-label="3D view of the truing step. Use the arrow keys to turn it."></canvas>
-<div id="mkTn" hidden><p><span>Spoke tension</span> <b id="mkTv"></b></p><div><i id="mkTb"></i></div><p><span>↻ Tighten</span><span>↺ Loosen</span><span>– Skip</span></p><p id="mkTl" hidden></p><p>The wobble is drawn larger than it is.</p></div>
+<div id="mkTn" hidden><p><span>Spoke tension</span> <b id="mkTv"></b></p><div><i id="mkTb"></i></div><p><span>↻ Tighten</span><span>↺ Loosen</span></p><p id="mkTl" hidden></p><p>The wobble is drawn larger than it is.</p></div>
 <div class="views"><button type="button" data-v="35,12">Angle</button><button type="button" data-v="0,0">Side</button><button type="button" data-v="90,0" data-t="Front view">Front</button><button type="button" data-z="1.25" aria-label="Zoom in">+</button><button type="button" data-z=".8" aria-label="Zoom out">−</button><button type="button" class="bigB" data-big="1"><span>Full screen</span><span>Close</span></button></div></div>
 <div class="side"><div id="wtN"></div><div aria-live="polite"><h3 id="wtT"></h3><ul id="wtD"></ul></div>
 <div id="wtB"><button type="button" id="wtP">Previous</button><button type="button" id="wtF">Next</button><button type="button" id="wtR">Replay</button><button type="button" id="wtGo"></button></div>
@@ -508,7 +508,6 @@ var WORDS = {
     "Spoke tension": ["스포크 장력", "スポークテンション"],
     "↻ Tighten": ["↻ 조이기", "↻ 締める"],
     "↺ Loosen": ["↺ 풀기", "↺ 緩める"],
-    "– Skip": ["– 건너뛰기", "– とばす"],
     "The wobble is drawn larger than it is.": ["흔들림은 실제보다 크게 그렸습니다.", "振れは実際より大きく描いています。"],
     "Lock": ["고정", "固定"],
     "Video: using a dishing tool": ["영상 보기: 디싱 툴 사용법", "動画：センターゲージの使い方"],
@@ -934,7 +933,7 @@ function tr(k) {
   var TIME = [0, 2400, 2400, 1500, 1500, 10000, 10000, 3000, 2600, 2000, 2200, 9000, 9000, 600, 12000, 20000, 18000, 12000, 9000, 16000, 11000, 6000];
   var VIDEO = { a: ['https://youtu.be/oRPpp65Phbk', 'Video: spoke installation'], b: ['https://youtu.be/yupEDC9OFkQ', 'Video: cross patterns'], c: ['https://youtu.be/j13zHBstTsQ', 'Video: truing the wheel'], d: ['https://youtu.be/giWIQeCkbvs', 'Video: using a dishing tool'] };
   var TRUE = [13, 14, 15, 16, 17, 18, 19, 20, 21]; // truing and tension: steps 12-20 of the Wheel book, p58-70; shown as 1-9
-  VIEW[13] = [38, 12, 3.7]; VIEW[14] = [58, 10, .8]; VIEW[21] = [48, 12, .8]; VIEW[15] = VIEW[17] = VIEW[19] = VIEW[20] = [76, 16, 2.7]; VIEW[16] = [58, 12, 2.7]; TIME[13] = 14000; TIME[15] = 25000;
+  VIEW[13] = [38, 12, 3.7]; VIEW[14] = [58, 10, .8]; VIEW[21] = [48, 12, .8]; VIEW[15] = VIEW[17] = VIEW[19] = VIEW[20] = [90, 4, 2.3]; VIEW[16] = [0, 0, 2.4]; TIME[13] = 14000; TIME[15] = 25000;
   var made = null, pick = null, build1 = { id: 'mk', at: 0, run: {} }, truing1 = { id: 'wt', at: 0, run: {}, wait: true }; // pick: the reader's own choice, interlaced or not
   VIEW[4.5] = [14, 24, 2.3]; TIME[4.5] = 7500; // 4.5: count the rim holes for the second purple spoke
   function ease(t, a, b) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
@@ -1071,7 +1070,7 @@ function tr(k) {
     if (s === 16) S[e3].set.forEach(function (o, j) { if (t * 3 - e3 < .36 + j * .07 || t === 1) return; a = PI / 2 + spin + (S[e3].p + o[0] + .5) * st; tags.push([(R - 12) * K * Math.cos(a), (R - 12) * K * Math.sin(a), off * K, (o[1] > 0 ? '↻ ' : '↺ ') + (Math.abs(o[1]) === 1 ? '1' : '½'), o[1] > 0 ? '#d0202a' : '#555', 1]); });
     else if (s < 21 && t < 1) for (i = Math.floor(q); i > q - 3.2 && i >= 0; i--) {
       a = (i + .5) * st; var c = i % (g.x ? 4 : 2), w = c % 2 ? 1 : -1, h = '↻';
-      if (s === 15 && sway(a) * w > .5) h = '–';
+      if (s === 15 && sway(a) * w > .5) h = '';
       if (s === 17) h = sway(a) * w > .3 ? '↺' : sway(a) * w < -.3 ? '↻' : '';
       if (s === 19) h = lap ? w > 0 ? '↺' : '' : w < 0 ? '↻' : '';
       a += PI / 2 + spin; if (h) tags.push([(R + 6) * K * Math.cos(a), (R + 6) * K * Math.sin(a), (off + w * 20) * K, h, h === '↻' ? HEX[c] : h === '↺' ? '#555' : '']);
@@ -1111,7 +1110,7 @@ function tr(k) {
     [['left', -1], ['right', 1]].forEach(function (q) {
       var z = q[1], post = function (x, y, w) { return [y * f, w * f, x + z * half]; };
       tool(o, K, q[0] + '_upright', post, SILVER); tool(o, K, q[0] + '_axle_claw', post, BLACK); tool(o, K, q[0] + '_upright_foot', post, BLACK);
-      var open = (s > 18 && z > 0 ? wide : gap) + z * mid, a = Math.asin(Math.max(-.3, Math.min(.3, open / 92))), ca = Math.cos(a), sa = Math.sin(a), h = head(z * 12.5, 0, 0), arm = function (x, y, w) { var u = x * z - 9, v = w + 92; return h(z * (9 + u * ca + v * sa), y, -92 - u * sa + v * ca); };
+      var open = (s > 18 && z > 0 ? wide : gap) + z * mid, a = s === 16 ? 1.25 : Math.asin(Math.max(-.3, Math.min(.3, open / 92))), ca = Math.cos(a), sa = Math.sin(a), h = head(z * 12.5, 0, 0), arm = function (x, y, w) { var u = x * z - 9, v = w + 92; return h(z * (9 + u * ca + v * sa), y, -92 - u * sa + v * ca); };
       tool(o, K, q[0] + '_caliper_arm', arm, RED); tool(o, K, q[0] + '_arm_tip', arm, STEEL); tool(o, K, q[0] + '_pivot_bolt', arm, STEEL);
     });
     var low = s === 16 ? -14.5 : -26; tool(o, K, 'carrier', head(0, 0, 0), BLACK); tool(o, K, 'closing_knob', head(0, 14, 0), BLACK); tool(o, K, 'closing_screw', head(0, 14, 0), STEEL); tool(o, K, 'gauge_collar', head(0, 34, 0), RED);
@@ -1171,7 +1170,7 @@ function tr(k) {
     if (s === 4.5) { // near the rim while counting, then the whole wheel
       var z = Math.PI / 2 + (g.x ? 2.5 : 1.5) * 2 * Math.PI / g.n; X = .82 * Math.cos(z); Y = .82 * Math.sin(z); p.back = setTimeout(function () { st.look(28, 10, .95, 0, 0); }, 3300);
     }
-    if (s === 13) X = -1.05; if (s === 14 || s === 21) Y = -.16; if (s > 14 && s < 21 && s !== 18) { X = -.7; Y = -.63; }
+    if (s === 13) X = -1.05; if (s === 14 || s === 21) Y = -.16; if (s === 16) { X = -.62; Y = -.66; } else if (s > 14 && s < 21 && s !== 18) { X = -.7; Y = -.52; }
     st.look(v[0], v[1], s === 10 && g.weave ? 2.1 : v[2], X, Y);
     glide(p.run, s === 10 && g.weave ? 9000 : TIME[s], function (t) { lace(g, s, t); }, true, function () { if (!p.playing) return; if (p.at === L.length - 1) { p.playing = false; stepPanel(p); } else p.hold = setTimeout(function () { goStep(p, p.at + 1); }, 2600); });
   }
