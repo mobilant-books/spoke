@@ -933,7 +933,7 @@ function tr(k) {
   var TIME = [0, 2400, 2400, 1500, 1500, 10000, 10000, 3000, 2600, 2000, 2200, 9000, 9000, 600, 12000, 20000, 18000, 12000, 9000, 16000, 11000, 6000];
   var VIDEO = { a: ['https://youtu.be/oRPpp65Phbk', 'Video: spoke installation'], b: ['https://youtu.be/yupEDC9OFkQ', 'Video: cross patterns'], c: ['https://youtu.be/j13zHBstTsQ', 'Video: truing the wheel'], d: ['https://youtu.be/giWIQeCkbvs', 'Video: using a dishing tool'] };
   var TRUE = [13, 14, 15, 16, 17, 18, 19, 20, 21]; // truing and tension: steps 12-20 of the Wheel book, p58-70; shown as 1-9
-  VIEW[13] = [38, 12, 3.7]; VIEW[14] = [58, 10, .8]; VIEW[21] = [48, 12, .8]; VIEW[15] = VIEW[17] = VIEW[19] = VIEW[20] = [90, 38, 2.3]; VIEW[16] = [0, 0, 2.4]; TIME[13] = 14000; TIME[15] = 25000;
+  VIEW[13] = [0, 0, 2.6]; VIEW[21] = [48, 12, .8]; VIEW[14] = VIEW[15] = VIEW[17] = VIEW[19] = VIEW[20] = [90, 38, 2.3]; VIEW[16] = [0, 0, 2.4]; TIME[13] = 14000; TIME[15] = 25000;
   var made = null, pick = null, build1 = { id: 'mk', at: 0, run: {} }, truing1 = { id: 'wt', at: 0, run: {}, wait: true }; // pick: the reader's own choice, interlaced or not
   VIEW[4.5] = [14, 24, 2.3]; TIME[4.5] = 7500; // 4.5: count the rim holes for the second purple spoke
   function ease(t, a, b) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
@@ -995,7 +995,7 @@ function tr(k) {
         var left = 9 - 7.2 * (i < 6 ? ease(t * 6.6 - i, .35, .9) : ease(t, .93, 1)); for (var y = 0; y < left; y += 1.2) k.rod(add(tip, dir, -11 - y - Math.min(.8, left - y)), add(tip, dir, -11 - y), 2.35, [.3, .31, .34]);
       }
       if (q.nip) { var f = (1 - q.nip) * 70, n0 = add(tip, dir, f); k.rod(add(n0, dir, -11), n0, 2.3, [.72, .74, .77]); k.rod(add(n0, dir, -1.5), add(n0, dir, 1.5), 3.6, HUE[c]); if (q.nip === 1) { /* the head closes the rim hole in the colour of the spoke */ var up = [Math.cos(rimA(i)), Math.sin(rimA(i)), 0], sl = [-up[1], up[0], 0], e0 = rimP(i), s0 = add(e0, up, 1.45); k.rod(add(e0, up, -.4), add(e0, up, 1.7), 5.35, HUE[c]); k.rod(add(s0, sl, -4.2), add(s0, sl, 4.2), .6, [.12, .12, .13]); } }
-      if (s > 12 && !i) k.rod(add(h, dir, L * .8), add(h, dir, L * .88), 6, [1, .82, .1]);
+      if (s > 12 && !i) nameTag(add(h, dir, L * .84), dir, 1 / (R + 16));
     }
     if (s > 2 && s < 13) { k.rod([0, R - 34, 0], [0, R, 0], 3, [.8, .62, .22]); k.rod([0, R - 44, 0], [0, R - 32, 0], 3.8, [.15, .15, .16]); }
     // counting: numbers beside the rim holes that are skipped and the one that is used
@@ -1068,14 +1068,33 @@ function tr(k) {
     }
     // what to do at the nipple in front of the arms: tighten, loosen or skip
     if (s === 16) S[e3].set.forEach(function (o, j) { if (t * 3 - e3 < .36 + j * .07 || t === 1) return; a = PI / 2 + spin + (S[e3].p + o[0] + .5) * st; tags.push([(R - 12) * K * Math.cos(a), (R - 12) * K * Math.sin(a), off * K, (o[1] > 0 ? '↻+' : '↺−') + (Math.abs(o[1]) === 1 ? '360°' : '180°'), '', 2]); });
-    else if (s < 21 && t < 1 && !(hold && hold.now >= 0)) for (i = Math.floor(q); i > q - 2.2 && i >= 0; i--) {
+    else if (s < 21 && t < 1 && !(hold && hold.now >= 0)) for (var said = -1, i = Math.floor(q); i > q - 2.2 && i >= 0; i--) {
       a = (i + .5) * st; var c = i % (g.x ? 4 : 2), w = c % 2 ? 1 : -1, h = '↻';
       if (s === 15 && sway(a) * w > .5) h = '';
       if (s === 17) h = sway(a) * w > .3 ? '↺' : sway(a) * w < -.3 ? '↻' : '';
       if (s === 19) h = lap ? w > 0 ? '↺' : '' : w < 0 ? '↻' : '';
-      a += PI / 2 + spin; if (h) tags.push([(R + 6) * K * Math.cos(a), (R + 6) * K * Math.sin(a), (off + w * 20) * K, h + (h === '↻' ? '+' : '−') + (s === 15 ? '45°' : '90°'), '', 2]);
+      a += PI / 2 + spin; if (h && said < 0) said = i; /* the angle only at the newest nipple */ if (h) tags.push([(R + 6) * K * Math.cos(a), (R + 6) * K * Math.sin(a), (off + w * 20) * K, i === said ? h + (h === '↻' ? '+' : '−') + (s === 15 ? '45°' : '90°') : h, '', 2]);
     }
     swing(0, 0, DIP, tags);
+  }
+  // name tag as in the book: a paper strip wrapped around the spoke, both ends stuck together, with NAME TAG / MEMO on both faces. o: point on the spoke, d: its direction
+  var LETTER = { N: '0006 0640 4046', A: '0026 2640 1232', M: '0006 0623 2346 4640', E: '4000 0006 0646 0333', T: '0646 2620', G: '4626 2604 0402 0220 2040 4043 4323', O: '0006 0646 4640 4000' };
+  function nameTag(o, d, K) {
+    var sx = d[1], sy = -d[0], l = Math.hypot(sx, sy), ca = Math.cos(.62), sa = Math.sin(.62), S = [sx / l * ca, sy / l * ca, -sa], q = S[0] * d[0] + S[1] * d[1] + S[2] * d[2]; S = S.map(function (v, e) { return v - q * d[e]; }); l = Math.hypot(S[0], S[1], S[2]); S = S.map(function (v) { return v / l; });
+    var B = [d[1] * S[2] - d[2] * S[1], d[2] * S[0] - d[0] * S[2], d[0] * S[1] - d[1] * S[0]], PAPER = [.29, .63, .69], INK = [.08, .12, .14], path = [], i;
+    var put = function (x, y, z, nx, nz, c) { for (var e = 0; e < 3; e++) V.push((o[e] + S[e] * x + d[e] * y + B[e] * z) * K); for (e = 0; e < 3; e++) V.push(S[e] * nx + B[e] * nz); V.push(c[0], c[1], c[2]); };
+    var quad = function (p, nx, nz, c) { [0, 1, 2, 0, 2, 3].forEach(function (j) { put(p[j][0], p[j][1], p[j][2], nx, nz, c); }); };
+    path.push([40, .5]); for (i = 0; i <= 12; i++) { var w = .5 + i * (2 * Math.PI - 1) / 12; path.push([3.6 * Math.cos(w), 3.6 * Math.sin(w)]); } path.push([39, -.5]); path[1] = [6, .5]; path[13] = [6, -.5];
+    for (i = 0; i + 1 < path.length; i++) { var a = path[i], b = path[i + 1], nx = b[1] - a[1], nz = a[0] - b[0], m = Math.hypot(nx, nz); quad([[a[0], -10, a[1]], [b[0], -10, b[1]], [b[0], 10, b[1]], [a[0], 10, a[1]]], nx / m, nz / m, PAPER); }
+    [1, -1].forEach(function (f) { // f: face; the text reads from the loop outwards on one face and towards it on the other
+      [['NAME TAG', 1.6], ['MEMO', -7]].forEach(function (r) {
+        var x0 = 22.5 - (r[0].length * 3.7 - 1.1) / 2;
+        r[0].split('').forEach(function (h, j) { (LETTER[h] || '').split(' ').forEach(function (v) {
+          if (!v) return; var x1 = x0 + j * 3.7 + v[0] * .65, y1 = r[1] + v[1] * .9, x2 = x0 + j * 3.7 + v[2] * .65, y2 = r[1] + v[3] * .9, n = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / n * .32, uy = (y2 - y1) / n * .32, X = function (x) { return f < 0 ? x : 45 - x; };
+          quad([[X(x1 - ux - uy), y1 - uy + ux, f * .85], [X(x2 + ux - uy), y2 + uy + ux, f * .85], [X(x2 + ux + uy), y2 + uy - ux, f * .85], [X(x1 - ux + uy), y1 - uy - ux, f * .85]], 0, f, INK);
+        }); });
+      });
+    });
   }
   function wrench(K, x, z, side, an, back) { // spoke wrench, held from the side of the rim
     var c = Math.cos(an), n = Math.sin(an), p = function (X, Y, Z) { return [x - side * Z, X * c - Y * n, z + side * (-Y * c - X * n + back)]; };
@@ -1170,7 +1189,7 @@ function tr(k) {
     if (s === 4.5) { // near the rim while counting, then the whole wheel
       var z = Math.PI / 2 + (g.x ? 2.5 : 1.5) * 2 * Math.PI / g.n; X = .82 * Math.cos(z); Y = .82 * Math.sin(z); p.back = setTimeout(function () { st.look(28, 10, .95, 0, 0); }, 3300);
     }
-    if (s === 13) X = -1.05; if (s === 14 || s === 21) Y = -.16; if (s === 16) { X = -.62; Y = -.66; } else if (s > 14 && s < 21 && s !== 18) { X = -.7; Y = -.52; }
+    if (s === 13) X = -.98; if (s === 21) Y = -.16; if (s === 16) { X = -.62; Y = -.66; } else if (s > 13 && s < 21 && s !== 18) { X = -.7; Y = -.52; }
     st.look(v[0], v[1], s === 10 && g.weave ? 2.1 : v[2], X, Y);
     glide(p.run, s === 10 && g.weave ? 9000 : TIME[s], function (t) { lace(g, s, t); }, true, function () { if (!p.playing) return; if (p.at === L.length - 1) { p.playing = false; stepPanel(p); } else p.hold = setTimeout(function () { goStep(p, p.at + 1); }, 2600); });
   }
