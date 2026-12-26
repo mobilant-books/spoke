@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoke Length Calculator</title>
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{--sans:Raleway,"Segoe UI",Arial,sans-serif;--ui:Verdana,"Segoe UI",sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#444;font-family:var(--sans)}
+#page{width:1240px;margin:0 auto;padding:22px 24px 40px}
+h1{margin:0;font-weight:400;font-size:23px;color:#d0202a;text-transform:uppercase}
+.sub{margin:6px 0 16px;font:italic 15px var(--serif);color:#666}
+.sub b{font-weight:400;color:#d0202a}
+hr{border:0;border-top:1px solid #e6e6e6;margin:0 0 12px}
+#cols{display:flex;align-items:flex-start}
+#form{width:255px;margin:0 0 0 28px;flex:none}
+#form label.f{display:block;font-weight:700;font-style:italic;font-size:14px;color:#333;line-height:20px}
+#form select{display:block;width:255px;height:23px;margin:0 0 7px;padding:0 2px;font:14px var(--ui);color:#444;background:#fff;border:1px solid #999;border-radius:0}
+.disc{font-weight:700;font-style:italic;font-size:14px;color:#333;margin:2px 0 4px}
+.disc button{all:unset;cursor:pointer;text-decoration:underline;font-weight:400}
+.acc{font:italic 15px var(--serif);color:#666;display:inline-block}
+.acc input{margin:0 5px 0 0;vertical-align:-1px}
+#calc{display:block;margin:16px 0 0;padding:4px 9px;font:18px var(--ui);color:#555;background:#efefef;border:1px solid #888;border-radius:2px;cursor:pointer}
+#calc:hover{background:#e4e4e4}
+.res{margin:16px 0 0 -28px;font:italic 700 16px var(--serif);color:#555;min-height:20px}
+#msg{margin:12px 0 0;font-size:14px;color:#c00}
+#msg:empty{display:none}
+#dia{position:relative;width:680px;height:425px;margin:0 0 0 auto;flex:none}
+#dia svg{position:absolute;inset:0;width:100%;height:100%}
+#dia svg text{font-family:var(--sans);font-size:9.3px;fill:#555}
+#dia input{position:absolute;height:22px;padding:0;text-align:center;font:14px var(--ui);color:#444;background:#fff;border:1px solid #999;border-radius:0}
+input.bad,select.bad{outline:2px solid #e00}
+:focus-visible{outline:2px solid #1a73e8;outline-offset:1px}
+dialog{max-width:560px;border:1px solid #999;padding:22px;font-size:15px;line-height:1.5;color:#333}
+dialog h2{margin:0 0 8px;font-size:18px}
+dialog input{display:block;width:100%;margin:3px 0 10px;padding:5px;font:14px var(--ui)}
+dialog button{padding:5px 14px;font:14px var(--ui)}
+#dia label span,#keys{display:none}
+#web{margin:26px 0 0 28px;font:13px var(--ui);color:#666}
+#web a{color:#d0202a}
+@media (max-width:1239px){#page{width:auto;max-width:1240px}}
+@media (max-width:1039px){
+#page{max-width:728px;padding:18px 16px 40px}
+#cols{flex-direction:column;align-items:stretch}
+#form{display:contents}
+#form select{width:100%;height:40px;font-size:16px;margin-bottom:10px}
+#dia{order:1;margin:8px auto 14px}
+.disc,.acc,#calc,#msg,#out{order:2}
+#calc{align-self:flex-start;padding:9px 18px}
+.res{margin-left:0;font-size:19px}
+.acc{padding:6px 0}.acc input{width:20px;height:20px;vertical-align:-4px}
+#web{margin-left:0}
+}
+@media (max-width:719px){
+h1{font-size:20px}
+#dia{width:100%;height:auto;margin:8px 0 14px}
+#dia svg{position:static;display:block;height:auto;margin-bottom:10px}
+#keys{display:inline}
+#dia svg #keys text{font-size:13px;font-weight:700;fill:#fff}
+#dia label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid #eee}
+#dia label span{display:block;font-size:15px;color:#333}
+#dia label b{display:inline-block;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#d0202a;color:#fff;font:700 13px/22px Arial,sans-serif;text-align:center}
+#dia input{position:static;flex:none;width:110px!important;height:40px;font-size:16px!important}
+}
+@media print{#calc,#msg{display:none}}
+</style>
+</head>
+<body>
+<div id="page">
+<h1>Mobilant Spoke Length Calculator</h1>
+<p class="sub">All measurements are in millimeters (mm) <b>(Not intended for use with straight pull spokes)</b></p>
+<hr>
+<div id="cols">
+<form id="form" novalidate autocomplete="off">
+<label class="f" for="type">Wheel Type</label><select id="type"><option value="F">Front</option><option value="R">Rear</option></select>
+<label class="f" for="rimMake">Rim Manufacturer</label><select id="rimMake"></select>
+<label class="f" for="rimModel">Rim Model</label><select id="rimModel"></select>
+<label class="f" for="hubMake">Hub Manufacturer</label><select id="hubMake"></select>
+<label class="f" for="hubModel">Hub Model</label><select id="hubModel"></select>
+<label class="f" for="spokes">Number of Spokes</label><select id="spokes"><option></option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>36</option><option>40</option><option>44</option><option>48</option></select>
+<label class="f" for="cross">Lacing Pattern</label><select id="cross"><option value=""></option><option value="0">Radial</option><option value="1">1 Cross</option><option value="2">2 Cross</option><option value="3">3 Cross</option><option value="4">4 Cross</option></select>
+<div class="disc">Disclaimer - <button type="button" id="view">View</button></div>
+<label class="acc"><input type="checkbox" id="accept">Accept</label>
+<button id="calc" type="submit">Calculate</button>
+<div id="msg" role="alert"></div>
+<div id="out" aria-live="polite"><p class="res" id="resL"></p><p class="res" id="resR"></p></div>
+</form>
+<div id="dia">
+<svg viewBox="0 0 440 275" aria-hidden="true">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="#f00"/></marker>
+<g id="rim" fill="none" stroke="#000">
+ <path d="M12 11.5c1.500 1.200 4.500.800 8 .400C34 10.500 42.500 16 46.500 24.500c1.400 3 2.800 4.500 5.500 5.500M12 56.500c1.500-1.200 4.500-.800 8-.400C34 57.500 42.500 52 46.500 43.500c1.400-3 2.800-4.500 5.500-5.500" stroke-width="2.600"/>
+ <path d="M8.500 12.200c1 1.800 2.500 1.800 4 .600M8.500 55.800c1-1.800 2.500-1.800 4-.600" stroke-width="2.200"/>
+ <path d="M16 13c.500 6 1.500 8 4.500 10.500 5.500 5 5.500 16 0 21C17.500 47 16.500 49 16 55" stroke-width="1.600"/>
+ <path d="M46 29.500h16c5 0 11 1.500 18 1.700v5.600c-7 .200-13 1.700-18 1.700H46z" fill="#000" stroke="none"/><path d="M62 32.200h17M62 35.800h17" stroke="#fff" stroke-width=".7"/>
+</g>
+</defs>
+<use href="#rim"/><use href="#rim" transform="matrix(-1 0 0 1 409 0)"/>
+<g id="hub"></g>
+<g id="dims"></g><g id="keys"></g>
+<g>
+<text x="201" y="50" text-anchor="middle">Effective Rim Diameter</text>
+<text x="170" y="72.500" text-anchor="middle">Axle Width</text>
+<text x="71" y="93.500">Lock nut to</text><text x="71" y="102">flange</text>
+<text x="181" y="101">Flange to center</text>
+<text x="127" y="126">Flange to</text><text x="127" y="134.500">center</text>
+<text x="286" y="128">Lock nut to flange</text>
+<text x="24" y="224.500">Left</text><text x="24" y="233.500">Flange</text><text x="24" y="242.500">Diameter</text>
+<text x="394" y="176.500">Right</text><text x="394" y="185.500">Flange</text><text x="394" y="194.500">Diameter</text>
+<text x="14" y="262">Spoke Hole Diameter</text>
+</g>
+</svg>
+</div>
+</div>
+<p id="web" hidden><a href="SpokeCalculator.exe" download>Download for Windows</a> (works without internet)</p>
+</div>
+<dialog id="dlg"><h2>Disclaimer</h2><p>This calculator gives an estimate from the numbers you enter. The result is only as accurate as your measurements. Measure the rim and hub yourself, and confirm the final length before you buy, cut, or install spokes. For J-bend spokes only.</p><p>The calculator works offline. Nothing you enter leaves this device.</p><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="save"><h2 id="saveT"></h2><form id="saveF"><label>Manufacturer<input id="sMake" required maxlength="40"></label><label>Model<input id="sModel" required maxlength="60"></label><button type="submit">Save</button> <button type="button" id="sCancel">Cancel</button></form></dialog>
+<script>
+/*CALC*/
+function spokeLength(erd, flange, center, hole, spokes, cross) {
+  var R = erd / 2, r = flange / 2, w = Math.abs(center);
+  if (cross === 0) { var a = w - hole / 2; return Math.sqrt((R - r) * (R - r) + a * a); }
+  var t = 4 * Math.PI * cross / spokes;
+  return Math.sqrt(R * R + r * r + w * w - 2 * R * r * Math.cos(t)) - hole / 2;
+}
+/*END*/
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, S = 680 / 440;
+  // id, name, x, y (centre), width in diagram units, initial value
+  var F = [['erd','Effective rim diameter',193.5,34,28],['axle','Axle width',169,83.5,28],
+    ['lo','Left lock nut to flange',89.5,111.5,28],['lc','Left flange to center',146.5,111.5,20],
+    ['rc','Right flange to center',208,111.5,28],['ro','Right lock nut to flange',299.5,111.5,28],
+    ['lf','Left flange diameter',14.5,209,28],['rf','Right flange diameter',385.500,209,28],
+    ['hole','Spoke hole diameter',122,258.5,28,'2.6']];
+  F.forEach(function (f, i) {
+    var e = document.createElement('input');
+    e.id = f[0]; e.type = 'text'; e.inputMode = 'decimal'; e.setAttribute('aria-label', f[1]); e.value = f[5] || '';
+    e.style.cssText = 'left:' + (f[2] - f[4] / 2) * S + 'px;top:' + (f[3] * S - 11) + 'px;width:' + f[4] * S + 'px';
+    if (f[4] < 28) e.style.fontSize = '10px';
+    var l = document.createElement('label'), t = document.createElement('span'), b = document.createElement('b');
+    b.textContent = 'ABCDEFGHI'[i]; t.append(b, f[1]); l.append(t, e); $('dia').appendChild(l);
+  });
+  function num(id) { var s = $(id).value.trim().replace(',', '.'); return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN; }
+  function fmt(n) { return String(Math.round(n * 100) / 100); }
+
+  // ---- drawing ----
+  function ln(d, w) { return '<path d="' + d + '" fill="none" stroke="#000" stroke-width="' + (w || .7) + '"/>'; }
+  function box(x, y, X, Y, f) { return '<rect x="' + x + '" y="' + y + '" width="' + (X - x) + '" height="' + (Y - y) + '" fill="' + (f || '#fff') + '" stroke="#000" stroke-width=".7"/>'; }
+  function draw() {
+    var rear = $('type').value === 'R', L = rear ? 45 : 56, Rr = rear ? 354 : 282, C = rear ? 199 : 169, h = '', i;
+    h += box(L - 11, 179, L, 202) + box(L, 169, 75, 212) + ln('M' + (L + (75 - L) * .68) + ' 169V212');
+    h += box(75, 153, 80, 228) + box(80, 149, 95, 232);
+    for (i = 0; i < 27; i++) h += ln('M80 ' + (151 + i * 3) + 'H95', .9);
+    h += box(95, 153, 99.500, 228) + ln('M99.500 146.500 102 146.500 111 156V225L102 235H99.500Z') + box(111, 155, 116, 226) + ln('M116 156 120 131M116 225 120 250');
+    h += box(120, 130, 125.500, 251);
+    h += ln('M125.500 151 134 162H' + (rear ? 222 : 221) + 'L244 146M125.500 230 134 220H' + (rear ? 222 : 221) + 'L244 235');
+    if (rear) {
+      h += box(259, 154, 341, 227) + ln('M250 148 259 152V154M250 233 259 229V227') + box(341, 169, 354, 212) + box(354, 179, 365, 202);
+      [[266, 153, 338, 157], [266, 160, 338, 162.500], [259, 164, 338, 171], [267, 174, 338, 180], [259, 183, 338, 203], [259, 209, 338, 221]].forEach(function (b) { h += box(b[0], b[1], b[2], b[3]); });
+    } else {
+      h += ln('M250 151 258 151 275 169V212L258 229H250M258 151V229M264 157.500V222.500M269 163V217') + box(275, 169, 282, 212) + box(282, 180, 292, 201);
+    }
+    h += box(244, 130, 250, 251);
+    $('hub').innerHTML = h;
+    var t = '#f66', d = '', A = function (x, y, X, Y) { return '<path d="M' + x + ' ' + y + 'L' + X + ' ' + Y + '" stroke="#f00" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>'; };
+    d += '<path d="M' + L + ' 84V169M' + Rr + ' 84V169M123 112V130M247 112V130M' + C + ' 112V162M14.500 134.500H120M14.500 247H120M250 134.500H388M250 247H388" fill="none" stroke="' + t + '" stroke-width=".7"/>';
+    d += A(49, 34, 360, 34) + A(L, 83.500, Rr, 83.500) + A(L, 111.500, 123, 111.500) + A(123, 111.500, C, 111.500) + A(C, 111.500, 247, 111.500) + A(247, 111.500, Rr, 111.500) + A(14.500, 134.500, 14.500, 247) + A(388, 134.500, 388, 247);
+    $('dims').innerHTML = d;
+    $('keys').innerHTML = F.map(function (f, i) { var x = f[0] === 'rc' && rear ? 223 : f[2]; return '<circle cx="' + x + '" cy="' + f[3] + '" r="8.5" fill="#d0202a"/><text x="' + x + '" y="' + (f[3] + 4.6) + '" text-anchor="middle">' + 'ABCDEFGHI'[i] + '</text>'; }).join('');
+    var r = $('rc'); r.style.left = (rear ? 213 : 194) * S + 'px'; r.style.width = (rear ? 20 : 28) * S + 'px'; r.style.fontSize = rear ? '10px' : '';
+  }
+
+  // ---- linked hub widths ----
+  function toCenter() {
+    var a = num('axle');
+    [['lo', 'lc'], ['ro', 'rc']].forEach(function (p) { var o = num(p[0]); $(p[1]).value = isNaN(a) || isNaN(o) ? '' : fmt(a / 2 - o); });
+  }
+  function toNut(c, o) { var a = num('axle'), v = num(c); if (!isNaN(a) && !isNaN(v)) $(o).value = fmt(a / 2 - v); }
+  ['axle', 'lo', 'ro'].forEach(function (i) { $(i).addEventListener('input', toCenter); });
+  $('lc').addEventListener('input', function () { toNut('lc', 'lo'); });
+  $('rc').addEventListener('input', function () { toNut('rc', 'ro'); });
+  function clear() {
+    $('resL').textContent = $('resR').textContent = $('msg').textContent = '';
+    document.querySelectorAll('.bad').forEach(function (e) { e.classList.remove('bad'); });
+  }
+  document.addEventListener('input', function (e) { if (!e.target.closest('dialog') && e.target.id !== 'accept') clear(); });
+  $('accept').addEventListener('change', function () { $('msg').textContent = ''; });
+
+  // ---- calculate ----
+  function calculate() {
+    clear();
+    var bad = [], n = +$('spokes').value, x = $('cross').value;
+    if (!n) bad.push(['spokes', 'Number of Spokes']);
+    if (x === '') bad.push(['cross', 'Lacing Pattern']);
+    ['erd', 'lc', 'rc', 'lf', 'rf', 'hole'].forEach(function (i) {
+      var v = num(i), pos = i !== 'lc' && i !== 'rc';
+      if (isNaN(v) || (pos && v <= 0)) bad.push([i, F.filter(function (f) { return f[0] === i; })[0][1]]);
+    });
+    if (bad.length) { bad.forEach(function (b) { $(b[0]).classList.add('bad'); }); $('msg').textContent = 'Please fill in: ' + bad.map(function (b) { return b[1]; }).join(', ') + '.'; $(bad[0][0]).focus(); return; }
+    if (num('erd') <= Math.max(num('lf'), num('rf'))) { $('erd').classList.add('bad'); $('msg').textContent = 'The effective rim diameter must be larger than the hub flanges.'; return; }
+    if (!$('accept').checked) { $('msg').textContent = 'Please check Accept first.'; return; }
+    x = +x;
+    var f = function (d, c) { return String(Math.round(spokeLength(num('erd'), num(d), num(c), num('hole'), n, x) * 10) / 10); };
+    $('resL').textContent = 'Left spoke length: ' + f('lf', 'lc');
+    $('resR').textContent = 'Right spoke length: ' + f('rf', 'rc');
+    if (720 * x / n > 110) $('msg').textContent = 'Check the lacing pattern: ' + x + ' Cross does not normally fit a ' + n + '-spoke wheel.';
+  }
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); calculate(); });
+  $('dia').addEventListener('keydown', function (e) { if (e.key === 'Enter') calculate(); });
+  $('view').addEventListener('click', function () { $('dlg').showModal(); });
+  $('type').addEventListener('change', draw);
+
+  // ---- the reader's own saved rims and hubs ----
+  var KIND = { rim: ['erd'], hub: ['axle', 'lo', 'ro', 'lf', 'rf', 'hole'] }, db = { rim: [], hub: [] }, saving, ADD = '\u0001add';
+  try { var j = JSON.parse(localStorage.getItem('spokeParts')); if (j && Array.isArray(j.rim) && Array.isArray(j.hub)) db = j; } catch (e) {}
+  function fill(sel, list, extra) {
+    sel.textContent = ''; [''].concat(list).forEach(function (v) { sel.add(new Option(v, v)); });
+    if (extra) sel.add(new Option(extra, ADD));
+  }
+  function makes(k) { fill($(k + 'Make'), db[k].map(function (p) { return p.make; }).filter(function (m, i, a) { return a.indexOf(m) === i; }).sort(), '+ Save this ' + k + '...'); models(k); }
+  function models(k) { var m = $(k + 'Make').value; fill($(k + 'Model'), db[k].filter(function (p) { return p.make === m; }).map(function (p) { return p.model; }).sort()); }
+  ['rim', 'hub'].forEach(function (k) {
+    makes(k);
+    $(k + 'Make').addEventListener('change', function () {
+      if (this.value !== ADD) return models(k);
+      this.value = ''; models(k);
+      var miss = KIND[k].filter(function (i) { return isNaN(num(i)); });
+      if (miss.length) { miss.forEach(function (i) { $(i).classList.add('bad'); }); $('msg').textContent = 'Type the ' + k + ' measurements first, then save.'; return; }
+      saving = k; $('saveT').textContent = 'Save this ' + k; $('sMake').value = $('sModel').value = ''; $('save').showModal();
+    });
+    $(k + 'Model').addEventListener('change', function () {
+      var mk = $(k + 'Make').value, md = this.value, p = db[k].filter(function (q) { return q.make === mk && q.model === md; })[0];
+      if (!p) return;
+      KIND[k].forEach(function (i) { $(i).value = p.v[i]; }); if (k === 'hub') toCenter();
+    });
+  });
+  $('sCancel').addEventListener('click', function () { $('save').close(); });
+  $('saveF').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var k = saving, mk = $('sMake').value.trim(), md = $('sModel').value.trim(), v = {};
+    if (!mk || !md) return;
+    KIND[k].forEach(function (i) { v[i] = fmt(num(i)); });
+    db[k] = db[k].filter(function (p) { return !(p.make === mk && p.model === md); }).concat({ make: mk, model: md, v: v });
+    var ok = true; try { localStorage.setItem('spokeParts', JSON.stringify(db)); } catch (x) { ok = false; }
+    $('save').close(); makes(k); $(k + 'Make').value = mk; models(k); $(k + 'Model').value = md;
+    if (!ok) $('msg').textContent = 'Could not save on this device. The ' + k + ' stays only until you close the window.';
+  });
+  draw();
+  // web version only: PC download link, and offline use after the first visit
+  if (/^http/.test(location.protocol)) {
+    $('web').hidden = false;
+    var m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.appendChild(m);
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
