@@ -1064,7 +1064,7 @@ function tr(k) {
     }
     if (hold && hold.now >= 0) { // spoke wrench on the nipple: an eighth of a turn, no more
       var wz = hold.at[hold.now] % 2 ? 1 : -1, on = Math.min(ease(hold.c, 0, .18), 1 - ease(hold.c, .86, 1)), an = (hold.turn[hold.now] - .5) * PI / 4, z0 = off + level(W[1], (hold.at[hold.now] + .5) * st) * sway((hold.at[hold.now] + .5) * st);
-      var v0 = V.length, t0 = tags.length; wrench(K, -(R - 9), z0, wz, an, (1 - on) * 60); if (on === 1) tags.push([-(R - 9) * K, 62 * K, (z0 + wz * 50) * K, '↻45°', '', 3]); swing(v0, t0, -LIFT / R, tags);
+      var v0 = V.length, t0 = tags.length; wrench(K, -(R - 9), z0, wz, -wz * an, (1 - on) * 60); if (on === 1) tags.push([-(R - 9) * K, 62 * K, (z0 + wz * 50) * K, '↻45°', '', 3]); swing(v0, t0, -LIFT / R, tags);
     }
     // what to do at the nipple in front of the arms: tighten, loosen or skip
     if (s === 16) S[e3].set.forEach(function (o, j) { if (t * 3 - e3 < .36 + j * .07 || t === 1) return; a = PI / 2 + spin + (S[e3].p + o[0] + .5) * st; tags.push([(R - 12) * K * Math.cos(a), (R - 12) * K * Math.sin(a), off * K, (o[1] > 0 ? '↻' : '↺') + (Math.abs(o[1]) === 1 ? '1' : '½'), '', 2]); });
