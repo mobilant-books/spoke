@@ -436,7 +436,7 @@ var WORDS = {
     "Almost every regular bicycle wheel weaves the spokes at the last cross.": ["일반 자전거 휠은 거의 모두 마지막 크로스에서 스포크를 엮습니다.", "普通の自転車のホイールは、ほとんどが最後のクロスでスポークを編みます。"],
     "Around the rim the order is always purple, green, blue, orange.": ["림 구멍의 순서는 항상 보라, 초록, 파랑, 주황입니다.", "リムの穴の順番は、いつも紫、緑、青、オレンジです。"],
     "Put a tag on the spoke next to the valve hole. It shows you where to start and stop.": ["밸브 구멍 옆 스포크에 이름표를 붙이면 시작과 끝을 알 수 있습니다.", "バルブ穴の隣のスポークにタグを付けると、始点と終点が分かります。"],
-    "Truing order: side to side, up and down, centering (dishing), then side to side again.": ["정렬 순서: 좌우 → 상하 → 센터(디싱) → 다시 좌우", "振れ取りの順番：横振れ → 縦振れ → センター出し → もう一度、横振れ"],
+    "Truing order: side to side, up and down, side to side again, centering (dishing), then full tension.": ["정렬 순서: 좌우 → 상하 → 다시 좌우 → 센터(디싱) → 장력 올리기", "振れ取りの順番：横振れ → 縦振れ → もう一度、横振れ → センター出し → 張力を上げる"],
     "Mark the valve hole with tape so you can find it easily.": ["밸브 구멍에 테이프를 붙여 두면 찾기 쉽습니다.", "バルブ穴にテープを貼っておくと、見つけやすくなります。"],
     "You can bend a spoke a little to get it in. Tension pulls it straight again.": ["끼울 때 스포크를 조금 구부려도 됩니다. 장력을 주면 다시 곧게 펴집니다.", "通すとき、スポークを少し曲げてもかまいません。張力をかけると、またまっすぐになります。"],
     "Very large motor or small rim: insert every spoke from OUT to IN instead.": ["모터가 아주 크거나 림이 작으면 모든 스포크를 밖에서 안(OUT → IN)으로만 끼웁니다.", "モーターがとても大きいときやリムが小さいときは、すべてのスポークをOUTからINの向きに通します。"],
@@ -529,6 +529,7 @@ var WORDS = {
     "Check the center with a dishing tool": ["디싱 툴로 센터를 확인합니다", "センターゲージで中心を確認します"],
     "Set the tool on the left side. Lower the bar to the locknut and lock it.": ["왼쪽에 디싱 툴을 대고, 측정 바를 록너트에 닿게 내려 고정합니다.", "左側にゲージを当て、測定バーをロックナットに当てて固定します。"],
     "Flip the tool over to the right side and measure the gap.": ["그대로 오른쪽으로 옮겨 대고 틈을 잽니다.", "そのまま右側に当て直し、すき間を測ります。"],
+    "If the bar touches first and the tool lifts off the rim, the rim is too far to the left.": ["막대가 먼저 닿아 디싱 툴이 림에서 뜨면, 림이 왼쪽으로 치우친 것입니다.", "バーが先に当たってゲージがリムから浮くときは、リムが左へずれています。"],
     "A 2 mm gap means the rim is 1 mm (half) too far to that side.": ["틈이 2mm면 림이 그쪽으로 절반인 1mm 치우친 것입니다.", "すき間が2mmなら、リムはその側へ半分の1mmずれています。"],
     "Only if you find, while truing, that the rim sits too far to one side.": ["정렬하다가 림이 한쪽으로 몰린 것이 확인되었을 때만 합니다.", "振れ取りの途中で、リムが片側に寄っているとわかったときだけ行います。"],
     "The rim sits too far right": ["림이 오른쪽으로 몰려 있음", "リムが右に寄っている"],
@@ -536,9 +537,11 @@ var WORDS = {
     "The rim moved left to the center": ["왼쪽으로 이동해 가운데로 옴", "左へ動いて中心に来た"],
     "Skip this step if the dishing tool shows the rim is centered.": ["디싱 툴로 재서 센터가 정확하면 이 단계는 생략합니다.", "センターゲージで測って中心が正確なら、この手順は省略します。"],
     "Center the rim": ["림을 가운데로 옮깁니다", "リムを中央に寄せます"],
+    "This is for a rim too far to the right. If it is too far to the left, swap left and right.": ["림이 오른쪽으로 치우쳤을 때의 방법입니다. 왼쪽으로 치우쳤으면 좌우를 반대로 합니다.", "リムが右に寄っているときの方法です。左に寄っているときは、左右を逆にします。"],
     "Leave a 1 mm gap at the left arm.": ["왼쪽 팔과 림 사이를 1mm 띄웁니다.", "左のアームとリムの間を1mmあけます。"],
     "First turn of the wheel: tighten every left nipple once.": ["첫 바퀴: 왼쪽 니플을 모두 한 번씩 조입니다.", "1周目：左側のニップルをすべて1回ずつ締めます。"],
     "Second turn: loosen every right nipple once.": ["두 번째 바퀴: 오른쪽 니플을 모두 한 번씩 풉니다.", "2周目：右側のニップルをすべて1回ずつ緩めます。"],
+    "If it is not enough, do both turns once more.": ["모자라면 두 바퀴를 한 번 더 합니다.", "足りなければ、この2周をもう一度行います。"],
     "Check again with the dishing tool. Within ±0.5 mm is fine.": ["디싱 툴로 다시 확인합니다. ±0.5mm 이내면 됩니다.", "センターゲージでもう一度確認します。±0.5mm以内なら大丈夫です。"],
     "Bring all the spokes up to tension": ["모든 스포크의 장력을 올립니다", "すべてのスポークのテンションを上げます"],
     "Keep the left arm fixed. It keeps the rim centered.": ["왼쪽 팔은 움직이지 않습니다. 림의 가운데를 지키는 기준입니다.", "左のアームは動かしません。リムの中心を保つ基準です。"],
@@ -546,7 +549,7 @@ var WORDS = {
     "If a nipple stops turning smoothly or starts to round off, stop and loosen it.": ["니플이 뻑뻑해지거나 모서리가 뭉개지기 시작하면 멈추고 풉니다.", "ニップルの回りが重くなったり、角がつぶれ始めたら、止めて緩めます。"],
     "Your wheel is finished": ["휠이 완성되었습니다", "ホイールの完成です"],
     "Done when it is true within 1.0 mm up and down and 0.5 mm side to side.": ["상하 1.0mm, 좌우 0.5mm 이내면 완성입니다.", "縦振れ1.0mm、横振れ0.5mm以内なら完成です。"],
-    "Squeeze pairs of spokes hard by hand all around the wheel, then check it once more.": ["스포크를 2개씩 손으로 세게 쥐어 가며 한 바퀴 돌고, 정렬을 다시 확인합니다.", "スポークを2本ずつ手で強く握りながら1周し、振れをもう一度確認します。"],
+    "Squeeze pairs of spokes hard by hand all around the wheel. Then check the wheel once more, and the center with the dishing tool.": ["스포크를 2개씩 손으로 세게 쥐어 가며 한 바퀴 돌고, 정렬과 센터(디싱 툴)를 다시 확인합니다.", "スポークを2本ずつ手で強く握りながら1周し、振れとセンター（センターゲージ）をもう一度確認します。"],
     "After a short ride, check the wheel and the tension again.": ["짧게 타 본 뒤 정렬과 장력을 다시 확인합니다.", "短く乗ったあと、振れとテンションをもう一度確認します。"],
     "Wheel Truing": ["휠 트루잉", "振れ取り"],
     "3D view of the truing step. Use the arrow keys to turn it.": ["트루잉 단계 3D 그림입니다. 방향키로 돌려 볼 수 있습니다.", "振れ取り手順の3D図です。矢印キーで回せます。"],
@@ -943,7 +946,7 @@ function tr(k) {
   var TIME = [0, 2400, 2400, 1500, 1500, 10000, 10000, 3000, 2600, 2000, 2200, 9000, 9000, 600, 12000, 20000, 18000, 12000, 9000, 16000, 11000, 6000];
   var VIDEO = { a: ['https://youtu.be/oRPpp65Phbk', 'Video: spoke installation'], b: ['https://youtu.be/yupEDC9OFkQ', 'Video: cross patterns'], c: ['https://youtu.be/j13zHBstTsQ', 'Video: truing the wheel'], d: ['https://youtu.be/giWIQeCkbvs', 'Video: using a dishing tool'] };
   var TRUE = [13, 14, 15, 16, 17, 18, 19, 20, 21]; // truing and tension: steps 12-20 of the Wheel book, p58-70; shown as 1-9
-  VIEW[13] = [0, 0, 8.5]; VIEW[21] = [48, 12, .8]; VIEW[14] = VIEW[15] = VIEW[17] = VIEW[19] = VIEW[20] = [90, 38, 2.3]; VIEW[16] = [0, 0, 2.4]; TIME[13] = 14000; TIME[15] = 25000;
+  VIEW[13] = [0, 0, 8.5]; VIEW[21] = [48, 12, .8]; VIEW[14] = VIEW[15] = VIEW[17] = VIEW[19] = VIEW[20] = [90, 38, 2.3]; VIEW[16] = [0, 0, 2.4]; TIME[13] = 14000; TIME[15] = 25000; TIME[17] = 30000; TIME[20] = 28000;
   var made = null, pick = null, build1 = { id: 'mk', at: 0, run: {} }, truing1 = { id: 'wt', at: 0, run: {}, wait: true }; // pick: the reader's own choice, interlaced or not
   VIEW[4.5] = [14, 24, 2.3]; TIME[4.5] = 7500; // 4.5: count the rim holes for the second purple spoke
   function ease(t, a, b) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
@@ -1032,22 +1035,24 @@ function tr(k) {
     return o.concat([p[p.length - 1]]);
   }
   // side to side: where the wheel stops for the spoke wrench, one spoke at each of the two worst spots, on the side the rim has to go to
-  function stops(n) {
-    return [1, -1].map(function (z) { var b = 0, m = 0; for (var i = 0; i < n; i++) { var v = sway((i + .5) * 2 * Math.PI / n) * z; if ((i % 2 ? 1 : -1) === -z && v > m) { m = v; b = i; } } return b; });
+  function stops(n, s) { // step 17: also the next nipple, on the other side, to loosen; step 20: the first four nipples from the tag
+    if (s === 20) return [0, 1, 2, 3];
+    var o = [1, -1].map(function (z) { var b = 0, m = 0; for (var i = 0; i < n; i++) { var v = sway((i + .5) * 2 * Math.PI / n) * z; if ((i % 2 ? 1 : -1) === -z && v > m) { m = v; b = i; } } return b; });
+    return s === 17 ? [o[0], o[0] + 1, o[1], o[1] + 1] : o;
   }
   // one turn of the wheel with the two stops: v 0-1 in, position in spokes and the turn of the wrench at each stop out
-  function pauses(v, n) {
-    var a = stops(n), p = [[0, 0], [.14, a[0] + .5], [.4, a[0] + .5], [.6, a[1] + .5], [.86, a[1] + .5], [1, n]], j = 0; while (j < 4 && v > p[j + 1][0]) j++;
+  function pauses(v, n, s) {
+    var a = stops(n, s), at = s === 20 ? [.02, .16, .18, .32, .34, .48, .5, .64] : s === 17 ? [.07, .24, .28, .45, .58, .75, .79, .96] : [.14, .4, .6, .86], p = [[0, 0]].concat(at.map(function (x, i) { return [x, a[i >> 1] + .5]; }), [[1, n]]), j = 0, z = at.length; while (j < z && v > p[j + 1][0]) j++;
     var c = (v - p[j][0]) / (p[j + 1][0] - p[j][0]);
-    return { at: a, q: p[j][1] + (p[j + 1][1] - p[j][1]) * (j === 0 || j === 4 ? c : ease(c, 0, 1)), now: j === 1 ? 0 : j === 3 ? 1 : -1, c: c, turn: [ease(v, .21, .35), ease(v, .67, .81)] };
+    return { at: a, q: p[j][1] + (p[j + 1][1] - p[j][1]) * (j === 0 || j === z ? c : ease(c, 0, 1)), now: j % 2 ? j >> 1 : -1, c: c, turn: a.map(function (x, i) { var b = at[i * 2], l = at[i * 2 + 1] - b; return ease(v, b + l * .27, b + l * .81); }) };
   }
   function truing(g, s, t, k, tags) {
-    var PI = Math.PI, W = WORK[s], n = g.n, st = 2 * PI / n, R = g.erd / 2, K = 1 / (R + 16), P = Math.min(t * W[0], Math.max(0, W[0] - 1e-6)), lap = Math.floor(P), q = (P - lap) * n, rh = Math.max(g.lf, g.rf) / 2, half = isNaN(g.axle) ? Math.max(g.lc, g.rc) + 25 : g.axle / 2, hold = s === 15 && t < 1 ? pauses(P - lap, n) : null; if (hold) q = hold.q;
+    var PI = Math.PI, W = WORK[s], n = g.n, st = 2 * PI / n, R = g.erd / 2, K = 1 / (R + 16), P = Math.min(t * W[0], Math.max(0, W[0] - 1e-6)), lap = Math.floor(P), q = (P - lap) * n, rh = Math.max(g.lf, g.rf) / 2, half = isNaN(g.axle) ? Math.max(g.lc, g.rc) + 25 : g.axle / 2, wr = s === 15 || s === 17 || s === 20, hold = wr && t < 1 ? pauses(P - lap, n, s) : null; if (hold) q = hold.q;
     var level = function (a, u) { var i = u / st - .5, b = a[lap]; return b + ((a[lap + 1] === undefined ? b : a[lap + 1]) - b) * Math.max(ease((q - i) / 3, 0, 1), hold ? Math.max.apply(null, hold.at.map(function (o, j) { return hold.turn[j] * Math.max(0, 1 - Math.abs(i - o) / 4.5); })) : 0); };
     var off = s < 19 ? 5 : s === 19 ? 5 * (1 - ease(t, .1, 1)) : 0, spin = PI / 2 - (W[0] ? q : 0) * st, cs = Math.cos(spin), sn = Math.sin(spin), i, a, sg;
     if (s === 13) { var i6 = Math.min(5, Math.floor(t * 6.6)); spin = PI / 2 - (i6 + .5 - (i6 ? 1 - ease(t * 6.6 - i6, 0, .28) : 0)) * st; }
     if (s === 18) spin = 0;
-    if (s === 15) spin -= LIFT / R;
+    if (wr) spin -= LIFT / R;
     if (s === 16) { var S = spots(n), e3 = Math.min(2, Math.floor(t * 3)), was = e3 ? S[e3 - 1].p : 0; spin = PI / 2 - (was + (S[e3].p - was) * ease(t * 3 - e3, 0, .34) + .5) * st + 29.4 * (R + 4) / 304 / (R + 14); }
     cs = Math.cos(spin); sn = Math.sin(spin);
     // bend the finished wheel, then turn it
@@ -1074,8 +1079,8 @@ function tr(k) {
       return;
     }
     if (hold && hold.now >= 0) { // spoke wrench on the nipple: an eighth of a turn, no more
-      var wz = hold.at[hold.now] % 2 ? 1 : -1, on = Math.min(ease(hold.c, 0, .18), 1 - ease(hold.c, .86, 1)), an = (hold.turn[hold.now] - .5) * PI / 4, z0 = off + level(W[1], (hold.at[hold.now] + .5) * st) * sway((hold.at[hold.now] + .5) * st);
-      var v0 = V.length, t0 = tags.length; wrench(K, -(R - 9), z0, wz, -wz * an, (1 - on) * 60); if (on === 1) tags.push([-(R - 9) * K, 62 * K, (z0 + wz * 50) * K, '↻+45°', '', 3]); swing(v0, t0, -LIFT / R, tags);
+      var wz = hold.at[hold.now] % 2 ? 1 : -1, on = Math.min(ease(hold.c, 0, .18), 1 - ease(hold.c, .86, 1)), less = s === 17 && hold.now % 2, an = (hold.turn[hold.now] - .5) * PI / (s === 20 ? 2 : 4) * (less ? -1 : 1), z0 = off + level(W[1], (hold.at[hold.now] + .5) * st) * sway((hold.at[hold.now] + .5) * st);
+      var v0 = V.length, t0 = tags.length; wrench(K, -(R - 9), z0, wz, -wz * an, (1 - on) * 60); if (on === 1) tags.push([-(R - 9) * K, 62 * K, (z0 + wz * 50) * K, less ? '↺−45°' : s === 20 ? '↻+90°' : '↻+45°', '', 3]); swing(v0, t0, -LIFT / R, tags);
     }
     // what to do at the nipple in front of the arms: tighten, loosen or skip
     if (s === 16) S[e3].set.forEach(function (o, j) { if (t * 3 - e3 < .36 + j * .07 || t === 1) return; a = PI / 2 + spin + (S[e3].p + o[0] + .5) * st; tags.push([(R - 12) * K * Math.cos(a), (R - 12) * K * Math.sin(a), off * K, (o[1] > 0 ? '↻+' : '↺−') + (Math.abs(o[1]) === 1 ? '360°' : '180°'), '', 2]); });
@@ -1084,7 +1089,7 @@ function tr(k) {
       if (s === 15 && sway(a) * w > .5) h = '';
       if (s === 17) h = sway(a) * w > .3 ? '↺' : sway(a) * w < -.3 ? '↻' : '';
       if (s === 19) h = lap ? w > 0 ? '↺' : '' : w < 0 ? '↻' : '';
-      a += PI / 2 + spin; if (h && said < 0) said = i; /* the angle only at the newest nipple */ if (h) tags.push([(R + 6) * K * Math.cos(a), (R + 6) * K * Math.sin(a), (off + w * 20) * K, i === said ? h + (h === '↻' ? '+' : '−') + (s === 15 ? '45°' : '90°') : h, '', 2]);
+      a += PI / 2 + spin; if (h && said < 0) said = i; /* the angle only at the newest nipple */ if (h) tags.push([(R + 6) * K * Math.cos(a), (R + 6) * K * Math.sin(a), (off + w * 20) * K, i === said ? h + (h === '↻' ? '+' : '−') + (s === 15 || s === 17 ? '45°' : '90°') : h, '', 2]);
     }
     if (s === 19) { // which way the rim goes: a label first, then an arrow that moves with the rim
       var go = t > .1, ax = -Math.cos(.62) * (R + 26), ay = Math.sin(.62) * (R + 26), GO = [.04, .48, .23];
@@ -1137,7 +1142,7 @@ function tr(k) {
   }
   // the stand does not move within a turn of the wheel, so it is built once and kept
   function stand(g, s, t) {
-    var W = WORK[s], lap = Math.min(W[0] - 1, Math.floor(t * W[0])), R = g.erd / 2, mid = s < 19 ? 5 : 0, wide = 16, gap = s === 14 || s === 16 || s === 21 ? wide : s === 19 ? 1.5 : s === 20 ? .8 : W[1][lap] + .4, key = [R, g.axle, s, gap].join();
+    var W = WORK[s], lap = Math.min(W[0] - 1, Math.floor(t * W[0])), R = g.erd / 2, mid = s < 19 ? 5 : 0, wide = 16, gap = s === 14 || s === 16 || s === 21 ? wide : s === 19 || s === 20 ? .8 : W[1][lap] + .4, key = [R, g.axle, s, gap].join();
     if (stood.key === key) return stood;
     var K = 1 / (R + 16), f = (R + 4) / 304, half = g.axle / 2, zs = Math.max(1, half / 74), o = [], c = Math.cos(DIP), n = Math.sin(DIP);
     var floor = function (x, y, z) { return [y * f, z * f, x * zs]; }, head = function (X, Y, Z) { return function (x, y, z) { var a = -(R + 4) + (z + Z) * f, b = -(y + Y) * f; return [a * c - b * n, a * n + b * c, x + X]; }; };
@@ -1174,16 +1179,16 @@ function tr(k) {
       10: ['Lace with or without interlacing', g.weave ? [x > 2 ? tr('Cross in front of the first {0} green spokes, then pass behind the last one.', x - 1) : 'Cross in front of the first green spoke, then pass behind the last one.', 'Bend the spoke like a bow, but never fold it. Tension pulls it straight again.', 'Slide the tip behind the green spoke, put it in the rim hole and start the nipple.'] : ['Thick or short spokes hardly bend. Let them pass each other without weaving.', 'Almost every regular bicycle wheel weaves the spokes at the last cross.']],
       11: ['Finish the orange spokes first', [x > 1 ? tr('Put the rest of the orange spokes on, one by one. Each one crosses {0} green spokes.', x) : 'Put the rest of the orange spokes on, one by one. Each one crosses 1 green spoke.'].concat(g.weave ? ['Interlace every spoke at its last cross.'] : [], ['Do not start the blue spokes until every orange spoke is on.'])],
       12: ['Now install the blue spokes', [x > 1 ? tr('Go to the other side. Each blue spoke crosses {0} purple spokes in the same way.', x) : 'Go to the other side. Each blue spoke crosses 1 purple spoke in the same way.'].concat(g.weave ? ['Interlace every spoke at its last cross.'] : [], ['Around the rim the order is always purple, green, blue, orange.'])],
-      13: ['Tighten every nipple until 1 mm of thread shows', ['Put a nipple driver (the tip has a notch in the middle) through the rim hole and turn the nipple clockwise (CW).', 'Leave the same 1 mm of thread on every spoke. An even start keeps the tension even.', 'Put a tag on the spoke next to the valve hole. It shows you where to start and stop.', 'For high tension, put a little oil on the nipples first.', 'Truing order: side to side, up and down, centering (dishing), then side to side again.']]
+      13: ['Tighten every nipple until 1 mm of thread shows', ['Put a nipple driver (the tip has a notch in the middle) through the rim hole and turn the nipple clockwise (CW).', 'Leave the same 1 mm of thread on every spoke. An even start keeps the tension even.', 'Put a tag on the spoke next to the valve hole. It shows you where to start and stop.', 'For high tension, put a little oil on the nipples first.', 'Truing order: side to side, up and down, side to side again, centering (dishing), then full tension.']]
       , // the truing steps
       14: ['Tighten every nipple the same amount, a little at a time', ['Tighten the nipples until no spoke threads show.', 'Start at the tag. Turn each nipple once per turn of the wheel.', 'Even tension on every spoke makes truing easy.']],
       15: ['True the rim side to side', ['Where the rim does not touch the arm, tighten the nipple once, about 45 degrees, and go to the next spoke.', 'Where the rim touches the arm, skip the nipple.', 'Never keep tightening the same nipple. Even if the rim is not centered yet, tighten once and move on.', 'Aim for within ±1 mm.']],
       16: ['True the rim up and down', ['Turn the wheel and find the highest spot first. Look for the middle of the part that touches the gauge.', 'Basic rule: tighten one left and one right nipple as a pair, 1/2 turn (180°) each.', 'Only when the middle is exactly over one spoke: turn that nipple 1 turn (360°) and the ones on both sides 1/2 turn (180°).', 'Low spot: loosen the same way.', 'After every 3 or 4 corrections, check side to side again. Within 1 mm is fine.']],
       17: ['True side to side again', ['Truing up and down moves the rim sideways a little. Correct it now.', 'In this step, loosen some nipples as well as tightening others. Get within 0.5 mm.', 'The rim joint is hard to true. Do not force it.']],
-      18: ['Check the center with a dishing tool', ['Set the tool on the left side. Lower the bar to the locknut and lock it.', 'Flip the tool over to the right side and measure the gap.', 'A 2 mm gap means the rim is 1 mm (half) too far to that side.']],
-      19: ['Center the rim', ['Leave a 1 mm gap at the left arm.', 'First turn of the wheel: tighten every left nipple once.', 'Second turn: loosen every right nipple once.', 'Check again with the dishing tool. Within ±0.5 mm is fine.'], ['Only if you find, while truing, that the rim sits too far to one side.', 'Skip this step if the dishing tool shows the rim is centered.']],
+      18: ['Check the center with a dishing tool', ['Set the tool on the left side. Lower the bar to the locknut and lock it.', 'Flip the tool over to the right side and measure the gap.', 'A 2 mm gap means the rim is 1 mm (half) too far to that side.', 'If the bar touches first and the tool lifts off the rim, the rim is too far to the left.']],
+      19: ['Center the rim', ['This is for a rim too far to the right. If it is too far to the left, swap left and right.', 'Leave a 1 mm gap at the left arm.', 'First turn of the wheel: tighten every left nipple once.', 'Second turn: loosen every right nipple once.', 'Check again with the dishing tool. Within ±0.5 mm is fine.', 'If it is not enough, do both turns once more.'], ['Only if you find, while truing, that the rim sits too far to one side.', 'Skip this step if the dishing tool shows the rim is centered.']],
       20: ['Bring all the spokes up to tension', ['Keep the left arm fixed. It keeps the rim centered.', 'Start at the tag and tighten every nipple by the same amount, about 90 degrees, until you reach the target tension.', 'If a nipple stops turning smoothly or starts to round off, stop and loosen it.']],
-      21: ['Your wheel is finished', ['Done when it is true within 1.0 mm up and down and 0.5 mm side to side.', 'Squeeze pairs of spokes hard by hand all around the wheel, then check it once more.', 'After a short ride, check the wheel and the tension again.']]
+      21: ['Your wheel is finished', ['Done when it is true within 1.0 mm up and down and 0.5 mm side to side.', 'Squeeze pairs of spokes hard by hand all around the wheel. Then check the wheel once more, and the center with the dishing tool.', 'After a short ride, check the wheel and the tension again.']]
     }[s];
   }
   function stepPanel(p) {
