@@ -513,6 +513,8 @@ var WORDS = {
     "Touch!": ["닿음!", "接触！"],
     "Sound: on": ["소리: 켜짐", "音：オン"],
     "Sound: off": ["소리: 꺼짐", "音：オフ"],
+    "Left spoke": ["왼쪽 스포크", "左のスポーク"],
+    "Right spoke": ["오른쪽 스포크", "右のスポーク"],
     "Lock": ["고정", "固定"],
     "Video: using a dishing tool": ["영상 보기: 디싱 툴 사용법", "動画：センターゲージの使い方"],
     "Start the tension: tighten evenly until no thread shows": ["장력 걸기 시작: 나사산이 안 보일 때까지 고르게 조입니다", "張力をかけ始める：ねじ山が見えなくなるまで均等に締めます"],
@@ -1057,7 +1059,7 @@ function tr(k) {
     quiet(); if (touch.mute) return;
     try {
       var c = audio(); if (!c) return; var x = c.currentTime + .01, e = x + sec, v = touch.drill = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2700; f.connect(v); v.connect(c.destination);
-      v.gain.setValueAtTime(.001, x); v.gain.linearRampToValueAtTime(.06, x + .1); v.gain.setValueAtTime(.06, e - .16); v.gain.linearRampToValueAtTime(.0001, e);
+      v.gain.setValueAtTime(.001, x); v.gain.linearRampToValueAtTime(.03, x + .1); v.gain.setValueAtTime(.03, e - .16); v.gain.linearRampToValueAtTime(.0001, e);
       [['sawtooth', 1, 1], ['square', 3.02, .22], ['sine', 6.1, .35]].forEach(function (p) { var o = c.createOscillator(), w = c.createGain(); o.type = p[0]; o.frequency.setValueAtTime(115 * p[1], x); o.frequency.exponentialRampToValueAtTime(340 * p[1], x + .22); o.frequency.linearRampToValueAtTime(300 * p[1], e - .16); o.frequency.exponentialRampToValueAtTime(100 * p[1], e); w.gain.value = p[2]; o.connect(w); w.connect(f); o.start(x); o.stop(e + .02); });
       touch.drills = (touch.drills || 0) + 1;
     } catch (e) { }
@@ -1111,7 +1113,7 @@ function tr(k) {
     } else touch.on = 0;
     if (hold && hold.now >= 0) { // spoke wrench on the nipple: an eighth of a turn, no more
       var wz = hold.at[hold.now] % 2 ? 1 : -1, on = Math.min(ease(hold.c, 0, .18), 1 - ease(hold.c, .86, 1)), less = s === 17 && hold.now % 2, an = (hold.turn[hold.now] - .5) * PI / (s === 20 ? 2 : 4) * (less ? -1 : 1), z0 = off + level(W[1], (hold.at[hold.now] + .5) * st) * sway((hold.at[hold.now] + .5) * st);
-      var v0 = V.length, t0 = tags.length; wrench(K, -(R - 9), z0, wz, -wz * an, (1 - on) * 60); if (on === 1) tags.push([-(R - 9) * K, 62 * K, (z0 + wz * 50) * K, less ? '↺−45°' : s === 20 ? '↻+90°' : '↻+45°', '', 3]); swing(v0, t0, -LIFT / R, tags);
+      var v0 = V.length, t0 = tags.length; wrench(K, -(R - 9), z0, 1, -an, (1 - on) * 60); /* always held from the right; the label says whose spoke it is */ if (on === 1) tags.push([-(R - 9) * K, 62 * K, (z0 + 50) * K, less ? '↺−45°' : s === 20 ? '↻+90°' : '↻+45°', '', 3], [-(R - 9) * K, (wz < 0 ? 34 : 108) * K, (z0 + wz * 56) * K, tr(wz < 0 ? 'Left spoke' : 'Right spoke'), HEX[hold.at[hold.now] % (g.x ? 4 : 2)], 1]); swing(v0, t0, -LIFT / R, tags);
     }
     // what to do at the nipple in front of the arms: tighten, loosen or skip
     if (s === 16) S[e3].set.forEach(function (o, j) { if (t * 3 - e3 < .36 + j * .07 || t === 1) return; a = PI / 2 + spin + (S[e3].p + o[0] + .5) * st; tags.push([(R - 12) * K * Math.cos(a), (R - 12) * K * Math.sin(a), off * K, (o[1] > 0 ? '↻+' : '↺−') + (Math.abs(o[1]) === 1 ? '360°' : '180°'), '', 2]); });
