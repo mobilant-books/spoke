@@ -530,7 +530,10 @@ var WORDS = {
     "Set the tool on the left side. Lower the bar to the locknut and lock it.": ["왼쪽에 디싱 툴을 대고, 측정 바를 록너트에 닿게 내려 고정합니다.", "左側にゲージを当て、測定バーをロックナットに当てて固定します。"],
     "Flip the tool over to the right side and measure the gap.": ["그대로 오른쪽으로 옮겨 대고 틈을 잽니다.", "そのまま右側に当て直し、すき間を測ります。"],
     "A 2 mm gap means the rim is 1 mm (half) too far to that side.": ["틈이 2mm면 림이 그쪽으로 절반인 1mm 치우친 것입니다.", "すき間が2mmなら、リムはその側へ半分の1mmずれています。"],
-    "Only for a rim that sits too far to one side.": ["림이 한쪽으로 지나치게 쏠려 가운데가 맞지 않을 때만 합니다.", "リムが片側に大きく寄って、中心が合わないときだけ行います。"],
+    "Only if you find, while truing, that the rim sits too far to one side.": ["정렬하다가 림이 한쪽으로 몰린 것이 확인되었을 때만 합니다.", "振れ取りの途中で、リムが片側に寄っているとわかったときだけ行います。"],
+    "The rim sits too far right": ["림이 오른쪽으로 몰려 있음", "リムが右に寄っている"],
+    "The rim moves left": ["림이 왼쪽으로 이동", "リムが左へ動く"],
+    "The rim moved left to the center": ["왼쪽으로 이동해 가운데로 옴", "左へ動いて中心に来た"],
     "Skip this step if the dishing tool shows the rim is centered.": ["디싱 툴로 재서 센터가 정확하면 이 단계는 생략합니다.", "センターゲージで測って中心が正確なら、この手順は省略します。"],
     "Center the rim": ["림을 가운데로 옮깁니다", "リムを中央に寄せます"],
     "Leave a 1 mm gap at the left arm.": ["왼쪽 팔과 림 사이를 1mm 띄웁니다.", "左のアームとリムの間を1mmあけます。"],
@@ -1041,7 +1044,7 @@ function tr(k) {
   function truing(g, s, t, k, tags) {
     var PI = Math.PI, W = WORK[s], n = g.n, st = 2 * PI / n, R = g.erd / 2, K = 1 / (R + 16), P = Math.min(t * W[0], Math.max(0, W[0] - 1e-6)), lap = Math.floor(P), q = (P - lap) * n, rh = Math.max(g.lf, g.rf) / 2, half = isNaN(g.axle) ? Math.max(g.lc, g.rc) + 25 : g.axle / 2, hold = s === 15 && t < 1 ? pauses(P - lap, n) : null; if (hold) q = hold.q;
     var level = function (a, u) { var i = u / st - .5, b = a[lap]; return b + ((a[lap + 1] === undefined ? b : a[lap + 1]) - b) * Math.max(ease((q - i) / 3, 0, 1), hold ? Math.max.apply(null, hold.at.map(function (o, j) { return hold.turn[j] * Math.max(0, 1 - Math.abs(i - o) / 4.5); })) : 0); };
-    var off = s < 19 ? 5 : s === 19 ? 5 * (1 - ease(t, 0, 1)) : 0, spin = PI / 2 - (W[0] ? q : 0) * st, cs = Math.cos(spin), sn = Math.sin(spin), i, a, sg;
+    var off = s < 19 ? 5 : s === 19 ? 5 * (1 - ease(t, .1, 1)) : 0, spin = PI / 2 - (W[0] ? q : 0) * st, cs = Math.cos(spin), sn = Math.sin(spin), i, a, sg;
     if (s === 13) { var i6 = Math.min(5, Math.floor(t * 6.6)); spin = PI / 2 - (i6 + .5 - (i6 ? 1 - ease(t * 6.6 - i6, 0, .28) : 0)) * st; }
     if (s === 18) spin = 0;
     if (s === 15) spin -= LIFT / R;
@@ -1082,6 +1085,11 @@ function tr(k) {
       if (s === 17) h = sway(a) * w > .3 ? '↺' : sway(a) * w < -.3 ? '↻' : '';
       if (s === 19) h = lap ? w > 0 ? '↺' : '' : w < 0 ? '↻' : '';
       a += PI / 2 + spin; if (h && said < 0) said = i; /* the angle only at the newest nipple */ if (h) tags.push([(R + 6) * K * Math.cos(a), (R + 6) * K * Math.sin(a), (off + w * 20) * K, i === said ? h + (h === '↻' ? '+' : '−') + (s === 15 ? '45°' : '90°') : h, '', 2]);
+    }
+    if (s === 19) { // which way the rim goes: a label first, then an arrow that moves with the rim
+      var go = t > .1, ax = -Math.cos(.62) * (R + 26), ay = Math.sin(.62) * (R + 26), GO = [.04, .48, .23];
+      if (go) { k.rod([ax, ay, off + 40], [ax, ay, off - 22], 3.2, GO); for (i = 0; i < 12; i++) k.rod([ax, ay, off - 22 - i * 2], [ax, ay, off - 24.2 - i * 2], 9 * (1 - i / 12) + .3, GO); }
+      tags.push([ax * 1.12 * K, ay * 1.12 * K + 14 * K, off * K, tr(t >= 1 ? 'The rim moved left to the center' : go ? 'The rim moves left' : 'The rim sits too far right'), go ? '#0b7a3b' : '#d0202a', 1]);
     }
     swing(0, 0, DIP, tags);
   }
@@ -1173,7 +1181,7 @@ function tr(k) {
       16: ['True the rim up and down', ['Turn the wheel and find the highest spot first. Look for the middle of the part that touches the gauge.', 'Basic rule: tighten one left and one right nipple as a pair, 1/2 turn (180°) each.', 'Only when the middle is exactly over one spoke: turn that nipple 1 turn (360°) and the ones on both sides 1/2 turn (180°).', 'Low spot: loosen the same way.', 'After every 3 or 4 corrections, check side to side again. Within 1 mm is fine.']],
       17: ['True side to side again', ['Truing up and down moves the rim sideways a little. Correct it now.', 'In this step, loosen some nipples as well as tightening others. Get within 0.5 mm.', 'The rim joint is hard to true. Do not force it.']],
       18: ['Check the center with a dishing tool', ['Set the tool on the left side. Lower the bar to the locknut and lock it.', 'Flip the tool over to the right side and measure the gap.', 'A 2 mm gap means the rim is 1 mm (half) too far to that side.']],
-      19: ['Center the rim', ['Leave a 1 mm gap at the left arm.', 'First turn of the wheel: tighten every left nipple once.', 'Second turn: loosen every right nipple once.', 'Check again with the dishing tool. Within ±0.5 mm is fine.'], ['Only for a rim that sits too far to one side.', 'Skip this step if the dishing tool shows the rim is centered.']],
+      19: ['Center the rim', ['Leave a 1 mm gap at the left arm.', 'First turn of the wheel: tighten every left nipple once.', 'Second turn: loosen every right nipple once.', 'Check again with the dishing tool. Within ±0.5 mm is fine.'], ['Only if you find, while truing, that the rim sits too far to one side.', 'Skip this step if the dishing tool shows the rim is centered.']],
       20: ['Bring all the spokes up to tension', ['Keep the left arm fixed. It keeps the rim centered.', 'Start at the tag and tighten every nipple by the same amount, about 90 degrees, until you reach the target tension.', 'If a nipple stops turning smoothly or starts to round off, stop and loosen it.']],
       21: ['Your wheel is finished', ['Done when it is true within 1.0 mm up and down and 0.5 mm side to side.', 'Squeeze pairs of spokes hard by hand all around the wheel, then check it once more.', 'After a short ride, check the wheel and the tension again.']]
     }[s];
