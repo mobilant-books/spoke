@@ -91,7 +91,7 @@ html.full{overflow:hidden}
 :is(#mk,#wt) :is(#mkN,#wtN) button{padding:5px 1px;white-space:nowrap}
 :is(#mkN,#wtN) button[aria-current]{color:#fff!important;background:#d0202a!important;border-color:#d0202a!important}
 :is(#mk,#wt) h3:is(#mkT,#wtT){font-size:17px;line-height:1.35;margin:0 0 10px}
-:is(#mkD,#wtD){margin:0 0 18px;padding:0 0 0 18px;font-size:15px;line-height:1.5;color:#333}:is(#mkD,#wtD) li{margin:0 0 6px}
+:is(#mkD,#wtD){margin:0 0 18px;padding:0 0 0 18px;font-size:15px;line-height:1.5;color:#333}:is(#mkD,#wtD) li{margin:0 0 6px}#wtD .opt{list-style:none;margin:0 0 12px -18px;padding:10px 12px;background:#fdf0f0;border:2px solid #d0202a}#wtD .opt>*{display:block}#wtD .opt b{margin-top:4px;color:#d0202a}
 :is(#mkB,#wtB){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
 #mkO{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}#mkO[hidden]{display:none}:is(#mk,#wt) #mkO p{grid-column:1/-1;margin:0;font-size:14px;color:#444}
 :is(#mk,#wt) #mkO button[aria-pressed=true]{color:#fff;background:#444;border-color:#444}
@@ -530,6 +530,8 @@ var WORDS = {
     "Set the tool on the left side. Lower the bar to the locknut and lock it.": ["왼쪽에 디싱 툴을 대고, 측정 바를 록너트에 닿게 내려 고정합니다.", "左側にゲージを当て、測定バーをロックナットに当てて固定します。"],
     "Flip the tool over to the right side and measure the gap.": ["그대로 오른쪽으로 옮겨 대고 틈을 잽니다.", "そのまま右側に当て直し、すき間を測ります。"],
     "A 2 mm gap means the rim is 1 mm (half) too far to that side.": ["틈이 2mm면 림이 그쪽으로 절반인 1mm 치우친 것입니다.", "すき間が2mmなら、リムはその側へ半分の1mmずれています。"],
+    "Only for a rim that sits too far to one side.": ["림이 한쪽으로 지나치게 쏠려 가운데가 맞지 않을 때만 합니다.", "リムが片側に大きく寄って、中心が合わないときだけ行います。"],
+    "Skip this step if the dishing tool gap is 1 mm or less.": ["디싱 툴로 잰 틈이 1mm 이하면 이 단계는 생략해도 됩니다.", "センターゲージのすき間が1mm以下なら、この手順は省略できます。"],
     "Center the rim": ["림을 가운데로 옮깁니다", "リムを中央に寄せます"],
     "Leave a 1 mm gap at the left arm.": ["왼쪽 팔과 림 사이를 1mm 띄웁니다.", "左のアームとリムの間を1mmあけます。"],
     "First turn of the wheel: tighten every left nipple once.": ["첫 바퀴: 왼쪽 니플을 모두 한 번씩 조입니다.", "1周目：左側のニップルをすべて1回ずつ締めます。"],
@@ -1171,7 +1173,7 @@ function tr(k) {
       16: ['True the rim up and down', ['Turn the wheel and find the highest spot first. Look for the middle of the part that touches the gauge.', 'Basic rule: tighten one left and one right nipple as a pair, 1/2 turn (180°) each.', 'Only when the middle is exactly over one spoke: turn that nipple 1 turn (360°) and the ones on both sides 1/2 turn (180°).', 'Low spot: loosen the same way.', 'After every 3 or 4 corrections, check side to side again. Within 1 mm is fine.']],
       17: ['True side to side again', ['Truing up and down moves the rim sideways a little. Correct it now.', 'In this step, loosen some nipples as well as tightening others. Get within 0.5 mm.', 'The rim joint is hard to true. Do not force it.']],
       18: ['Check the center with a dishing tool', ['Set the tool on the left side. Lower the bar to the locknut and lock it.', 'Flip the tool over to the right side and measure the gap.', 'A 2 mm gap means the rim is 1 mm (half) too far to that side.']],
-      19: ['Center the rim', ['Leave a 1 mm gap at the left arm.', 'First turn of the wheel: tighten every left nipple once.', 'Second turn: loosen every right nipple once.', 'Check again with the dishing tool. Within ±0.5 mm is fine.']],
+      19: ['Center the rim', ['Leave a 1 mm gap at the left arm.', 'First turn of the wheel: tighten every left nipple once.', 'Second turn: loosen every right nipple once.', 'Check again with the dishing tool. Within ±0.5 mm is fine.'], ['Only for a rim that sits too far to one side.', 'Skip this step if the dishing tool gap is 1 mm or less.']],
       20: ['Bring all the spokes up to tension', ['Keep the left arm fixed. It keeps the rim centered.', 'Start at the tag and tighten every nipple by the same amount, about 90 degrees, until you reach the target tension.', 'If a nipple stops turning smoothly or starts to round off, stop and loosen it.']],
       21: ['Your wheel is finished', ['Done when it is true within 1.0 mm up and down and 0.5 mm side to side.', 'Squeeze pairs of spokes hard by hand all around the wheel, then check it once more.', 'After a short ride, check the wheel and the tension again.']]
     }[s];
@@ -1180,7 +1182,7 @@ function tr(k) {
     var L = stepsOf(p), s = L[p.at], id = p.id, T = stepText(made, s), v = VIDEO[s === 18 || s === 19 ? 'd' : s > 12 ? 'c' : s === 9 || s === 10 ? 'b' : 'a'];
     $(id + 'N').innerHTML = L.map(function (n, i) { return '<button type="button" data-i="' + i + '"' + (i === p.at ? ' aria-current="step"' : '') + ' aria-label="' + tr('Step {0}', stepName(p, i)) + '">' + stepName(p, i) + '</button>'; }).join('');
     $(id + 'T').textContent = tr('Step {0}', stepName(p, p.at)) + '. ' + tr(T[0]);
-    $(id + 'D').innerHTML = ''; T[1].forEach(function (x) { var li = document.createElement('li'); li.textContent = tr(x); $(id + 'D').appendChild(li); });
+    $(id + 'D').innerHTML = ''; if (T[2]) { var o = document.createElement('li'); o.className = 'opt'; T[2].forEach(function (x, i) { var e = document.createElement(i ? 'b' : 'span'); e.textContent = tr(x); o.appendChild(e); }); $(id + 'D').appendChild(o); } T[1].forEach(function (x) { var li = document.createElement('li'); li.textContent = tr(x); $(id + 'D').appendChild(li); });
     if (p === build1) { $('mkO').hidden = !(made.x > 1 && s > 8 && s < 13); $('mkO1').setAttribute('aria-pressed', made.weave); $('mkO2').setAttribute('aria-pressed', !made.weave); }
     $(id + 'V').href = v[0]; $(id + 'V').textContent = tr(v[1]);
     $(id + 'P').disabled = !p.at; $(id + 'F').disabled = p.at === L.length - 1; $(id + 'Go').textContent = tr(p.playing ? 'Pause' : 'Play all');
