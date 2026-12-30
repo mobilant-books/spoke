@@ -511,8 +511,8 @@ var WORDS = {
     "↺ Loosen": ["↺ 풀기", "↺ 緩める"],
     "The wobble is drawn larger than it is.": ["흔들림은 실제보다 크게 그렸습니다.", "振れは実際より大きく描いています。"],
     "Touch!": ["닿음!", "接触！"],
-    "Sound: on": ["닿는 소리: 켜짐", "接触音：オン"],
-    "Sound: off": ["닿는 소리: 꺼짐", "接触音：オフ"],
+    "Sound: on": ["소리: 켜짐", "音：オン"],
+    "Sound: off": ["소리: 꺼짐", "音：オフ"],
     "Lock": ["고정", "固定"],
     "Video: using a dishing tool": ["영상 보기: 디싱 툴 사용법", "動画：センターゲージの使い方"],
     "Start the tension: tighten evenly until no thread shows": ["장력 걸기 시작: 나사산이 안 보일 때까지 고르게 조입니다", "張力をかけ始める：ねじ山が見えなくなるまで均等に締めます"],
@@ -1049,15 +1049,26 @@ function tr(k) {
     var c = (v - p[j][0]) / (p[j + 1][0] - p[j][0]);
     return { at: a, q: p[j][1] + (p[j + 1][1] - p[j][1]) * (j === 0 || j === z ? c : ease(c, 0, 1)), now: j % 2 ? j >> 1 : -1, c: c, turn: a.map(function (x, i) { var b = at[i * 2], l = at[i * 2 + 1] - b; return ease(v, b + l * .27, b + l * .81); }) };
   }
-  // step 15: the rim touches an arm. A flash at the arm tip and a short scraping tick; browsers allow sound only after a click on the page
-  var touch = { on: 0, at: 0, mute: false, ctx: null };
+  // the rim touches an arm, in step 16 the gauge below. A flash there and a short scraping tick; browsers allow sound only after a click on the page
+  var TOUCH = [15, 16, 17, 19, 20], touch = { on: 0, at: 0, mute: false, ctx: null };
+  function audio() { var A = window.AudioContext || window.webkitAudioContext, c = touch.ctx = touch.ctx || (A ? new A() : null); if (c && c.state === 'suspended') c.resume(); return c; }
+  function quiet() { if (touch.drill) { try { touch.drill.gain.cancelScheduledValues(0); touch.drill.gain.value = 0; touch.drill.disconnect(); } catch (e) { } touch.drill = null; } }
+  function drill(sec) { // step 13: a small electric driver runs up, turns the nipple and stops
+    quiet(); if (touch.mute) return;
+    try {
+      var c = audio(); if (!c) return; var x = c.currentTime + .01, e = x + sec, v = touch.drill = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1700; f.connect(v); v.connect(c.destination);
+      v.gain.setValueAtTime(.001, x); v.gain.linearRampToValueAtTime(.06, x + .1); v.gain.setValueAtTime(.06, e - .16); v.gain.linearRampToValueAtTime(.0001, e);
+      [['sawtooth', 1, 1], ['square', 3.02, .22], ['sine', 6.1, .35]].forEach(function (p) { var o = c.createOscillator(), w = c.createGain(); o.type = p[0]; o.frequency.setValueAtTime(70 * p[1], x); o.frequency.exponentialRampToValueAtTime(210 * p[1], x + .22); o.frequency.linearRampToValueAtTime(180 * p[1], e - .16); o.frequency.exponentialRampToValueAtTime(60 * p[1], e); w.gain.value = p[2]; o.connect(w); w.connect(f); o.start(x); o.stop(e + .02); });
+      touch.drills = (touch.drills || 0) + 1;
+    } catch (e) { }
+  }
   function tick() {
     if (touch.mute) return;
     try {
-      var A = window.AudioContext || window.webkitAudioContext; if (!A) return; var c = touch.ctx = touch.ctx || new A(); if (c.state === 'suspended') c.resume();
+      var c = audio(); if (!c) return;
       var n = Math.floor(c.sampleRate * .09), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), i, x = c.currentTime + .005; for (i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 5);
-      var r = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(), o = c.createOscillator(), w = c.createGain(); r.buffer = b; f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = 1.2; v.gain.value = .55; r.connect(f); f.connect(v); v.connect(c.destination); r.start(x);
-      o.type = 'triangle'; o.frequency.value = 2100; w.gain.setValueAtTime(.16, x); w.gain.exponentialRampToValueAtTime(.001, x + .07); o.connect(w); w.connect(c.destination); o.start(x); o.stop(x + .08); touch.count = (touch.count || 0) + 1;
+      var r = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(), o = c.createOscillator(), w = c.createGain(); r.buffer = b; f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = 1.2; v.gain.value = .18; r.connect(f); f.connect(v); v.connect(c.destination); r.start(x);
+      o.type = 'triangle'; o.frequency.value = 2100; w.gain.setValueAtTime(.05, x); w.gain.exponentialRampToValueAtTime(.001, x + .07); o.connect(w); w.connect(c.destination); o.start(x); o.stop(x + .08); touch.count = (touch.count || 0) + 1;
     } catch (e) { }
   }
   function truing(g, s, t, k, tags) {
@@ -1086,16 +1097,17 @@ function tr(k) {
       return;
     }
     if (s === 13) { // nipple driver through the rim hole
-      var on = t < .93 ? ease(t * 6.6 - i6, .24, .34) - ease(t * 6.6 - i6, .92, 1) : 0, dx = -(R + 1.6 + (1 - on) * 30); var tw = on > .9 ? ease(t * 6.6 - i6, .4, .9) * 4 * PI : 0, ct = Math.cos(tw), sd = Math.sin(tw), drive = function (len) { return function (x, y, w) { return [dx - (w < 110.5 && len < 1 ? w * len : w - 110 + 110 * .4), x * ct + y * sd, off + x * sd - y * ct]; }; };
+      var on = t < .93 ? ease(t * 6.6 - i6, .24, .34) - ease(t * 6.6 - i6, .92, 1) : 0, dx = -(R + 1.6 + (1 - on) * 30); var part = t * 6.6 - i6, runs = t > 0 && t < .93 && part > .4 && part < .88 ? i6 + 1 : 0; if (runs && runs !== touch.runs) drill((.9 - part) / 6.6 * TIME[13] / 1000); touch.runs = runs;
+      var tw = on > .9 ? ease(t * 6.6 - i6, .4, .9) * 4 * PI : 0, ct = Math.cos(tw), sd = Math.sin(tw), drive = function (len) { return function (x, y, w) { return [dx - (w < 110.5 && len < 1 ? w * len : w - 110 + 110 * .4), x * ct + y * sd, off + x * sd - y * ct]; }; };
       tool(V, K, 'driver_shaft', drive(.4), STEEL); tool(V, K, 'driver_handle', drive(1), BLUE);
       if (on > .9) tags.push([(dx - 24) * K, 13 * K, off * K, '↻', '', 3]);
       for (i = 0; i < 6; i++) if (t * 6.6 - i > .92) { a = PI / 2 + spin + (i + .5) * st; tags.push([(R - 32) * K * Math.cos(a), (R - 32) * K * Math.sin(a), off * K, '1mm', '#d0202a', 1]); }
       return;
     }
-    if (s === 15 && t < 1) {
-      var ua = ((PI / 2 - spin) % (2 * PI) + 2 * PI) % (2 * PI), side = level(W[1], ua) * sway(ua), hit = Math.abs(side) > W[1][lap] * (touch.on ? .8 : .88) ? Math.sign(side) : 0;
+    if (TOUCH.indexOf(s) >= 0 && t < 1) { // steps 19 and 20: only the left arm is close
+      var slip = s === 16 ? 29.4 * (R + 4) / 304 / (R + 14) : 0, ua = ((PI / 2 - spin + slip) % (2 * PI) + 2 * PI) % (2 * PI), side = level(W[1], ua) * sway(ua), z1 = s > 18 ? off + side : side, lim = W[1][lap] * (touch.on ? .7 : s > 18 ? .8 : .88), hit = s === 16 ? hop(ua, g, s, t) > (touch.on ? 3 : 4) ? 1 : 0 : z1 < -lim ? -1 : z1 > lim && s < 19 ? 1 : 0;
       if (hit && hit !== touch.on) { touch.at = performance.now(); tick(); } touch.on = hit;
-      if (hit) { var age = Math.min(1, (performance.now() - touch.at) / 450); tags.push([-(R + 4) * K, 0, (off + side + hit * 13) * K, tr('Touch!'), '', 4, 1.7 - .7 * age, hit]); }
+      if (hit) { var age = Math.min(1, (performance.now() - touch.at) / 450); tags.push([-(R + (s === 16 ? 12 : 4)) * K, s === 16 ? -29.4 * (R + 4) / 304 * K : 0, (off + side + (s === 16 ? 0 : hit * 13)) * K, tr('Touch!'), '', 4, 1.7 - .7 * age, hit]); }
     } else touch.on = 0;
     if (hold && hold.now >= 0) { // spoke wrench on the nipple: an eighth of a turn, no more
       var wz = hold.at[hold.now] % 2 ? 1 : -1, on = Math.min(ease(hold.c, 0, .18), 1 - ease(hold.c, .86, 1)), less = s === 17 && hold.now % 2, an = (hold.turn[hold.now] - .5) * PI / (s === 20 ? 2 : 4) * (less ? -1 : 1), z0 = off + level(W[1], (hold.at[hold.now] + .5) * st) * sway((hold.at[hold.now] + .5) * st);
@@ -1217,10 +1229,10 @@ function tr(k) {
     $(id + 'D').innerHTML = ''; if (T[2]) { var o = document.createElement('li'); o.className = 'opt'; T[2].forEach(function (x, i) { var e = document.createElement(i ? 'b' : 'span'); e.textContent = tr(x); o.appendChild(e); }); $(id + 'D').appendChild(o); } T[1].forEach(function (x) { var li = document.createElement('li'); li.textContent = tr(x); $(id + 'D').appendChild(li); });
     if (p === build1) { $('mkO').hidden = !(made.x > 1 && s > 8 && s < 13); $('mkO1').setAttribute('aria-pressed', made.weave); $('mkO2').setAttribute('aria-pressed', !made.weave); }
     $(id + 'V').href = v[0]; $(id + 'V').textContent = tr(v[1]);
-    if (p === truing1) { $('wtS').hidden = s !== 15; $('wtS').textContent = tr(touch.mute ? 'Sound: off' : 'Sound: on'); $('wtS').setAttribute('aria-pressed', !touch.mute); }
+    if (p === truing1) { $('wtS').hidden = s !== 13 && TOUCH.indexOf(s) < 0; $('wtS').textContent = tr(touch.mute ? 'Sound: off' : 'Sound: on'); $('wtS').setAttribute('aria-pressed', !touch.mute); }
     $(id + 'P').disabled = !p.at; $(id + 'F').disabled = p.at === L.length - 1; $(id + 'Go').textContent = tr(p.playing ? 'Pause' : 'Play all');
   }
-  function endStep(p) { cancelAnimationFrame(p.run.id); clearTimeout(p.hold); clearTimeout(p.back); }
+  function endStep(p) { if (p === truing1) { quiet(); touch.runs = 0; } cancelAnimationFrame(p.run.id); clearTimeout(p.hold); clearTimeout(p.back); }
   function goStep(p, i) {
     var L = stepsOf(p), st = p === truing1 ? three : two; endStep(p); p.at = Math.max(0, Math.min(L.length - 1, i)); stepPanel(p);
     var s = L[p.at], v = VIEW[s], g = made, X = 0, Y = 0;
@@ -1264,7 +1276,7 @@ function tr(k) {
       p.playing = true; p.wait = false; goStep(p, p.at === stepsOf(p).length - 1 ? 0 : p.at);
     });
   });
-  $('wtS').addEventListener('click', function () { touch.mute = !touch.mute; stepPanel(truing1); tick(); });
+  $('wtS').addEventListener('click', function () { touch.mute = !touch.mute; quiet(); stepPanel(truing1); if (TRUE[truing1.at] !== 13) tick(); });
   ['mkO1', 'mkO2'].forEach(function (id, i) { $(id).addEventListener('click', function () { pick = !i; made.weave = pick; build1.playing = false; goStep(build1, laceSteps(made).indexOf(10)); }); });
 
   // ---- straight-pull hubs: own form, measuring help and drawing; the J-bend page stays as in the videos ----
