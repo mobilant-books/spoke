@@ -1056,9 +1056,9 @@ function tr(k) {
   function drill(sec) { // step 13: a small electric driver runs up, turns the nipple and stops
     quiet(); if (touch.mute) return;
     try {
-      var c = audio(); if (!c) return; var x = c.currentTime + .01, e = x + sec, v = touch.drill = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1700; f.connect(v); v.connect(c.destination);
+      var c = audio(); if (!c) return; var x = c.currentTime + .01, e = x + sec, v = touch.drill = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2700; f.connect(v); v.connect(c.destination);
       v.gain.setValueAtTime(.001, x); v.gain.linearRampToValueAtTime(.06, x + .1); v.gain.setValueAtTime(.06, e - .16); v.gain.linearRampToValueAtTime(.0001, e);
-      [['sawtooth', 1, 1], ['square', 3.02, .22], ['sine', 6.1, .35]].forEach(function (p) { var o = c.createOscillator(), w = c.createGain(); o.type = p[0]; o.frequency.setValueAtTime(70 * p[1], x); o.frequency.exponentialRampToValueAtTime(210 * p[1], x + .22); o.frequency.linearRampToValueAtTime(180 * p[1], e - .16); o.frequency.exponentialRampToValueAtTime(60 * p[1], e); w.gain.value = p[2]; o.connect(w); w.connect(f); o.start(x); o.stop(e + .02); });
+      [['sawtooth', 1, 1], ['square', 3.02, .22], ['sine', 6.1, .35]].forEach(function (p) { var o = c.createOscillator(), w = c.createGain(); o.type = p[0]; o.frequency.setValueAtTime(115 * p[1], x); o.frequency.exponentialRampToValueAtTime(340 * p[1], x + .22); o.frequency.linearRampToValueAtTime(300 * p[1], e - .16); o.frequency.exponentialRampToValueAtTime(100 * p[1], e); w.gain.value = p[2]; o.connect(w); w.connect(f); o.start(x); o.stop(e + .02); });
       touch.drills = (touch.drills || 0) + 1;
     } catch (e) { }
   }
